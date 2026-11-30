@@ -30,7 +30,7 @@ The historical `runs/module2-hardening-20261018/sustained-steady-state.json` rem
 | Module 4 | 64 tests passed | `module4-tests.txt` |
 | Saved-capture Module 2→3→4 handoff | Seven playback endpoints and current/pending/unavailable/restored contract checks passed | `handoff.json` |
 
-The local `.github/workflows/ci-cd.yml` now includes Module 4 unit discovery and the optional Module 2 hardening suite when present. This change has **not** yet been committed or exercised by hosted GitHub Actions.
+The Module 4 unit discovery and optional Module 2 hardening suite were committed as `33809ef` and exercised by GitHub Actions. The hosted Python job passed. The first hosted browser job failed because its synthetic Module 3 fixture does not provide a Module 4 category, but its assertion expected one. The corrected check verifies observed protocol facts, the configured IP-based registry association, and explicitly unverified physical identity. All 16 checks passed locally in Chrome; `browser-ci-fix/report.json` retains that result. A new hosted run is required to close the browser gate.
 
 ## End state and presentation limits
 
