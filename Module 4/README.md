@@ -9,7 +9,9 @@ The [final evaluation](docs/FINAL_EVALUATION_RESULTS.md) contains the verified
 90-session results, model comparison, and live inventory demo.
 
 The [26 November FYP evaluation readiness review](docs/FYP_EVALUATION_READINESS.md)
-records the completion estimate, what to demonstrate, and the remaining evaluation work.
+preserves the interim estimate and demonstration plan. Its 75% estimate is superseded
+by the [final evaluation](docs/FINAL_EVALUATION_RESULTS.md). The live Module 4 to
+Module 5 detector connection remains pending.
 
 ## Forwarding experiment
 
@@ -22,9 +24,10 @@ side with attribution from both links and records the remaining category ambigui
 The [pilot results and stage status](docs/STAGE2_PILOT_RESULTS.md) document new
 Python and HAPI/DCMTK recordings, packet-prefix transaction evidence, the frozen
 baseline's forwarding errors, public-data admission decisions, and the optional
-Module 3 workflow assessment. The 90-session expansion and new model training
-have **not** been completed: the pilot leaves the physical-device evidence gate
-unresolved. Historical models and scores below retain their original lab scope.
+Module 3 workflow assessment. At the time of this pilot, the 90-session expansion
+and new model training had **not** been completed. They were completed in the later
+final lab evaluation linked above. The physical-device evidence gate remains
+unresolved; categories describe configured emulator profiles, not verified models.
 
 ## Stage 1 evidence audit — 23 November 2026
 

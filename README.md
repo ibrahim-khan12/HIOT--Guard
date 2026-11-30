@@ -1,5 +1,14 @@
 # HIoT Mini-Hospital Network Lab
 
+This root README documents the Module 1 GNS3 traffic testbed. The current FYP
+milestone also has Module 2 passive monitoring, Module 3 asset discovery and
+Module 4 lab device classification. Read [evaluation traceability](EVALUATION_TRACEABILITY.md)
+for the proposal's functional requirements and open scope decisions, the
+[connected demo guide](EVALUATION_DEMO.md) for a fresh-traffic presentation, and
+the [30 November rehearsal](EVALUATION_REHEARSAL_20261130.md) for measured results.
+The old lab detection/iptables controls below are feasibility work; the current
+Module 5 detector and final response pipeline are not established by them.
+
 This is separate from the old scripted HTML prototype. It starts real processes, sends real TCP traffic, captures packets using Npcap/TShark, and derives its inventory and incident indicators from those packets. There is no pre-populated discovered inventory and no button that directly sets an incident score.
 
 ## Current verification status

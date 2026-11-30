@@ -54,5 +54,8 @@ Read the [architecture and commands](docs/MODULE3.md) and
 [evaluation and outstanding acceptance work](docs/MODULE3_EVALUATION.md).
 The [CI and delivery guide](docs/CI_CD.md) explains automatic browser checks,
 downloadable verified source packages and independent artifact validation.
-The offline/API phase is verified; fresh pinned-sensor MAC and full live hospital
-acceptance remain outstanding. Source organization does not change those claims.
+The offline/API checks and the 12 November 2026 GNS3 live acceptance passed,
+including fresh pump and CT protocol evidence, pinned-sensor MAC/frame references,
+and recovery after a Module 2 API interruption. See the evaluation record for the
+six checks and their limits. Module 2's separate 15-minute sustained-health check
+remains failed, so this does not establish uninterrupted capture coverage.
