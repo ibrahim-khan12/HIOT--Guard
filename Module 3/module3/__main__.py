@@ -31,6 +31,10 @@ def main():
                                     help="Read retained captures from this directory for one explicit --scope")
             p.add_argument("--assessment-tshark", help="TShark executable for live assessment")
             p.add_argument("--assessment-window", type=int, choices=(10, 30, 60, 120), default=120)
+            p.add_argument("--assessment-interval", type=float, default=1,
+                           help="Seconds between assessment refreshes, independently of inventory polling")
+            p.add_argument("--assessment-model", type=Path,
+                           help="Verified final-study fitted folder for inferred lab categories (requires 120 seconds)")
             p.add_argument("--module4-evaluation", type=Path, help="Saved Module 4 final-study report.json to display")
     p = sub.add_parser("import")
     p.add_argument("input")
@@ -46,6 +50,10 @@ def main():
     p.add_argument("--source-id", required=True)
     p.add_argument("--scope", required=True)
     args = parser.parse_args()
+    if getattr(args, 'assessment_model', None) and not getattr(args, 'live_assessment_root', None):
+        parser.error('--assessment-model requires --live-assessment-root')
+    if getattr(args,'assessment_interval',1) < .1:
+        parser.error('--assessment-interval must be at least 0.1 seconds')
     if args.activity_window < 1 or getattr(args, "interval", 5) < .1:
         parser.error("Activity window must be positive; polling interval must be >= 0.1 seconds")
     if args.command == "export-recording":
@@ -89,7 +97,7 @@ def main():
                 parser.error("TShark is required for live assessment; use --assessment-tshark to specify its path")
             try:
                 classification = LiveClassification(store, args.scope[0], args.live_assessment_root, tshark,
-                                                    args.assessment_window, args.interval)
+                                                    args.assessment_window, args.assessment_interval, model_root=args.assessment_model)
             except (OSError, ValueError, ImportError) as error:
                 parser.error(str(error))
         worker = None if args.offline else Worker(store, args.upstream, args.scope, args.interval)

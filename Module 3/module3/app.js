@@ -38,13 +38,13 @@ async function get(path){const r=await fetch(path);if(!r.ok)throw Error((await r
 function safe(task){return async(...args)=>{try{$('error').textContent='';await task(...args);}catch(e){$('error').textContent='Unable to load this view. '+e.message;}};}
 function show(view){if(!titles[view])return;currentView=view;for(const k of Object.keys(titles))$(k).hidden=k!==view;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.view===view?'page':'false'));$('pageTitle').textContent=titles[view][0];$('breadcrumbView').textContent=titles[view][0];$('pageSubtitle').textContent=titles[view][1];}
 function filters(){const p=new URLSearchParams();for(const [id,key] of [['search','q'],['scope','scope'],['presence','presence'],['registered','registered'],['review','review']])if($(id).value)p.set(key,$(id).value);return p;}
-function inputLabel(){return ({imported_snapshot:'Saved capture',connected:'Input connected',degraded:'Input degraded',unavailable:'Input unavailable',not_connected:'No input connected'})[status?.input?.state]||'Source information';}
+function inputLabel(){if(status?.input?.collector?.state==='stopped')return 'Capture stopped';return ({imported_snapshot:'Saved capture',connected:'Input connected',degraded:'Input degraded',unavailable:'Input unavailable',not_connected:'No input connected'})[status?.input?.state]||'Source information';}
 async function health(refreshDataset=true){
  status=await get('/api/status');$('inputState').textContent=inputLabel();$('inputState').className='status-pill'+(status.input.state==='unavailable'?' red':status.input.state==='degraded'?' amber':'');$('flowCount').textContent=number(status.canonical_flow_count);
  const chosen=$('scope').value,scopes=[...new Set(status.synchronizations.map(s=>s.scope))];
  $('scope').replaceChildren(new Option('All recordings',''),...scopes.map(s=>new Option(scopeName(s),s)));$('scope').value=scopes.includes(chosen)?chosen:'';$('scope').title=chosen||'All observation recordings';
- const offline=status.input.state==='imported_snapshot';
- $('sourceNote').replaceChildren(node('strong','',offline?'Recorded dataset. ':status.input.state==='connected'?'Passive input connected. ':'Observation source. '),document.createTextNode(offline?'You are viewing saved observations, not live network activity.':status.input.state==='connected'?'Inventory updates from Module 2; no active scans are performed.':'Stored inventory remains available when the monitoring input is unavailable.'));
+ const offline=status.input.state==='imported_snapshot',stopped=status.input.collector?.state==='stopped';
+ $('sourceNote').replaceChildren(node('strong','',stopped?'Capture stopped. ':offline?'Recorded dataset. ':status.input.state==='connected'?'Passive input connected. ':'Observation source. '),document.createTextNode(stopped?'The last captured observations remain available for inspection.':offline?'You are viewing saved observations, not live network activity.':status.input.state==='connected'?'Inventory updates from Module 2; no active scans are performed.':'Stored inventory remains available when the monitoring input is unavailable.'));
  renderHealth();if(refreshDataset)await loadDataset();
 }
 async function loadDataset(){
@@ -103,7 +103,13 @@ function renderAssessment(assessment){
  if(!assessment)return;
  const box=node('div','registry-entry');box.append(node('h3','subhead','Module 4 assessment'));
  if(assessment.state==='current'){
-  box.append(facts([['Device category',human(assessment.category)],['Observed workflow',(assessment.workflows||[]).map(human).join(', ')||'Insufficient evidence'],['Reason',human(assessment.reason)],['Observation',assessment.observed_seconds+' / '+assessment.window_seconds+' seconds'],['Method',human(assessment.method)],['Version',assessment.schema_version]]));
+  box.append(facts([['Inferred device category',human(assessment.category)],['Observed workflow',(assessment.workflows||[]).map(human).join(', ')||'Insufficient evidence'],['Reason',human(assessment.reason)],['Observation',assessment.observed_seconds+' / '+assessment.window_seconds+' seconds'],['Method',human(assessment.method)],['Version',assessment.schema_version]]));
+  if(assessment.model_sha256){
+   if(assessment.observed_services?.length)box.append(facts([['Observed service',assessment.observed_services.map(human).join(', ')]]));
+   box.append(facts([['Decision basis',human(assessment.decision_basis)],['Model',assessment.selected_candidate],['Model top category',human(assessment.model_candidate)],['Model score',(100*assessment.model_score).toFixed(2)+'%'],['Model acceptance threshold',(100*assessment.threshold).toFixed(2)+'%'],['Model decision',human(assessment.model_decision)],['Model reason',human(assessment.model_reason)]]));
+   box.append(node('p','fact-note','Category inferred within the evaluated lab scope. Physical device identity remains unverified. The model score belongs to its top category; the final decision also applies evidence rules.'));
+   box.append(technical({model_version:assessment.model_version,model_sha256:assessment.model_sha256,capture_id:assessment.capture_id,capture_sha256:assessment.capture_sha256,assessment_capture:assessment.assessment_capture,category_scope:assessment.category_scope},'Model and capture provenance'));
+  }
   box.append(technical(assessment.evidence,'Supporting packet references'));
  }else{
   box.append(node('p','fact-note',human(assessment.reason)));
