@@ -1,5 +1,7 @@
 # Connected Modules 1–4 evaluation demonstration
 
+For the corrected 120-second lab-category path, follow [Module 4 live classification](Module%204/docs/live-classification.md). The short workflow-only sequence below remains a narrower demonstration and does not invoke the frozen category model.
+
 This is a rehearsal script for the **implemented milestone**, not a claim that threat detection or containment is integrated. The live path is: GNS3-generated traffic → current Module 2 captured/parsed evidence → current Module 3 observed asset → current Module 4 conservative workflow/category assessment. The final 90-session classification scorecard is a separately recorded evaluation, not a prediction on every newly generated packet. The revised proposal uses a different module numbering and additionally promises vulnerability/recall correlation; use `EVALUATION_TRACEABILITY.md` to explain that open scope decision.
 
 ## Preflight (record pass/fail before the panel)
