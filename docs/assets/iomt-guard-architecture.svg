@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1580" viewBox="0 0 1440 1580" role="img" aria-labelledby="title desc">
+<title id="title">IoMT Guard architecture and technology stack</title>
+<desc id="desc">GNS3 traffic feeds Zeek and TShark monitoring, SQLite inventory and scikit-learn classification. Capture snapshots feed local detector development and alerts. Dashed paths mark pending context and response integration.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1224"/><stop offset="1" stop-color="#111f35"/></linearGradient>
+<linearGradient id="hero" x2="1" y2="0"><stop stop-color="#17334b"/><stop offset="1" stop-color="#14253e"/></linearGradient>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#80b8c9" stroke-width="1.5"/></marker>
+<marker id="futureArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#c5a4f5" stroke-width="1.5"/></marker>
+<style>
+text{font-family:Segoe UI,Arial,sans-serif;fill:#e5eefb}
+.title{font-size:34px;font-weight:700;letter-spacing:1px}.subtitle{font-size:16px;fill:#a4bad4}
+.label{font-size:12px;letter-spacing:1.5px;fill:#70d7d4;font-weight:700}
+.heading{font-size:21px;font-weight:650}.body{font-size:16px;fill:#c6d5e8}
+.small{font-size:14px;fill:#9eb3cd}.tech{font-size:14px;fill:#71ded5;font-weight:600}
+.arrow{fill:none;stroke:#80b8c9;stroke-width:2;marker-end:url(#arrow)}
+.future{fill:none;stroke:#c5a4f5;stroke-width:2;stroke-dasharray:7 6;marker-end:url(#futureArrow)}
+</style></defs>
+<rect width="1440" height="1580" rx="24" fill="url(#bg)"/>
+<rect x="38" y="38" width="5" height="64" rx="2" fill="#4dd6c8"/>
+<text x="60" y="65" class="title">IoMT GUARD</text>
+<text x="60" y="96" class="subtitle">Hospital network evidence → asset understanding → explainable detection → safe response</text>
+<rect x="1080" y="42" width="300" height="36" rx="18" fill="#1d3650"/>
+<text x="1230" y="65" text-anchor="middle" class="small">F26-057 · FULL PROJECT VIEW</text>
+<rect x="40" y="132" width="1360" height="224" rx="16" fill="url(#hero)" stroke="#376078" stroke-width="1.2" />
+<text x="64" y="161" class="label">01 / HOSPITAL TESTBED</text>
+<text x="64" y="192" class="heading">Independent traffic generators · 16 Docker actors · 3 network zones</text>
+<rect x="64" y="212" width="310" height="90" rx="16" fill="#102039" stroke="#2a5065" stroke-width="1.2" />
+<text x="80" y="237" class="label">STAFF</text>
+<text x="80" y="263" class="small">Nurses / vendor workstation</text>
+<text x="80" y="285" class="small">Unregistered endpoint</text>
+<rect x="398" y="212" width="310" height="90" rx="16" fill="#102039" stroke="#2a5065" stroke-width="1.2" />
+<text x="414" y="237" class="label">MEDICAL</text>
+<text x="414" y="263" class="small">10 medical-device emulators</text>
+<text x="414" y="285" class="small">Imaging + telemetry</text>
+<rect x="732" y="212" width="310" height="90" rx="16" fill="#102039" stroke="#2a5065" stroke-width="1.2" />
+<text x="748" y="237" class="label">SERVICES</text>
+<text x="748" y="263" class="small">PACS + EHR</text>
+<text x="748" y="285" class="small">DICOM / HL7 / HTTP</text>
+<rect x="1066" y="212" width="310" height="90" rx="16" fill="#102039" stroke="#2a5065" stroke-width="1.2" />
+<text x="1082" y="237" class="label">INLINE GATEWAY</text>
+<text x="1082" y="263" class="small">Linux routing + iptables</text>
+<text x="1082" y="285" class="small">Routed lab controls</text>
+<text x="64" y="333" class="tech">GNS3 2.2.x · VMware / Linux · Docker · Python · pynetdicom · pydicom</text>
+<path d="M250 356 V404" class="arrow"/>
+<text x="270" y="387" class="small">13 actor-link PCAP streams</text>
+<rect x="40" y="404" width="422" height="259" rx="16" fill="#14243b" stroke="#314966" stroke-width="1.2" />
+<text x="62" y="433" class="label">02 / IMPLEMENTED + EVALUATED</text>
+<text x="62" y="465" class="heading">PASSIVE MONITORING</text>
+<text x="62" y="497" class="body">Validate PCAP + capture health</text>
+<text x="62" y="522" class="body">Zeek flows + TShark decoding</text>
+<text x="62" y="547" class="body">DICOM / reassembled HL7</text>
+<text x="62" y="572" class="body">Canonical flows + frame evidence</text>
+<path d="M62 594 H440" stroke="#314966"/>
+<text x="62" y="620" class="tech">Python · Zeek · TShark</text>
+<text x="62" y="643" class="tech">Docker / SSH · SQLite WAL</text>
+<rect x="510" y="404" width="422" height="259" rx="16" fill="#14243b" stroke="#314966" stroke-width="1.2" />
+<text x="532" y="433" class="label">03 / IMPLEMENTED + EVALUATED</text>
+<text x="532" y="465" class="heading">ASSET DISCOVERY</text>
+<text x="532" y="497" class="body">Observed endpoint inventory</text>
+<text x="532" y="522" class="body">Peers, ports + last-seen history</text>
+<text x="532" y="547" class="body">Registry separate from observation</text>
+<text x="532" y="572" class="body">Evidence view + filtered exports</text>
+<path d="M532 594 H910" stroke="#314966"/>
+<text x="532" y="620" class="tech">Python · SQLite · HTTP API</text>
+<text x="532" y="643" class="tech">HTML · CSS · JavaScript</text>
+<rect x="980" y="404" width="420" height="259" rx="16" fill="#14243b" stroke="#314966" stroke-width="1.2" />
+<text x="1002" y="433" class="label">04 / IMPLEMENTED + EVALUATED</text>
+<text x="1002" y="465" class="heading">DEVICE CLASSIFICATION</text>
+<text x="1002" y="497" class="body">Evidence rules + ML comparison</text>
+<text x="1002" y="522" class="body">Ten emulator categories / unknown</text>
+<text x="1002" y="547" class="body">Workflow + method + explanation</text>
+<text x="1002" y="572" class="body">Revision-bound context handoff</text>
+<path d="M1002 594 H1378" stroke="#314966"/>
+<text x="1002" y="620" class="tech">scikit-learn · joblib</text>
+<text x="1002" y="643" class="tech">Random Forest / HistGB comparison</text>
+<path d="M462 532 H510" class="arrow"/>
+<path d="M932 532 H980" class="arrow"/>
+<path d="M250 663 V736" class="arrow"/>
+<text x="275" y="699" class="small">Packet snapshots → detector observations</text>
+<path d="M721 663 V705 H970 V736" class="future"/>
+<path d="M1190 663 V705 H970" class="future"/>
+<text x="742" y="692" class="small">Asset / category context: integration pending</text>
+<rect x="40" y="736" width="1360" height="337" rx="16" fill="#19283d" stroke="#b48a44" stroke-width="1.2" />
+<text x="64" y="768" class="label">05 / ATTACK + BEHAVIOR DETECTION</text>
+<rect x="1080" y="751" width="296" height="30" rx="15" fill="#4a3822"/>
+<text x="1093" y="772" class="small">LOCAL DEVELOPMENT / ACCEPTANCE OPEN</text>
+<text x="64" y="804" class="heading">Capture quality → features → detection events → grouped alerts</text>
+<rect x="64" y="826" width="424" height="155" rx="16" fill="#112238" stroke="#3d526a" stroke-width="1.2" />
+<text x="80" y="852" class="label">SIX CORE DETECTORS</text>
+<text x="80" y="881" class="body">Recon: sequential likelihood</text>
+<text x="80" y="906" class="body">Policy: explicit allowed paths</text>
+<text x="80" y="931" class="body">UDP / MQTT: CUSUM</text>
+<text x="80" y="956" class="body">ARP: conflicting address claims</text>
+<rect x="508" y="826" width="424" height="155" rx="16" fill="#112238" stroke="#3d526a" stroke-width="1.2" />
+<text x="524" y="852" class="label">SMB RESEARCH BRANCH</text>
+<text x="524" y="881" class="body">30-second packet-feature windows</text>
+<text x="524" y="906" class="body">Decision-tree training / inference</text>
+<text x="524" y="931" class="body">Encrypted-SMB dummy-file pilot</text>
+<text x="524" y="956" class="body">Independent validation pending</text>
+<rect x="952" y="826" width="424" height="155" rx="16" fill="#112238" stroke="#3d526a" stroke-width="1.2" />
+<text x="968" y="852" class="label">ALERTS + OPERATOR VIEW</text>
+<text x="968" y="881" class="body">SQLite event and alert storage</text>
+<text x="968" y="906" class="body">Reason + measurements + frames</text>
+<text x="968" y="931" class="body">Open / acknowledged / resolved</text>
+<text x="968" y="956" class="body">HTML / JavaScript dashboard</text>
+<text x="64" y="1014" class="tech">Python · TShark · SQLite · scikit-learn (SMB) · Samba / smbclient pilot</text>
+<text x="64" y="1044" class="small">Replay implemented; live-capture tools in development. Alert severity is separate from the final risk decision.</text>
+<path d="M720 1073 V1120" class="future"/>
+<rect x="40" y="1120" width="1360" height="223" rx="16" fill="#201e38" stroke="#9a7fbd" stroke-width="1.2" stroke-dasharray="8 6"/>
+<text x="64" y="1151" class="label">FULL-PROJECT RESPONSE / PLANNED INTEGRATION</text>
+<text x="64" y="1188" class="heading">RISK + SAFETY GATE</text>
+<text x="64" y="1220" class="body">Threat / identity confidence</text>
+<text x="64" y="1246" class="body">Approved flows + device criticality</text>
+<text x="64" y="1272" class="body">Review before full critical isolation</text>
+<text x="508" y="1188" class="heading">NETWORK ENFORCEMENT</text>
+<text x="508" y="1220" class="body">Selective block / scoped quarantine</text>
+<text x="508" y="1246" class="body">Existing lab: Linux iptables</text>
+<text x="508" y="1272" class="body">Future backend: nftables</text>
+<text x="952" y="1188" class="heading">VERIFY + AUDIT + RESTORE</text>
+<text x="952" y="1220" class="body">Blocked path fails as intended</text>
+<text x="952" y="1246" class="body">Approved clinical paths still work</text>
+<text x="952" y="1272" class="body">Approval, expiry + rollback evidence</text>
+<path d="M456 1230 H488" class="future"/>
+<path d="M900 1230 H932" class="future"/>
+<text x="64" y="1322" class="small">Response returns to the gateway; only routed paths are covered until bypass paths are addressed.</text>
+<rect x="40" y="1370" width="1360" height="100" rx="16" fill="#102235" stroke="#2a5264" stroke-width="1.2" />
+<text x="64" y="1400" class="label">SHARED EVIDENCE + ENGINEERING</text>
+<text x="64" y="1430" class="body">PCAP / SHA-256 / frame references · JSON / JSONL · SQLite · unittest · Playwright · GitHub Actions</text>
+<text x="64" y="1454" class="small">Modules 1–4 CI verified; Module 5 tests are local. Raw captures, runtime state and models stay outside source control.</text>
+<path d="M48 1511 H108" class="arrow"/>
+<text x="124" y="1516" class="small">Implemented / local development data path</text>
+<path d="M542 1511 H602" class="future"/>
+<text x="618" y="1516" class="small">Pending context or response integration</text>
+<text x="48" y="1550" class="small">AUTHORIZED SYNTHETIC LAB · emulator category is not a physical model · an alert is not proof of ransomware</text>
+</svg>
