@@ -1,164 +1,186 @@
-# HIoT Mini-Hospital Network Lab
+<div align="center">
 
-This is separate from the old scripted HTML prototype. It starts real processes, sends real TCP traffic, captures packets using Npcap/TShark, and derives its inventory and incident indicators from those packets. There is no pre-populated discovered inventory and no button that directly sets an incident score.
+# IoMT Guard
+**F26-057-HIoT-Guard · Hospital network visibility, device classification and threat detection**
 
-## Current verification status
+Discover endpoints. Inspect clinical protocol evidence. Classify supported workflows. Investigate suspicious communication.
 
-The current mini-hospital has **16 GNS3 actor containers plus 3 switches**: 10 medical-device emulators, a nurses workstation, a vendor workstation, an unregistered laptop, PACS, EHR, and the inline gateway. Thirteen actor links are captured independently. On 2026-10-06, all 26 tests passed, including a real Windows loopback PCAP run. The 16-container GNS3 topology also passed its seven-phase routed evaluation with per-device protocol checks: the latest cumulative report records 6,117 captured frames, 15 observed endpoint addresses, 156 PACS C-STORE receipts, 228 EHR HL7 receipts, and nonzero gateway DROP counters. See [HOSPITAL_EVALUATION.md](HOSPITAL_EVALUATION.md) for the measured criteria and limits.
+**Python · GNS3 · Docker · Zeek · TShark · SQLite · scikit-learn**
 
-The earlier six-node native Windows and GNS3 routed paths were exercised end-to-end on 2026-09-28. That GNS3 test used server 2.2.61, Docker 29.6.2, six running containers, three switches, and three PCAP streams decoded by TShark. Fresh requests and nonzero gateway DROP counters verified workstation containment and pump-to-PACS restriction. Pump HL7 telemetry continued during restriction; explicit lab approval stopped it, and reset restored the original paths.
+[Architecture](#system-architecture) · [Modules](#modules-and-functionality) · [Run locally](#run-locally) · [Evaluation](#evaluation-and-evidence)
 
-Earlier measured phases are saved in `gns3-verification-report.json` and `gns3-hospital-verification-report.json`; the current 16-container run is saved locally in `gns3-hospital-v2-verification-report.json` (ignored by Git because it includes raw lab evidence). These results validate isolated emulators only, not physical medical equipment, clinical deployment, or ransomware identification.
+</div>
 
-## Current Machine
+## Project overview
 
-- Imported VM: `D:\FYP\GNS3 VM\GNS3 VM.vmx`. Open this file in VMware, not its old OneDrive/C: location.
-- Last verified controller: `http://192.168.209.142` (port 80). The IP can change after a restart; check the VM information screen.
-- Current project: `HIoT Mini Hospital Expanded 20261006-144322`, tracked by `runs/gns3-hospital-v2-manifest.json`. Earlier projects and manifests are retained; the previous hospital's containers were stopped to free VM memory.
-- Current image: `iomt-hospital:2`, built inside the GNS3 Linux compute from `gns3-hospital-v2-image-source.zip`.
-- Nested virtualization is disabled. This tested topology uses Docker containers, not KVM-accelerated QEMU appliances.
-- The VM was moved from C: after that drive filled. Disk/config hashes were checked after the move; stale lock folders were retained under the VM folder rather than deleting disk files.
+IoMT Guard is an FYP for passive monitoring and security analysis of an authorized hospital-network testbed. Independent GNS3 actors generate synthetic imaging, telemetry and supporting hospital traffic. The tool captures that traffic, builds an evidence-backed inventory, classifies supported emulator categories or reports **unknown**, and develops explainable security alerts.
 
-The GNS3 web interface also displays the topology; the desktop GUI is not required to run this already prepared lab. Keep VMware/GNS3 management on the private host network. Do not expose the controller or node consoles to the internet.
+The full-project pipeline adds risk decisions and safety-aware containment: selectively block an offending path, quarantine a noncritical source when justified, and require review before fully isolating a safety-critical device. These response stages remain integration work. Earlier lab gateway controls establish feasibility, not completion of the final detector-to-containment pipeline.
 
-The managed project has `auto_close` disabled so closing/disconnecting its topology page does not stop the nodes. Host sleep still interrupts live capture connections; reconnect the capture session afterward. No Windows power or security settings were changed.
+**Repository branches:** this README is published on main. The evaluated Modules 1–4 implementation is on [module-4](https://github.com/ibrahim-khan12/HIOT--Guard/tree/module-4). Module 5 implementation remains local development; publishing this overview does not merge its source.
 
-## Share The Topology
+## System architecture
 
-The ready-to-import [portable GNS3 project](HIoT-Mini-Hospital-Expanded.gns3project) contains the 16 actors, 3 switches, and 18 links. It is a topology export, not a VM image or a prebuilt Docker image; it has no packet captures. Each teammate needs a GNS3 2.2.x VM/Linux Docker compute and must build `iomt-hospital:2` from `gns3-hospital-v2-image-source.zip` as described below.
+![IoMT Guard architecture and technology stack](docs/assets/iomt-guard-architecture.svg)
 
-1. Build the Docker image on that teammate's GNS3 Linux compute. The project references the exact tag `iomt-hospital:2`.
-2. In the GNS3 project list, choose **Import Project** (or **File > Import portable project** in the desktop GUI) and select `HIoT-Mini-Hospital-Expanded.gns3project`. This is a project, not an appliance.
-3. Run `run-live-iomt.cmd` once to prepare `.venv` and open the console, but do not start a capture session yet. In a fresh checkout, register the imported project using the name shown by GNS3. Replace the example address with that teammate's private VM IP:
+Solid arrows show implemented or local development data paths. Dashed arrows show context interfaces awaiting full integration and planned response. Module 5 has local development code; independent acceptance remains open. Monitoring observes traffic, while the future response controller must authorize and verify gateway changes.
 
-```powershell
-.\.venv\Scripts\python.exe attach_topology.py --gns3 http://192.168.56.101 --project-name "HIoT Mini Hospital Expanded 20261006-144322"
-```
+## Modules and functionality
 
-If GNS3 renamed the project during import, pass its actual name, or use `--project-id` with the ID shown by the GNS3 controller. The command validates every actor, switch, image tag, and link before writing `runs/gns3-hospital-v2-manifest.json`. It refuses to overwrite an existing manifest; keep separate checkouts or runs folders for separate labs.
-
-4. In the console, select **GNS3 routed lab**, enter the same private GNS3 URL, and select **Start session**. The console will reuse the imported project and capture its actor links. **Start normal traffic** to populate packet-derived inventory; use **Verify clinical paths** to check fresh service receipts.
-
-Starting a GNS3 session without importing or registering this archive remains supported: the adapter builds an equivalent new project automatically. The portable export is provided so teammates can see and share the exact topology, not because the builder requires it.
-
-## Run Now: Native Live Capture
-
-1. Open `D:\FYP\iomt-live\run-live-iomt.cmd`. It prepares an isolated Python environment and opens `http://127.0.0.1:8877/`.
-2. Expand **Lab session**, select **Native capture lab**, and select **Connect lab**. The page lists ten configured medical emulators; observed counts and protocol evidence remain empty until packets arrive. For the prepared VM, choose **GNS3 routed lab** instead and supply its current private controller address.
-3. Select **Start traffic**. Separate processes send CT, ultrasound, MRI, and X-ray synthetic DICOM C-ECHO/C-STORE; pump, bedside-monitor, lab-analyzer, ventilator, dialysis, and ECG synthetic HL7/MLLP telemetry; workstation EHR HTTP; and read-only vendor-to-pump HTTP.
-4. Filter the medical devices by DICOM or HL7/MLLP, or search a name/address. Select a device name to inspect captured AE titles, Verification SOP Class, or HL7 MSH sender/message type. Configured destinations are displayed separately from captured protocols.
-5. Select **Check clinical paths**. All twelve normal-source checks should succeed. Inspect the per-source results, PACS/EHR/pump service receipts, and recent packets on the same page. Service totals can persist across sessions; they are not per-session throughput measurements.
-6. Select **Download session JSON** to export the backend's full session evidence. Use **Pause traffic** when idle and **End session** to close capture and save the session report and PCAPs.
-
-The browser is the **Module 1 traffic-generation view**. Select **GNS3 controlled scenarios** for observe-only tests alongside normal hospital traffic. See [the scenario setup and verification guide](SCENARIOS.md). The original **GNS3 routed lab** profile supports the automated `verify_gns3.py` containment evaluation. If restrictions are active in that profile, the page offers **Restore baseline paths**.
-
-Native enforcement is a peer-IP service ACL at disposable PACS/EHR/pump services. It is NOT routed network isolation, an OS firewall, or GNS3. The Module 1 page identifies the selected runtime and packet source.
-
-Capture is restricted to `127.77.0.0/16`; other Wi-Fi or user traffic is not monitored. Files go into `runs/<session>/`; stopping a session also saves its measured state and receipts to `report.json`. A session stops capturing at approximately 32 MB. Restart the session after that limit. Pause traffic or stop the session when not demonstrating it.
-
-## GNS3 Runtime Setup
-
-Use GNS3 **2.2.x**, preferably matching GUI and VM versions. This adapter does not support the different GNS3 3.x API.
-
-Official downloads and installation references:
-
-- [GNS3 GUI releases](https://github.com/GNS3/gns3-gui/releases)
-- [GNS3 VM download guide](https://docs.gns3.com/docs/getting-started/installation/download-gns3-vm)
-- [Windows installation](https://docs.gns3.com/docs/getting-started/installation/windows)
-- [VM setup wizard](https://docs.gns3.com/docs/getting-started/setup-wizard-gns3-vm)
-
-VMware Workstation is installed on this machine. The lightweight lab uses containers, not six full Windows/Linux VMs and not licensed Cisco images. A 2-vCPU, 2-GB allocation is a starting point; measure resource usage before increasing it. The successful test on this host used 1 vCPU and 2 GB RAM. The host has around 8 GB RAM. Reserve about 15 GB free disk space as a practical fresh setup/build budget, and store the VM on a drive with adequate free space. Do not delete other project files to make room automatically.
-
-1. Install the GNS3 GUI and import the matching VMware GNS3 VM using the official guide. Complete license/admin prompts yourself. Enable the VM compute in GNS3. Keep management on a private network, not the public internet.
-2. Copy `gns3-hospital-v2-image-source.zip` into the GNS3 VM using an authorized VM account, shared folder, or SCP. Extract it into a new working directory in the VM.
-3. In that directory, use the VM shell to build the image:
-
-```sh
-sudo docker build -t iomt-hospital:2 .
-sudo docker image inspect iomt-hospital:2
-```
-
-Build the image on the actual GNS3 Linux compute, NOT only in Windows Docker Desktop. The initial build needs internet for the official Python base image, Debian packages, and pinned PyPI libraries. The finished data-plane topology has no cloud/NAT/internet connection.
-
-4. Open the live PoC, stop any native session, select **GNS3 routed lab**, enter the private controller IP/port shown by GNS3, and select **Start session**. A GNS3 VM controller commonly listens on port 80, while a Windows local controller commonly uses 3080. Use the actual address shown in your setup, not a guessed port.
-5. The adapter creates a new `HIoT Mini Hospital Expanded <timestamp>` project, adds the containers/switches/links, starts the nodes, and streams thirteen actor-link captures through TShark. It saves project IDs in `runs/gns3-hospital-v2-manifest.json`; reconnecting reuses this project. Setup failures retain the manifest and project so retries can resume missing steps.
-6. Open the same generated project in GNS3 to show the panel the topology and running nodes. Each actor uses an HTTP console: open its console in GNS3 to start/stop traffic or run a bounded probe directly from the node, independently of the monitoring dashboard. This is a useful way to prove that traffic drives the tool rather than a scripted incident button.
-7. Run the native demonstration sequence above. In this mode, **Gateway Rule Evidence** should contain actual `iptables -nvL IOMT_LAB` output. Verify both blocking and the preserved clinical paths using new application requests, not just green/red icons.
-
-If the controller uses Basic authentication, set `GNS3_USER` and `GNS3_PASSWORD` in the process environment before starting the backend. Do not put credentials in the browser URL or commit them. Keep the controller and its console-forwarding ports on a trusted private lab network.
-
-## Topology
-
-```text
-Nurses workstation .10 -- staff switch ------ eth0 10.77.10.1
-Vendor workstation .20 --/                          |
-Unregistered laptop .90 --/                          |
-                                                    Linux gateway
-Pump .20 ------------ medical switch -------- eth1 10.77.20.1
-CT .30 ----------------/                             |
-Ultrasound .40 --------/                             |
-Bedside monitor .50 --/                              |
-Lab analyzer .60 -----/                              |
-MRI scanner .70 ------/                              |
-Portable X-ray .80 ---/                              |
-Ventilator .90 -------/                              |
-Dialysis .100 --------/                              |
-ECG monitor .110 -----/                              |
-PACS .30 ------------- services switch ------- eth2 10.77.30.1
-EHR .40 --------------/
-```
-
-The staff, medical, and services networks are `10.77.10.0/24`, `10.77.20.0/24`, and `10.77.30.0/24`. All cross-zone traffic traverses the gateway; **same-zone traffic does not**, so this is not general isolation of every medical-device path. The gateway has no external uplink. Its rules modify only the `IOMT_LAB` chain inside that disposable container. Workstation quarantine blocks traffic to/from its lab IP. Pump restriction allows only its EHR HL7 path and established replies; full isolation blocks both directions after lab approval. Host Windows firewall rules are never changed.
-
-| Actor | Legitimate synthetic traffic | Service-side proof |
+| Module | Purpose | Status |
 | --- | --- | --- |
-| CT and ultrasound emulators | Separate DICOM C-ECHO and C-STORE studies to PACS | PACS echo/store counters and receipts |
-| Infusion pump emulator | HL7 ORU rate observation to EHR | Matching MLLP ACK and EHR receipt |
-| Bedside monitor emulator | HL7 ORU heart-rate observation to EHR | Matching MLLP ACK and EHR receipt |
-| Laboratory analyzer emulator | HL7 ORU glucose observation to EHR | Matching MLLP ACK and EHR receipt |
-| MRI and portable X-ray emulators | Separate synthetic DICOM C-ECHO and C-STORE studies to PACS | PACS echo/store counters and receipts |
-| Ventilator emulator | HL7 ORU respiratory-rate observation to EHR | Matching MLLP ACK and EHR receipt |
-| Dialysis machine emulator | HL7 ORU blood-flow observation to EHR | Matching MLLP ACK and EHR receipt |
-| ECG monitor emulator | HL7 ORU heart-rate observation to EHR | Matching MLLP ACK and EHR receipt |
-| Nurses workstation | HTTP EHR health request | EHR receipt |
-| Vendor workstation | Read-only HTTP pump maintenance status | Pump receipt; denied after restriction |
-| Unregistered laptop | One manual EHR health request | Captured unknown IP, no authorized role |
+| **1 — Hospital testbed** | Generate reproducible clinical and supporting traffic in an isolated network. | Implemented; routed lab evaluated. |
+| **2 — Passive monitoring** | Capture, validate, parse, correlate and retain packet-backed observations. | Implemented; clean-state endurance passed with remaining limitations. |
+| **3 — Asset discovery** | Persist observed endpoints, communications, registry context and provenance. | Implemented; offline, live and browser checks recorded. |
+| **4 — Device classification** | Infer supported emulator categories and explain uncertainty. | Lab study complete; physical-device generalization unverified. |
+| **5 — Attack and behavior detection** | Produce explainable events and grouped alerts using sequential, policy, statistical and SMB analysis. | Local development: core replay, alert UI, live-capture tools and SMB pilot; full acceptance pending. |
 
-All records use invented `LAB_ONLY` identity and fixed synthetic values; no patient data or device control commands are present. Source labels come from the lab configuration, while protocol evidence comes from captured packets and service receipts. The PACS counts C-STORE success but does not persist studies. The extra critical-role labels do not imply that all critical devices have containment policies yet. This testbed does not claim genuine manufacturer fingerprinting.
+These numbers follow the repository's implementation map. The approved proposal uses a different module map and includes vulnerability/advisory objectives. Reconcile scope and numbering with the supervisor using the [requirements-to-evidence matrix](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/EVALUATION_TRACEABILITY.md).
 
-## What Is Measured
+### Module 1 — Hospital traffic testbed
 
-- Inventory: source/destination addresses actually observed in captured TCP frames.
-- Protocol classification: TShark's real DICOM dissector plus HL7 MLLP/MSH or HTTP payload evidence. Port numbers alone do not establish DICOM or HL7.
-- Registry enrichment: expected role and safety criticality come from the authorized lab registry in `config.py`. These are not inferred device-model claims. A pump emulator's synthetic HL7 is not a vendor infusion-pump control protocol.
-- Workstation rule, 60-second window: 30 points for unexpected connections to at least two destinations, 30 for SMB/RDP ports, and 25 for at least six unexpected destination/service pairs. All three together produce 85 and request quarantine. Retransmitted SYNs are not separate attempts. These are explainable lab heuristics, not a trained ML model or proof of malware.
-- Pump rule: at least three fresh unexpected connections request restriction. They never automatically request full isolation.
-- Outcome: fresh protocol success/failure, PACS/EHR/pump service receipts, applied-policy audit, and (in GNS3) gateway rule/counter output.
-- Risk history: the incident peak is retained until policy reset, even when new normal traffic reduces the rolling-window score. The detection audit records the observed counts at the decision time.
+- Runs **16 GNS3 actor containers and three switches**: ten medical-device emulators, nurses/vendor workstations, an unregistered laptop, PACS, EHR and a Linux gateway.
+- Separates staff, medical and services networks and independently captures 13 actor links.
+- Generates DICOM C-ECHO/C-STORE, synthetic HL7/MLLP telemetry, EHR HTTP and read-only vendor-maintenance traffic.
+- Provides independent node controls and service receipts to corroborate traffic outside the monitoring UI. Native Windows capture is a smaller development alternative.
 
-Phishing, credential theft, SMB authentication/exploitation, encryption, and ransomware payloads are NOT implemented. The demonstration represents post-compromise reconnaissance/lateral-movement indicators only. No arbitrary target IP, exploit, malware, patient data, or real medical equipment is used.
+**Stack:** GNS3 2.2.x, VMware-hosted Linux, Docker, Python, pynetdicom, pydicom and lab iptables controls.<br>
+**Output:** real lab packets, PCAPs and service receipts.<br>
+**Console:** http://127.0.0.1:8877/<br>
+**Documentation:** [setup and topology](MODULE1_LAB_GUIDE.md), [evaluation](HOSPITAL_EVALUATION.md), [portable GNS3 project](HIoT-Mini-Hospital-Expanded.gns3project).
 
-## Tests
+Same-subnet traffic may bypass the routed gateway. Emulated roles do not establish physical-device identity.
 
-From this directory, using the isolated environment:
+### Module 2 — Passive monitoring and protocol processing
 
-```powershell
-$env:IOMT_INTEGRATION='1'
-.\.venv\Scripts\python.exe -m unittest test_live -v
-```
+- Accepts saved PCAPs or live GNS3 streams; validates complete records and maintains a bounded capture spool.
+- Uses a pinned Linux sensor for Zeek connection logs and TShark decoding.
+- Extracts DICOM association and reassembled HL7/MLLP evidence with supporting capture/frame references.
+- Normalizes observations as **hiot.monitoring.v1**, correlates overlapping TCP captures without summing duplicate counters, and persists canonical history.
+- Exposes processing/capture health, summaries, JSONL export and a local browser/API.
 
-Stop an existing native session first: integration tests deliberately refuse to take over occupied management ports. The integration test starts real services, captures real packets, checks DICOM/HL7 parsing, observes detection, verifies ACL effects and pump safety, and stops its processes afterward. Unit tests additionally check quiet networks, expected clinical flows, retransmission handling, and scoped gateway rule construction.
+**Stack:** Python, Zeek 8.0.10, sensor TShark 4.4.19, Docker, Paramiko/SSH, SQLite WAL and HTML/JavaScript. Exact pins are in [toolchain.json](module2/toolchain.json); local experiments record their own tool versions.<br>
+**Output:** canonical flows, protocol evidence, manifests, integrity findings and health records.<br>
+**Console:** http://127.0.0.1:8878/<br>
+**Documentation:** [guide and API](MODULE2.md), [evaluation](MODULE2_EVALUATION.md), [endurance follow-up](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/MODULE2_SUSTAINED_FOLLOWUP.md).
 
-To evaluate the expanded routed lab against the running local console after rebuilding the new GNS3 image:
+Live analysis uses periodic PCAP snapshots. The fresh-state 15-minute run passed; historical large-state degradation and sustained downstream-assessment freshness remain open. Capture-drop counters were unavailable.
 
-```powershell
-.\.venv\Scripts\python.exe verify_gns3.py --gns3 http://192.168.209.142 --output gns3-hospital-v2-verification-report.json
-```
+### Module 3 — Asset discovery and inventory
 
-Use the VM's current address. This command creates/reuses only the current managed project, checks thirteen packet streams, all twelve legitimate paths, unknown-endpoint discovery, service receipts, gateway DROP counters, and policy preservation, then saves measured phases. It refuses to take over a different active capture session. **Do not present earlier project reports as evidence for the current topology.** Zeek, trained ML classification, physical IoMT hardware, and hospital deployment are outside this first testbed module.
+- Discovers endpoints from actual observations and distinguishes transmitters from addressed-only entries.
+- Persists peers, ports, protocols, last-seen activity and an audit timeline.
+- Separates configured registry roles/criticality from observed facts and unresolved identity.
+- Displays evidence, MAC limitations, synchronization health and filtered inventory exports.
+- Hosts the endpoint view and revision-bound Module 4 context interface.
 
-## Module 2 Passive Monitoring
+**Stack:** Python service/API, SQLite, HTML, CSS and JavaScript; HTTP synchronization with Module 2.<br>
+**Output:** asset profiles, communication relationships, change history and inventory export.<br>
+**Console:** http://127.0.0.1:8879/<br>
+**Documentation:** [README](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%203/README.md), [architecture/API](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%203/docs/MODULE3.md), [evaluation](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%203/docs/MODULE3_EVALUATION.md).
 
-The `module-2` branch adds an independent Zeek/TShark monitoring pipeline, SQLite connection history, medical-protocol evidence, cross-link TCP correlation, JSONL export and a console on `http://127.0.0.1:8878/`. Module 1 continues to generate traffic on port 8877. Module 2's live mode uses periodic PCAP snapshot analysis, with a visible processing interval and capture health.
+An IP-based registry match is configured context, not authenticated identity. Passive discovery cannot establish the presence of a silent endpoint.
 
-Install `requirements-module2.txt`, prepare the pinned Linux sensor, and run `run-module2.cmd`. See [MODULE2.md](MODULE2.md) for setup, the versioned data contract, API, capture retention, test commands and limitations. Actual run results are documented in [MODULE2_EVALUATION.md](MODULE2_EVALUATION.md).
+### Module 4 — Device category classification
+
+- Assesses ten configured categories: infusion pump, CT, MRI, ultrasound, portable X-ray, bedside monitor, lab analyzer, ventilator, dialysis machine and ECG monitor.
+- Uses protocol/transaction evidence and rules; compares a Random Forest fallback with histogram gradient boosting in the final study.
+- Retains **unknown** for unsupported or insufficient evidence and does not infer manufacturer, firmware or clinical criticality.
+- Displays workflow, method/version, observation coverage, explanation and packet references in Module 3.
+- Exposes the revision-bound endpoint context at <code>/api/assets/{asset_id}/module4-handoff</code>.
+
+**Stack:** Python, scikit-learn 1.7.2, joblib 1.6.0, Zeek/TShark evidence; Python and HAPI/DCMTK experiment stacks.<br>
+**Output:** category or unknown, workflow, supporting evidence, method/version and assessment state.<br>
+**Documentation:** [README](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%204/README.md), [final results](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%204/docs/FINAL_EVALUATION_RESULTS.md), [evaluation protocol](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%204/docs/FINAL_EVALUATION_PROTOCOL.md).
+
+The 90-session study reported **0.700 ten-category macro F1** in both familiar and transfer cohorts at 120 seconds. The selected ML fallback added zero correct decisions at that primary window. These are emulator-study results. The conservative live workflow assessment is a separate view.
+
+### Module 5 — Attack and behavior detection
+
+The local implementation has six core replay detectors plus a separate SMB research branch.
+
+| Detection objective | Method and observed evidence |
+| --- | --- |
+| Suspected reconnaissance | TRW-inspired sequential likelihood updates from connection outcomes across destination services. |
+| Unexpected device communication | Check TCP SYNs/UDP datagrams against explicit segment/VLAN source policies. |
+| Single-source UDP burst | CUSUM over complete one-second source/target counts. |
+| Multi-source UDP burst | Destination-level CUSUM with contributing-source correlation. |
+| Abnormal MQTT publishing | CUSUM over decoded PUBLISH messages after TCP reassembly. |
+| ARP address conflict | Compare IP-to-MAC claims within a segment/VLAN and account for approved changes. |
+| Suspected ransomware-like SMB activity | Separate 30-second packet-feature extraction and decision-tree training/inference tools; validated detection performance pending. |
+
+- Replay records capture hashes, timestamps, frames, measurements and detector configuration.
+- SQLite alert storage groups related events and supports open, acknowledged and resolved states; resolution requires a reason.
+- A local security dashboard displays alerts and evidence.
+- <code>live_capture.py</code> follows an append-only Module 2 capture/spool segment, pins evidence snapshots and deduplicates events. <code>live_demo.py</code> orchestrates a bounded policy-alert demonstration; complete live acceptance is still required.
+- Optional Module 4 handoffs enrich replay events. The live development path currently uses configured lab-registry context; complete Module 3/4 context integration remains pending.
+- SMB tools validate recording splits and exclude incomplete/transition windows. The encrypted-SMB dummy-file pilot establishes extraction feasibility, not ransomware accuracy.
+
+**Stack:** Python, TShark, Module 2 PCAP utilities, SQLite and HTML/JavaScript; scikit-learn decision trees for SMB; Samba/smbclient and GNS3 for the pilot. BigML is used only for an optional published-model compatibility check.<br>
+**Output:** events, grouped alerts, packet provenance and separate SMB feature/evaluation artifacts.<br>
+**Development dashboard:** http://127.0.0.1:8765/ when explicitly started.<br>
+**Documentation:** README (local Module 5 document), contracts and replay (local Module 5 document), implementation blueprint (local Module 5 document), SMB pilot (local Module 5 document).
+
+Module 5 source and the local documents named above have not been committed to GitHub. They will be linked after review and publication. Thresholds are development examples. Independent held-out evaluation, benign-hour false-alert measurements, continuous live integration and validated SMB discrimination remain open. Alert severity is not the final safety-aware risk decision.
+
+## Full-project response roadmap
+
+The intended decision layer combines **threat evidence, identity confidence, approved communication policy and configured criticality**. It selects an explainable alert, selective path block, noncritical-source quarantine, or approval request for full critical-device isolation.
+
+The planned response adapter applies scoped gateway policy, verifies both blocked paths and preserved clinical flows, and records approval, expiry and rollback. The existing lab uses **iptables**; **nftables is a proposed future backend**. Final detector-to-response integration and vulnerability/recall correlation remain open scope items.
+
+## Technology stack
+
+| Layer | Technologies | Boundary |
+| --- | --- | --- |
+| Testbed | GNS3 2.2.x, VMware Workstation, Linux, Docker | Private synthetic lab. |
+| Clinical traffic | Python, pynetdicom, pydicom; DICOM, HL7/MLLP, HTTP | Invented data and emulated workflows. |
+| Capture/analysis | GNS3 PCAP streams, Zeek, TShark; Npcap in native Windows mode | Versions recorded with evidence. |
+| Backend/storage | Python, standard-library HTTP services, SQLite/WAL, JSON/JSONL | Separate local services. |
+| Classification | scikit-learn, Random Forest, histogram gradient boosting, joblib | Emulator study and live workflow assessment. |
+| Detection | TRW-inspired logic, explicit policies, CUSUM, ARP consistency; SMB tree tools | Module 5 development. |
+| UI | HTML, CSS, JavaScript | Module consoles and evidence views. |
+| Verification | unittest, Node.js, Playwright, GitHub Actions | Modules 1–4 CI; Module 5 local tests separately. |
+| Response | Linux iptables lab controls; planned nftables adapter | Final integration pending. |
+
+## Run locally
+
+Use the [lab guide](MODULE1_LAB_GUIDE.md) to prepare GNS3 and build **iomt-hospital:2**. Importing a topology does not supply its Docker image. For the Modules 1–4 setup below, use the module-4 branch in a separate checkout first:
+
+    git clone --branch module-4 https://github.com/ibrahim-khan12/HIOT--Guard.git iomt-guard
+    cd iomt-guard
+    python -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements-module2.txt -r "Module 4/requirements-module4.txt"
+
+| Component | Entry point | Prerequisite |
+| --- | --- | --- |
+| Module 1 | <code>run-live-iomt.cmd</code> | GNS3 compute/image or native capture setup. |
+| Module 2 | <code>run-module2.cmd</code> | Pinned sensor setup; Module 1 captures for live operation. |
+| Module 3 | <code>Module 3/run-module3.cmd</code> | Module 2 service or explicit offline inventory import. |
+| Module 4 | Integrated assessment in Module 3; <code>python -m module4 --help</code> | Recorded evidence and trusted local artifacts for experiments. |
+| Module 5 | Commands in REPLAY.md (local Module 5 document) | Local Module 5 files, PCAP/TShark and explicit configuration. |
+
+Use the VM's actual private address. Set up/authenticate the sensor through the Module 2 guide. A fresh checkout contains source, not populated inventory, saved captures or trained models.
+
+## Evaluation and evidence
+
+- [Requirements, tests, results and limitations](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/EVALUATION_TRACEABILITY.md)
+- [Connected GNS3 Modules 1–4 demo](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/EVALUATION_DEMO.md)
+- [30 November 2026 rehearsal](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/EVALUATION_REHEARSAL_20261130.md)
+- [Module 2 sustained-health follow-up](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/MODULE2_SUSTAINED_FOLLOWUP.md)
+- [Module 4 final results](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%204/docs/FINAL_EVALUATION_RESULTS.md)
+- Module 5 replay and scoring contract (local Module 5 document)
+
+The Modules 1–4 revision **9d70772** passed [hosted Python and browser checks](https://github.com/ibrahim-khan12/HIOT--Guard/actions/runs/46481615950). This is not Module 5 acceptance.
+
+From the repository root, run:
+
+    .\.venv\Scripts\python.exe -m unittest test_live test_module2 -v
+    .\.venv\Scripts\python.exe -m unittest discover -s "Module 3/tests" -v
+    .\.venv\Scripts\python.exe -m unittest discover -s "Module 4/tests" -v
+
+Module 5's local test setup is in its README. Captures, databases, runtime/model artifacts, virtual environments and caches are excluded from the source checkout. Keep failed results alongside successful evidence.
+
+## Safety and scope
+
+Use authorized lab networks and synthetic data. No patient data, live medical-device control or ransomware payload is required. Protocol evidence does not authenticate a device; suspicious communication does not prove malware; unknown endpoints are not automatically malicious. Containment must account for gateway bypass paths and verify preservation of approved clinical communication.
