@@ -1,6 +1,7 @@
 """Bounded offline sensor transport inside the explicitly owned pilot project."""
 import base64
 import json
+import gzip
 from pathlib import Path
 import subprocess
 import time
@@ -10,7 +11,7 @@ from gns3 import GNS3
 from module2.sensor import DICOM_CONTEXT_FIELDS, tshark_fields
 
 WORKER = r'''
-import base64,json,os,subprocess,tempfile
+import base64,json,os,subprocess,tempfile,gzip
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,HTTPServer
 class API(BaseHTTPRequestHandler):
@@ -27,7 +28,7 @@ class API(BaseHTTPRequestHandler):
    output={"returncode":run.returncode,"stderr":run.stderr.decode(errors="replace"),
            "version":subprocess.check_output(["zeek","--version"],text=True).strip(),
            "files":{name:(p/name).read_text() for name in ("conn.log","weird.log","capture_loss.log") if (p/name).exists()}}
-  raw=json.dumps(output).encode(); self.send_response(200); self.send_header("Content-Length",str(len(raw)));self.end_headers();self.wfile.write(raw)
+  raw=gzip.compress(json.dumps(output).encode()); self.send_response(200); self.send_header("Content-Type","application/gzip");self.send_header("Content-Length",str(len(raw)));self.end_headers();self.wfile.write(raw);self.wfile.flush()
  def log_message(self,*args): pass
 HTTPServer(("0.0.0.0",8080),API).serve_forever()
 '''
@@ -64,9 +65,19 @@ class PilotSensor:
         request = urllib.request.Request(self.url, data=json.dumps({"pcap": base64.b64encode(raw).decode()}).encode(),
                                          headers={"Authorization": "Bearer " + self.manifest["token"], "Content-Type": "application/json"})
         with urllib.request.urlopen(request, timeout=150) as response:
-            data = response.read(64*1024*1024+1)
-        if len(data) > 64*1024*1024:
+            declared = int(response.headers.get('Content-Length', '0'))
+            if not 0 < declared <= 64*1024*1024:
+                raise ValueError('Invalid sensor response length')
+            data = response.read()  # Enforce Content-Length, including premature EOF.
+            compressed = response.headers.get('Content-Type') == 'application/gzip'
+        if len(data) != declared or len(data) > 64*1024*1024:
             raise ValueError("Sensor output exceeds bound")
+        if compressed:
+            import io
+            with gzip.GzipFile(fileobj=io.BytesIO(data)) as decoded:
+                data = decoded.read(64*1024*1024+1)
+            if len(data) > 64*1024*1024:
+                raise ValueError('Decoded sensor response exceeds bound')
         result = json.loads(data)
         if result["returncode"]:
             raise RuntimeError(result["stderr"])
