@@ -37,8 +37,6 @@ jobs:
             python -m unittest test_module2_hardening -v
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
-      - name: Test Module 3 discovery
-        run: python -m unittest discover -s "Module 3/tests" -v
       - name: Install Module 4 dependencies when present
         shell: pwsh
         run: |
@@ -46,6 +44,8 @@ jobs:
             python -m pip install -r 'Module 4/requirements-module4.txt'
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+      - name: Test Module 3 discovery
+        run: python -m unittest discover -s "Module 3/tests" -v
       - name: Test Module 4 classification when present
         shell: pwsh
         run: |
