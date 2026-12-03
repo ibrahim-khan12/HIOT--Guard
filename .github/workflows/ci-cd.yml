@@ -30,8 +30,29 @@ jobs:
         run: python -m pip install -r requirements-module2.txt
       - name: Test Modules 1 and 2
         run: python -m unittest test_live test_module2 -v
+      - name: Test Module 2 hardening when present
+        shell: pwsh
+        run: |
+          if (Test-Path -LiteralPath 'test_module2_hardening.py') {
+            python -m unittest test_module2_hardening -v
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Install Module 4 dependencies when present
+        shell: pwsh
+        run: |
+          if (Test-Path -LiteralPath 'Module 4/requirements-module4.txt') {
+            python -m pip install -r 'Module 4/requirements-module4.txt'
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
       - name: Test Module 3 discovery
         run: python -m unittest discover -s "Module 3/tests" -v
+      - name: Test Module 4 classification when present
+        shell: pwsh
+        run: |
+          if (Test-Path -LiteralPath 'Module 4/tests') {
+            python -m unittest discover -s 'Module 4/tests' -p 'test_*.py' -v
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
   module3-browser:
     name: Verify Module 3 Browser
@@ -85,7 +106,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install smoke-test dependencies
-        run: python -m pip install -r requirements-module2.txt
+        run: python -m pip install -r requirements-module2.txt -r "Module 4/requirements-module4.txt"
       - name: Build committed-source release
         run: python "Module 3/tools/package_module3.py" --output runs/module3-delivery
       - name: Verify extracted release
@@ -125,7 +146,7 @@ jobs:
           $release = Join-Path $unpack "hiot-guard-module3"
           "MODULE3_RELEASE_ROOT=$release" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - name: Install dependencies from delivered requirements
-        run: python -m pip install -r "$env:MODULE3_RELEASE_ROOT/requirements-module2.txt"
+        run: python -m pip install -r "$env:MODULE3_RELEASE_ROOT/requirements-module2.txt" -r "$env:MODULE3_RELEASE_ROOT/Module 4/requirements-module4.txt"
       - name: Verify delivered tests and API independently
         run: python "$env:MODULE3_RELEASE_ROOT/Module 3/tools/package_module3.py" --verify "$env:GITHUB_WORKSPACE/delivery/hiot-guard-module3.zip" | Tee-Object -FilePath delivery/independent-smoke.json
       - name: Save independent delivery verification
