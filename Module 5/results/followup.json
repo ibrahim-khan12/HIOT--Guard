@@ -1,0 +1,1404 @@
+{
+  "live": [
+    {
+      "kind": "policy",
+      "delay": 5.808475971221924,
+      "digest": "79997d013f4aaeec84f3ae3e07ccc9e405f1caca52b9de4a0cd90b8244b9a8a9",
+      "frame_count": 1,
+      "source": "Hospital pump",
+      "folder": "module5-connected-verified-02"
+    },
+    {
+      "kind": "recon",
+      "delay": 7.069,
+      "digest": "b901a5ef130e71da2a70a9a97d4d447ef1e5f92f553d10649ac94350f48e86a5",
+      "frame_count": 6,
+      "source": "Isolated live control",
+      "folder": "module5-controls-03\\recon"
+    },
+    {
+      "kind": "udp",
+      "delay": 7.633,
+      "digest": "ceb4e9b7e0d71512ba29576506830c49adba404496474519b241b9fc07b43dac",
+      "frame_count": 47,
+      "source": "Isolated live control",
+      "folder": "module5-controls-03\\udp"
+    },
+    {
+      "kind": "multi_udp",
+      "delay": 9.693,
+      "digest": "6086bee3fb44dd02a39e1be92b0e2405daf39cb878df18474f4171c976c30a61",
+      "frame_count": 104,
+      "source": "Isolated live control",
+      "folder": "module5-controls-03\\multi_udp"
+    },
+    {
+      "kind": "mqtt",
+      "delay": 9.213,
+      "digest": "5609cf532c624a0333aff7c4dd19d4965cd973c24998d5f9c852ba8fda02ca4f",
+      "frame_count": 17,
+      "source": "Isolated live control",
+      "folder": "module5-controls-03\\mqtt"
+    },
+    {
+      "kind": "arp",
+      "delay": 3.129,
+      "digest": "20d7a67f1bc206f9a7c5e111e03fd459472720e81a4c48df38e515af73a6cb34",
+      "frame_count": 2,
+      "source": "Isolated live control",
+      "folder": "module5-controls-03\\arp"
+    }
+  ],
+  "transfers": [
+    {
+      "recording": "encrypted-coverage-03",
+      "digest": "4e12bcb201bcace0462103b6795677fc1bc70e5c62a6a282042052a5ae715606",
+      "transport": "encrypted",
+      "seed": 730019,
+      "excluded_complete_windows": 10,
+      "exclusion_reasons": [
+        [
+          "nonmonotonic_capture"
+        ]
+      ],
+      "clean": 0,
+      "mixed": 0,
+      "windows": [],
+      "metrics": {
+        "baseline": {
+          "hits": 0,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "summary_tree": {
+          "hits": 0,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "deployed": {
+          "hits": 0,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    {
+      "recording": "transfer-01",
+      "digest": "b6ab8a009d9f8a38ee670635eb6d43793b5c61fc3529c051ae9ce2efbcdaa3a6",
+      "transport": "signed",
+      "seed": 782117,
+      "excluded_complete_windows": 0,
+      "exclusion_reasons": [
+        []
+      ],
+      "clean": 5,
+      "mixed": 5,
+      "windows": [
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796203221.604000000",
+          "stream": "0",
+          "baseline": true,
+          "summary_tree": true,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "backup",
+          "start": "1796203251.604000000",
+          "stream": "0",
+          "baseline": true,
+          "summary_tree": true,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796203281.604000000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "document_access",
+          "start": "1796203311.604000000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796203341.604000000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "batch_rename",
+          "start": "1796203371.604000000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796203401.604000000",
+          "stream": "0",
+          "baseline": true,
+          "summary_tree": true,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "bulk_copy",
+          "start": "1796203431.604000000",
+          "stream": "0",
+          "baseline": true,
+          "summary_tree": true,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796203461.604000000",
+          "stream": "0",
+          "baseline": true,
+          "summary_tree": true,
+          "deployed": true,
+          "signed_files": 8
+        },
+        {
+          "scenario": "mass_modify",
+          "start": "1796203491.604000000",
+          "stream": "0",
+          "baseline": true,
+          "summary_tree": true,
+          "deployed": true,
+          "signed_files": 8
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "hits": 1,
+          "misses": 0,
+          "false_positives": 2,
+          "true_negatives": 2,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "f1": 0.5
+        },
+        "summary_tree": {
+          "hits": 1,
+          "misses": 0,
+          "false_positives": 2,
+          "true_negatives": 2,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "f1": 0.5
+        },
+        "deployed": {
+          "hits": 1,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "recording": "transfer-02-repeat",
+      "digest": "66d32b9a3fb9491c065cd56a61f9ab3db6b78da705565e25154122912f4da07c",
+      "transport": "encrypted",
+      "seed": 50813,
+      "excluded_complete_windows": 10,
+      "exclusion_reasons": [
+        [
+          "nonmonotonic_capture"
+        ]
+      ],
+      "clean": 0,
+      "mixed": 0,
+      "windows": [],
+      "metrics": {
+        "baseline": {
+          "hits": 0,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "summary_tree": {
+          "hits": 0,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "deployed": {
+          "hits": 0,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    {
+      "recording": "clinical-encrypted-01",
+      "digest": "8079b2a5f1b879e5c88fd7f8e685075631f0dd5e16b58796520d06791432275f",
+      "transport": "encrypted",
+      "seed": 367114,
+      "excluded_complete_windows": 0,
+      "exclusion_reasons": [
+        []
+      ],
+      "clean": 5,
+      "mixed": 5,
+      "windows": [
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796204754.175508000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": null
+        },
+        {
+          "scenario": "document_access",
+          "start": "1796204784.175508000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": null
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796204814.175508000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": null
+        },
+        {
+          "scenario": "mass_modify",
+          "start": "1796204844.175508000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": null
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796204874.175508000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": null
+        },
+        {
+          "scenario": "batch_rename",
+          "start": "1796204904.175508000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": null
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796204934.175508000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": null
+        },
+        {
+          "scenario": "bulk_copy",
+          "start": "1796204964.175508000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": null
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796204994.175508000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": null
+        },
+        {
+          "scenario": "backup",
+          "start": "1796205024.175508000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": null
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "hits": 0,
+          "misses": 1,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "summary_tree": {
+          "hits": 0,
+          "misses": 1,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "deployed": {
+          "hits": 0,
+          "misses": 1,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "clinical": {
+        "document_access": {
+          "receipts": {
+            "Pump synthetic HL7": 8,
+            "CT DICOM study": 8
+          },
+          "hl7_ack_frames": 8,
+          "dicom_frames": 72
+        },
+        "mass_modify": {
+          "receipts": {
+            "Pump synthetic HL7": 9,
+            "CT DICOM study": 9
+          },
+          "hl7_ack_frames": 9,
+          "dicom_frames": 81
+        },
+        "batch_rename": {
+          "receipts": {
+            "Pump synthetic HL7": 8,
+            "CT DICOM study": 8
+          },
+          "hl7_ack_frames": 8,
+          "dicom_frames": 72
+        },
+        "bulk_copy": {
+          "receipts": {
+            "Pump synthetic HL7": 9,
+            "CT DICOM study": 9
+          },
+          "hl7_ack_frames": 9,
+          "dicom_frames": 81
+        },
+        "backup": {
+          "receipts": {
+            "Pump synthetic HL7": 8,
+            "CT DICOM study": 8
+          },
+          "hl7_ack_frames": 8,
+          "dicom_frames": 72
+        }
+      },
+      "all_phases_clinically_verified": true,
+      "live": {
+        "errors": [],
+        "smb_observations": 0,
+        "clean_modification_deliveries": []
+      }
+    },
+    {
+      "recording": "clinical-signed-01",
+      "digest": "96aeaf40091e3bd1bcc02e8f9b4c51ceab6dd37447fe77b311bcd2e92ae7433e",
+      "transport": "signed",
+      "seed": 839931,
+      "excluded_complete_windows": 0,
+      "exclusion_reasons": [
+        []
+      ],
+      "clean": 5,
+      "mixed": 5,
+      "windows": [
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796204439.011005000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "document_access",
+          "start": "1796204469.011005000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796204499.011005000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "batch_rename",
+          "start": "1796204529.011005000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796204559.011005000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "backup",
+          "start": "1796204589.011005000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796204619.011005000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "bulk_copy",
+          "start": "1796204649.011005000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796204679.011005000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": true,
+          "signed_files": 8
+        },
+        {
+          "scenario": "mass_modify",
+          "start": "1796204709.011005000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": true,
+          "signed_files": 8
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "hits": 0,
+          "misses": 1,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "summary_tree": {
+          "hits": 0,
+          "misses": 1,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "deployed": {
+          "hits": 1,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "clinical": {
+        "document_access": {
+          "receipts": {
+            "Pump synthetic HL7": 8,
+            "CT DICOM study": 8
+          },
+          "hl7_ack_frames": 8,
+          "dicom_frames": 72
+        },
+        "batch_rename": {
+          "receipts": {
+            "Pump synthetic HL7": 7,
+            "CT DICOM study": 6
+          },
+          "hl7_ack_frames": 7,
+          "dicom_frames": 57
+        },
+        "backup": {
+          "receipts": {
+            "Pump synthetic HL7": 8,
+            "CT DICOM study": 8
+          },
+          "hl7_ack_frames": 8,
+          "dicom_frames": 72
+        },
+        "bulk_copy": {
+          "receipts": {
+            "Pump synthetic HL7": 8,
+            "CT DICOM study": 7
+          },
+          "hl7_ack_frames": 8,
+          "dicom_frames": 66
+        },
+        "mass_modify": {
+          "receipts": {
+            "Pump synthetic HL7": 8,
+            "CT DICOM study": 8
+          },
+          "hl7_ack_frames": 8,
+          "dicom_frames": 72
+        }
+      },
+      "all_phases_clinically_verified": true,
+      "live": {
+        "errors": [],
+        "smb_observations": 0,
+        "clean_modification_deliveries": []
+      }
+    },
+    {
+      "recording": "clinical-signed-02",
+      "digest": "9d9a6fac4e6fa9225c913bf9776c2d9c82b1828c2cf67c03529f1d95596695e5",
+      "transport": "signed",
+      "seed": 91337,
+      "excluded_complete_windows": 0,
+      "exclusion_reasons": [
+        []
+      ],
+      "clean": 5,
+      "mixed": 5,
+      "windows": [
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796226441.697847000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "document_access",
+          "start": "1796226471.697847000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796226501.697847000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "backup",
+          "start": "1796226531.697847000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796226561.697847000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": true,
+          "signed_files": 8
+        },
+        {
+          "scenario": "mass_modify",
+          "start": "1796226591.697847000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": true,
+          "signed_files": 8
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796226621.697847000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 2
+        },
+        {
+          "scenario": "bulk_copy",
+          "start": "1796226651.697847000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796226681.697847000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "batch_rename",
+          "start": "1796226711.697847000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "hits": 0,
+          "misses": 1,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "summary_tree": {
+          "hits": 0,
+          "misses": 1,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "deployed": {
+          "hits": 1,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "clinical": {
+        "document_access": {
+          "receipts": {
+            "Pump synthetic HL7": 8,
+            "CT DICOM study": 8
+          },
+          "hl7_ack_frames": 8,
+          "dicom_frames": 72
+        },
+        "backup": {
+          "receipts": {
+            "Pump synthetic HL7": 9,
+            "CT DICOM study": 9
+          },
+          "hl7_ack_frames": 9,
+          "dicom_frames": 81
+        },
+        "mass_modify": {
+          "receipts": {
+            "Pump synthetic HL7": 8,
+            "CT DICOM study": 8
+          },
+          "hl7_ack_frames": 8,
+          "dicom_frames": 72
+        },
+        "bulk_copy": {
+          "receipts": {
+            "Pump synthetic HL7": 9,
+            "CT DICOM study": 9
+          },
+          "hl7_ack_frames": 9,
+          "dicom_frames": 81
+        },
+        "batch_rename": {
+          "receipts": {
+            "Pump synthetic HL7": 8,
+            "CT DICOM study": 8
+          },
+          "hl7_ack_frames": 8,
+          "dicom_frames": 72
+        }
+      },
+      "all_phases_clinically_verified": true,
+      "live": {
+        "errors": [],
+        "smb_observations": 0,
+        "clean_modification_deliveries": []
+      }
+    },
+    {
+      "recording": "clinical-signed-03",
+      "digest": "fdf10fec4fe455775c3abc3c96ae9f15d5417542124ac7dfaaad67abcd564478",
+      "transport": "signed",
+      "seed": 91509,
+      "excluded_complete_windows": 0,
+      "exclusion_reasons": [
+        []
+      ],
+      "clean": 5,
+      "mixed": 5,
+      "windows": [
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796226955.625465000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "backup",
+          "start": "1796226985.625465000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796227015.625465000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "document_access",
+          "start": "1796227045.625465000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796227075.625465000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": true,
+          "signed_files": 8
+        },
+        {
+          "scenario": "mass_modify",
+          "start": "1796227105.625465000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": true,
+          "signed_files": 8
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796227135.625465000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 2
+        },
+        {
+          "scenario": "batch_rename",
+          "start": "1796227165.625465000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796227195.625465000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        },
+        {
+          "scenario": "bulk_copy",
+          "start": "1796227225.625465000",
+          "stream": "2",
+          "baseline": false,
+          "summary_tree": false,
+          "deployed": false,
+          "signed_files": 0
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "hits": 0,
+          "misses": 1,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "summary_tree": {
+          "hits": 0,
+          "misses": 1,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "deployed": {
+          "hits": 1,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "clinical": {
+        "backup": {
+          "receipts": {
+            "Pump synthetic HL7": 8,
+            "CT DICOM study": 8
+          },
+          "hl7_ack_frames": 8,
+          "dicom_frames": 72
+        },
+        "document_access": {
+          "receipts": {
+            "Pump synthetic HL7": 9,
+            "CT DICOM study": 9
+          },
+          "hl7_ack_frames": 9,
+          "dicom_frames": 81
+        },
+        "mass_modify": {
+          "receipts": {
+            "Pump synthetic HL7": 8,
+            "CT DICOM study": 8
+          },
+          "hl7_ack_frames": 8,
+          "dicom_frames": 72
+        },
+        "batch_rename": {
+          "receipts": {
+            "Pump synthetic HL7": 9,
+            "CT DICOM study": 9
+          },
+          "hl7_ack_frames": 9,
+          "dicom_frames": 81
+        },
+        "bulk_copy": {
+          "receipts": {
+            "Pump synthetic HL7": 8,
+            "CT DICOM study": 8
+          },
+          "hl7_ack_frames": 8,
+          "dicom_frames": 72
+        }
+      },
+      "all_phases_clinically_verified": true,
+      "live": {
+        "errors": [],
+        "smb_observations": 2,
+        "clean_modification_deliveries": [
+          {
+            "digest": "99f291d1898bd9d05b783e9179d0914fcfbcbe6275f024a92721102f5b332f6e",
+            "frames": 32,
+            "before_workload_finish": true,
+            "packet_delay_seconds": 59.20795917510986,
+            "onset_to_api_seconds_bounds": [
+              70.09805130958557,
+              73.28546261787415
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "external": {
+    "archive_sha256": "41cc616e365be9e9430f13c979acab959cb4cebb8f72a66c28ce330979ce3760",
+    "recordings": 550,
+    "unique_captures": 550,
+    "mac_groups": 29,
+    "capture_hours": 10.475536736647287,
+    "grouped_alerts": {
+      "Abnormal UDP burst": 10
+    },
+    "alerts_per_capture_hour": 0.9546050242004608,
+    "config_sha256": "671bd678fd14ad372d9a32d91410303ddd1335ea4c5fa6d51156805f45d66069",
+    "scope": "Device setup traffic. Hospital outbound policy is inapplicable. Related device sessions repeat."
+  },
+  "hospital_browser_seconds": 7.608855962753296,
+  "repeat_controls": [
+    {
+      "kind": "mqtt",
+      "receipts": [
+        {
+          "kind": "mqtt",
+          "start": 1796203862.513644,
+          "end": 1796203867.3494787,
+          "count": 80
+        }
+      ],
+      "severity": "medium",
+      "alert": {
+        "id": 1,
+        "recording": "adc10c67812d89542b4583d05a33d4a6ea518c748c623d70b6cf52e86209a638",
+        "label": "Abnormal MQTT publishing",
+        "source": "192.0.2.10",
+        "target": "192.0.2.30",
+        "vlan": "",
+        "first": 1796203864.0,
+        "latest": 1796203864.0,
+        "created": 1796203868.7580998,
+        "severity": "medium",
+        "status": "open",
+        "resolution": ""
+      },
+      "evidence": "1d24c7e7e2c4b8a9891ac365f7125f6c766f81cea444936cb7f6a9dc7e0bbbc4",
+      "frames": [
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45,
+        47,
+        49,
+        51,
+        53,
+        55,
+        57,
+        59,
+        61
+      ],
+      "observed_by_seconds": 6.915,
+      "other_alerts": []
+    },
+    {
+      "kind": "multi_udp",
+      "receipts": [
+        {
+          "kind": "telemetry",
+          "start": 1796203848.9346218,
+          "end": 1796203854.2500732,
+          "count": 150
+        },
+        {
+          "kind": "telemetry",
+          "start": 1796203848.9500496,
+          "end": 1796203854.2735863,
+          "count": 150
+        }
+      ],
+      "severity": "medium",
+      "alert": {
+        "id": 2,
+        "recording": "6745aacc8d79ac14ea952ece652a5b4ea4d84ad5acad9aa6a0a07c094378ec1a",
+        "label": "Multi-source UDP burst",
+        "source": "192.0.2.10, 192.0.2.20",
+        "target": "192.0.2.30",
+        "vlan": "",
+        "first": 1796203851.0,
+        "latest": 1796203853.0,
+        "created": 1796203853.2609916,
+        "severity": "medium",
+        "status": "open",
+        "resolution": ""
+      },
+      "evidence": "41debdd5d769e92dee47aaabaf401153d3e28b3f1e956338a6d0b5f92b668929",
+      "frames": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125
+      ],
+      "observed_by_seconds": 7.388,
+      "other_alerts": [
+        {
+          "id": 1,
+          "recording": "6745aacc8d79ac14ea952ece652a5b4ea4d84ad5acad9aa6a0a07c094378ec1a",
+          "label": "Abnormal UDP burst",
+          "source": "192.0.2.20",
+          "target": "192.0.2.30",
+          "vlan": "",
+          "first": 1796203851.0,
+          "latest": 1796203853.0,
+          "created": 1796203853.2605097,
+          "severity": "medium",
+          "status": "open",
+          "resolution": ""
+        },
+        {
+          "id": 3,
+          "recording": "6745aacc8d79ac14ea952ece652a5b4ea4d84ad5acad9aa6a0a07c094378ec1a",
+          "label": "Abnormal UDP burst",
+          "source": "192.0.2.10",
+          "target": "192.0.2.30",
+          "vlan": "",
+          "first": 1796203851.0,
+          "latest": 1796203853.0,
+          "created": 1796203853.2613192,
+          "severity": "medium",
+          "status": "open",
+          "resolution": ""
+        }
+      ]
+    },
+    {
+      "kind": "normal",
+      "receipts": [
+        {
+          "kind": "normal",
+          "start": 1796203796.8828661,
+          "end": 1796203822.8953574,
+          "count": 40
+        }
+      ],
+      "severity": null,
+      "reviewed_benign_seconds": 26.01249122619629
+    },
+    {
+      "kind": "recon",
+      "receipts": [
+        {
+          "kind": "recon",
+          "start": 1796203828.0975938,
+          "end": 1796203829.1052954,
+          "count": 4
+        }
+      ],
+      "severity": "medium",
+      "alert": {
+        "id": 1,
+        "recording": "2ad669cae9ade5f6b90758c6e4046bba41da2c246cc1a0c6b4d7c84ab3da356a",
+        "label": "Suspected reconnaissance",
+        "source": "192.0.2.10",
+        "target": "192.0.2.30",
+        "vlan": "",
+        "first": 1796203828.603504,
+        "latest": 1796203828.603504,
+        "created": 1796203833.2644877,
+        "severity": "medium",
+        "status": "open",
+        "resolution": ""
+      },
+      "evidence": "aaf29ad0355e4a682645d74e3b2180b781c8d8bd43d278042a7ed0414882666a",
+      "frames": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "observed_by_seconds": 5.745,
+      "other_alerts": []
+    },
+    {
+      "kind": "udp",
+      "receipts": [
+        {
+          "kind": "telemetry",
+          "start": 1796203837.08563,
+          "end": 1796203842.4382265,
+          "count": 150
+        }
+      ],
+      "severity": "medium",
+      "alert": {
+        "id": 1,
+        "recording": "3e50cbff44be2c35c3d068f27a2549e525346c8566d4aca9a43946adab4a605d",
+        "label": "Abnormal UDP burst",
+        "source": "192.0.2.10",
+        "target": "192.0.2.30",
+        "vlan": "",
+        "first": 1796203839.0,
+        "latest": 1796203839.0,
+        "created": 1796203842.364129,
+        "severity": "medium",
+        "status": "open",
+        "resolution": ""
+      },
+      "evidence": "1730a6d72dca96ab63d12a68f449b86e39a67824f087fa0c8b5133a2d36e6c74",
+      "frames": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "observed_by_seconds": 7.428,
+      "other_alerts": []
+    }
+  ],
+  "normal_seconds": 26.027557134628296,
+  "failures": [
+    "First handover recording lacked a claim from the original owner.",
+    "Encrypted transfer-02 capture stopped before workload completion."
+  ],
+  "summary_tree_validation_f1": 0.0,
+  "completion": "Six core rules verified live. Signed SMB corroboration tested. Encrypted SMB discrimination remains experimental."
+}

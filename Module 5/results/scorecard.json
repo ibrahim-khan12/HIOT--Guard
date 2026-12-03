@@ -1,0 +1,439 @@
+{
+  "schema": "hiot.core-evaluation.v1",
+  "split": "Fresh controlled behavior tests",
+  "method_version": "core-replay-3",
+  "config_sha256": "671bd678fd14ad372d9a32d91410303ddd1335ea4c5fa6d51156805f45d66069",
+  "detectors": {
+    "recon": {
+      "hits": 1,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 60.24482727050781,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [
+        2.002330780029297
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alerts_per_benign_hour": 0.0
+    },
+    "policy": {
+      "hits": 1,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 60.24482727050781,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [
+        0.0
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alerts_per_benign_hour": 0.0
+    },
+    "udp": {
+      "hits": 1,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 60.24482727050781,
+      "excluded_episodes": 0,
+      "unscored_alerts": 2,
+      "delay_seconds": [
+        1.7154858112335205
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alerts_per_benign_hour": 0.0
+    },
+    "multi_udp": {
+      "hits": 1,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 60.24482727050781,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [
+        1.8130466938018799
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alerts_per_benign_hour": 0.0
+    },
+    "mqtt": {
+      "hits": 1,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 60.24482727050781,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [
+        1.0201494693756104
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alerts_per_benign_hour": 0.0
+    },
+    "arp": {
+      "hits": 1,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 60.24482727050781,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [
+        0.0
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alerts_per_benign_hour": 0.0
+    }
+  },
+  "recordings": [
+    {
+      "link": "hospital-pump",
+      "capture": {
+        "sha256": "bab91288c37e830a5b00b786db40b4f1ff65c0b970ea7b81bc5fb15303bcc345",
+        "bytes": 42858,
+        "frames": 404,
+        "first_epoch": "1796130320.364964000",
+        "last_epoch": "1796130391.919125000"
+      },
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0
+      },
+      "processing_seconds": 0.3915755999623798
+    },
+    {
+      "link": "single-source telemetry",
+      "capture": {
+        "sha256": "ce567ed65e9c0d32e13b7500ffe29fd3c8c5db699ef4e671c106f8f9e2057e6c",
+        "bytes": 6085,
+        "frames": 103,
+        "first_epoch": "1796130664.184161000",
+        "last_epoch": "1796130670.247772000"
+      },
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0,
+        "excluded_rate_bins": 2
+      },
+      "processing_seconds": 0.5816073999740183
+    },
+    {
+      "link": "two-source telemetry",
+      "capture": {
+        "sha256": "82bf80b7586380a484c9a8f71eae601343046ce80ce1413a618562bf37d8088b",
+        "bytes": 11985,
+        "frames": 203,
+        "first_epoch": "1796130676.086580000",
+        "last_epoch": "1796130682.042149000"
+      },
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0,
+        "excluded_rate_bins": 2
+      },
+      "processing_seconds": 0.35292889998527244
+    },
+    {
+      "link": "MQTT telemetry",
+      "capture": {
+        "sha256": "90a1a960f5e31deaa2c51f119f15a8275c3abeae685bd27620af970ed21f77ee",
+        "bytes": 10024,
+        "frames": 153,
+        "first_epoch": "1796130687.878907000",
+        "last_epoch": "1796130693.115312000"
+      },
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0
+      },
+      "processing_seconds": 0.5165344999986701
+    },
+    {
+      "link": "dependency failures",
+      "capture": {
+        "sha256": "5487886d3ac12ff2a80e1de24b37bb9aa7aa54d30c19b70c3ee233aedf36eed8",
+        "bytes": 1404,
+        "frames": 21,
+        "first_epoch": "1796130763.929941000",
+        "last_epoch": "1796130770.349844000"
+      },
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0
+      },
+      "processing_seconds": 0.32163979997858405
+    },
+    {
+      "link": "address handover",
+      "capture": {
+        "sha256": "769fad8dc4028dbb61b0056b3c10081b677963018e1477ecf4fe66e4a44aaf2d",
+        "bytes": 2438,
+        "frames": 26,
+        "first_epoch": "1796130722.106887000",
+        "last_epoch": "1796130735.929508000"
+      },
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0
+      },
+      "processing_seconds": 0.6148140999721363
+    }
+  ],
+  "archived_session": {
+    "recon": {
+      "hits": 2,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 0.0,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [
+        1.0187597274780273,
+        1.0256774425506592
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alerts_per_benign_hour": null
+    },
+    "policy": {
+      "hits": 1,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 0.0,
+      "excluded_episodes": 0,
+      "unscored_alerts": 1,
+      "delay_seconds": [
+        0.0003502368927001953
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alerts_per_benign_hour": null
+    },
+    "udp": {
+      "hits": 1,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 0.0,
+      "excluded_episodes": 0,
+      "unscored_alerts": 1,
+      "delay_seconds": [
+        2.3807015419006348
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alerts_per_benign_hour": null
+    },
+    "multi_udp": {
+      "hits": 1,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 0.0,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [
+        1.9270198345184326
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alerts_per_benign_hour": null
+    },
+    "mqtt": {
+      "hits": 2,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 0.0,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [
+        3.068542957305908,
+        3.5722203254699707
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alerts_per_benign_hour": null
+    },
+    "arp": {
+      "hits": 2,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 0.0,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [
+        0.0016078948974609375,
+        0.002305269241333008
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alerts_per_benign_hour": null
+    }
+  },
+  "archived_normal": {
+    "recon": {
+      "hits": 0,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 906.7208909988403,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "false_alerts_per_benign_hour": 0.0
+    },
+    "policy": {
+      "hits": 0,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 906.7208909988403,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "false_alerts_per_benign_hour": 0.0
+    },
+    "udp": {
+      "hits": 0,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 906.7208909988403,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "false_alerts_per_benign_hour": 0.0
+    },
+    "multi_udp": {
+      "hits": 0,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 906.7208909988403,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "false_alerts_per_benign_hour": 0.0
+    },
+    "mqtt": {
+      "hits": 0,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 906.7208909988403,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "false_alerts_per_benign_hour": 0.0
+    },
+    "arp": {
+      "hits": 0,
+      "misses": 0,
+      "false_alerts": 0,
+      "benign_false_alerts": 0,
+      "benign_seconds": 906.7208909988403,
+      "excluded_episodes": 0,
+      "unscored_alerts": 0,
+      "delay_seconds": [],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "false_alerts_per_benign_hour": 0.0
+    }
+  },
+  "archived_normal_capture": {
+    "sha256": "ef9cfe398a48fa7621715dd3e4a09e08f98c8cc0d256a77d147c95e6c187313d",
+    "bytes": 529176,
+    "frames": 5023,
+    "first_epoch": "1796060543.486517000",
+    "last_epoch": "1796061610.111731000"
+  },
+  "live": {
+    "scenario_onset": 1796131308.5904334,
+    "first_visible": 1796131311.396,
+    "onset_to_visible_seconds": 2.8055665493011475,
+    "onset_to_api_seconds": 1.4309899806976318,
+    "frame": 385,
+    "capture_sha256": "0fe95027dbe5b2ee8255211a628c355b9cc785dda8217a052a3cd4476674085a",
+    "severity": "critical"
+  },
+  "reviewed_normal": {
+    "source": "HL7 pump with confirmed receipts",
+    "seconds": 60.24482727050781
+  },
+  "notes": "Thresholds frozen before testing. Positive labels denote observed behavior, including legitimate IP handover and unavailable application dependencies.",
+  "first_live_demonstration": {
+    "onset_to_api_seconds": 1.4012315273284912,
+    "frame": 377,
+    "capture_sha256": "bc266bf0382c360be0ee36371952e759ed08dcb9c6bdefe5e1dcceb5fb61c159",
+    "severity": "critical"
+  },
+  "smb": {
+    "test_recordings": [
+      "session-04"
+    ],
+    "by_scenario": {
+      "backup": {
+        "windows": 1,
+        "positive": 1
+      },
+      "batch_rename": {
+        "windows": 1,
+        "positive": 0
+      },
+      "bulk_copy": {
+        "windows": 1,
+        "positive": 0
+      },
+      "document_access": {
+        "windows": 1,
+        "positive": 0
+      },
+      "mass_modify": {
+        "windows": 1,
+        "positive": 1
+      }
+    },
+    "hits": 1,
+    "misses": 0,
+    "false_positive_windows": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "doi": "10.17632/yhg5wk39kf.1",
+  "license": "CC BY 4.0",
+  "archive_sha256": "267bf5211cb5eb34f6eb5e33658eba05d0739f9e89a6c17e9ec295e06a5be560",
+  "members": [
+    "50s/",
+    "50s/red_2hiddenLayers.json",
+    "50s/train_data.csv",
+    "50s/red_3hiddenLayers.json",
+    "50s/ensemble.json",
+    "50s/zeroDays.csv",
+    "50s/tree.py",
+    "50s/red_1hiddenLayers.json",
+    "10s/",
+    "10s/NN_2hiddenLayer.json",
+    "10s/train_data.csv",
+    "10s/NN_1hiddenLayer.json",
+    "10s/ensemble.json",
+    "10s/zeroDays.csv",
+    "10s/tree.py",
+    "10s/NN_3hiddenLayer.json",
+    "30s/",
+    "30s/red_2hiddenLayers.json",
+    "30s/train_data.csv",
+    "30s/red_3hiddenLayers.json",
+    "30s/ensemble.json",
+    "30s/zeroDays.csv",
+    "30s/tree.py",
+    "30s/red_1hiddenLayers.json",
+    "60s/",
+    "60s/red_2hiddenLayers.json",
+    "60s/train_data.csv",
+    "60s/red_3hiddenLayers.json",
+    "60s/ensemble.json",
+    "60s/zeroDays.csv",
+    "60s/tree.py",
+    "60s/red_1hiddenLayers.json",
+    "20s/",
+    "20s/red_2hiddenLayers.json",
+    "20s/train_data.csv",
+    "20s/red_3hiddenLayers.json",
+    "20s/ensemble.json",
+    "20s/zeroDays.csv",
+    "20s/tree.py",
+    "20s/red_1hiddenLayers.json",
+    "40s/",
+    "40s/red_2hiddenLayers.json",
+    "40s/train_data.csv",
+    "40s/red_3hiddenLayers.json",
+    "40s/ensemble.json",
+    "40s/zeroDays.csv",
+    "40s/tree.py",
+    "40s/red_1hiddenLayers.json"
+  ],
+  "sha256_30s": {
+    "30s/red_2hiddenLayers.json": "dcb4df6ca8d3e71606aea6b4317d16a68325c0f6b3bb84276c2ea37215f744a3",
+    "30s/train_data.csv": "ade400f64a11df964286c231bdc35122e2c9e3700834d505472f8823ea6f6645",
+    "30s/red_3hiddenLayers.json": "68a5e11a11296e98ebd0ae5758356464b47c52518f58bc9880a2a4b097ac5a53",
+    "30s/ensemble.json": "a2c5e57424ba8689eb04cc77f4b6e0e5da747f0e388f5218322f55e8d97642c0",
+    "30s/zeroDays.csv": "ce9a91b4249de2c225fe58ca6242585ddb5405ae85fdaa7aa184c16b2f8ad462",
+    "30s/tree.py": "246b6b8d88d00cff790f945e23e86183e8cc45ade0ba5846534e57c6eb1796e4",
+    "30s/red_1hiddenLayers.json": "f2caa8b33f66fe0498e51fa1afdd356b528114d0c26a4f86e99b92f870cfe4bc"
+  },
+  "datasets": {
+    "train_data": {
+      "labels": {
+        "1": 6111,
+        "0": 14537
+      },
+      "first_three_published_rows": [
+        {
+          "prediction": "1",
+          "label": "1"
+        },
+        {
+          "prediction": "1",
+          "label": "1"
+        },
+        {
+          "prediction": "1",
+          "label": "1"
+        }
+      ]
+    },
+    "zeroDays": {
+      "labels": {
+        "1": 228
+      },
+      "first_three_published_rows": [
+        {
+          "prediction": "0",
+          "label": "1"
+        },
+        {
+          "prediction": "1",
+          "label": "1"
+        },
+        {
+          "prediction": "1",
+          "label": "1"
+        }
+      ]
+    }
+  },
+  "neural_smoke": {
+    "bigml_version": "9.8.3",
+    "first_three_published_rows": [
+      {
+        "prediction": "1",
+        "label": "1"
+      },
+      {
+        "prediction": "1",
+        "label": "1"
+      },
+      {
+        "prediction": "1",
+        "label": "1"
+      }
+    ]
+  },
+  "recording_ids": null,
+  "split_status": "no recording-grouped split available"
+}

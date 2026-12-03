@@ -1,0 +1,431 @@
+{
+  "doi": "10.17632/yhg5wk39kf.2",
+  "license": "CC BY 4.0",
+  "contributor": "Eduardo Berrueta",
+  "model_sha256": "246b6b8d88d00cff790f945e23e86183e8cc45ade0ba5846534e57c6eb1796e4",
+  "files": {
+    "bitPaymer_30082017_SMB2.csv": {
+      "rows": 34,
+      "hits": 1,
+      "misses": 33,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 7.532341,
+      "precision": 1.0,
+      "recall": 0.029411764705882353,
+      "f1": 0.05714285714285714
+    },
+    "bitPaymer_30082017_SMB3.csv": {
+      "rows": 35,
+      "hits": 1,
+      "misses": 34,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 7.476156,
+      "precision": 1.0,
+      "recall": 0.02857142857142857,
+      "f1": 0.05555555555555555
+    },
+    "cerber_25062021_NFS.csv": {
+      "rows": 23,
+      "hits": 4,
+      "misses": 19,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 1.848765,
+      "precision": 1.0,
+      "recall": 0.17391304347826086,
+      "f1": 0.2962962962962963
+    },
+    "cerber_25062021_SMB2.csv": {
+      "rows": 19,
+      "hits": 1,
+      "misses": 18,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 2.606292,
+      "precision": 1.0,
+      "recall": 0.05263157894736842,
+      "f1": 0.1
+    },
+    "cerber_25062021_SMB3.csv": {
+      "rows": 25,
+      "hits": 4,
+      "misses": 21,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 2.216917,
+      "precision": 1.0,
+      "recall": 0.16,
+      "f1": 0.27586206896551724
+    },
+    "Dharma_18062020_NFS.csv": {
+      "rows": 23,
+      "hits": 3,
+      "misses": 20,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 2.24224,
+      "precision": 1.0,
+      "recall": 0.13043478260869565,
+      "f1": 0.23076923076923078
+    },
+    "Dharma_18062020_SMB2.csv": {
+      "rows": 21,
+      "hits": 4,
+      "misses": 17,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 1.694018,
+      "precision": 1.0,
+      "recall": 0.19047619047619047,
+      "f1": 0.32
+    },
+    "Dharma_18062020_SMB3.csv": {
+      "rows": 24,
+      "hits": 3,
+      "misses": 21,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 2.105817,
+      "precision": 1.0,
+      "recall": 0.125,
+      "f1": 0.2222222222222222
+    },
+    "Phobos_08052019_NFS.csv": {
+      "rows": 21,
+      "hits": 2,
+      "misses": 19,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 1.487795,
+      "precision": 1.0,
+      "recall": 0.09523809523809523,
+      "f1": 0.17391304347826086
+    },
+    "Phobos_08052019_SMB2.csv": {
+      "rows": 23,
+      "hits": 3,
+      "misses": 20,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 1.676715,
+      "precision": 1.0,
+      "recall": 0.13043478260869565,
+      "f1": 0.23076923076923078
+    },
+    "Phobos_08052019_SMB3.csv": {
+      "rows": 24,
+      "hits": 2,
+      "misses": 22,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 2.03469,
+      "precision": 1.0,
+      "recall": 0.08333333333333333,
+      "f1": 0.15384615384615385
+    },
+    "RansomX_28062020_NFS.csv": {
+      "rows": 20,
+      "hits": 1,
+      "misses": 19,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 2.15604,
+      "precision": 1.0,
+      "recall": 0.05,
+      "f1": 0.09523809523809523
+    },
+    "RansomX_28062020_SMB2.csv": {
+      "rows": 32,
+      "hits": 1,
+      "misses": 31,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 4.34695,
+      "precision": 1.0,
+      "recall": 0.03125,
+      "f1": 0.06060606060606061
+    },
+    "RansomX_28062020_SMB3.csv": {
+      "rows": 26,
+      "hits": 1,
+      "misses": 25,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 2.029995,
+      "precision": 1.0,
+      "recall": 0.038461538461538464,
+      "f1": 0.07407407407407407
+    },
+    "Ryuk_10012021_SMB2.csv": {
+      "rows": 101,
+      "hits": 1,
+      "misses": 100,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 6.479695,
+      "precision": 1.0,
+      "recall": 0.009900990099009901,
+      "f1": 0.0196078431372549
+    },
+    "Ryuk_10012021_SMB3.csv": {
+      "rows": 51,
+      "hits": 2,
+      "misses": 49,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 7.863273,
+      "precision": 1.0,
+      "recall": 0.0392156862745098,
+      "f1": 0.07547169811320754
+    },
+    "Shaofao_20082020_NFS.csv": {
+      "rows": 16,
+      "hits": 1,
+      "misses": 15,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 2.193454,
+      "precision": 1.0,
+      "recall": 0.0625,
+      "f1": 0.11764705882352941
+    },
+    "Shaofao_20082020_SMB2.csv": {
+      "rows": 20,
+      "hits": 16,
+      "misses": 4,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 3.105127,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8888888888888888
+    },
+    "Shaofao_20082020_SMB3.csv": {
+      "rows": 28,
+      "hits": 4,
+      "misses": 24,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 1.901592,
+      "precision": 1.0,
+      "recall": 0.14285714285714285,
+      "f1": 0.25
+    },
+    "Stop_01022020_NFS.csv": {
+      "rows": 42,
+      "hits": 10,
+      "misses": 32,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 2.182875,
+      "precision": 1.0,
+      "recall": 0.23809523809523808,
+      "f1": 0.38461538461538464
+    },
+    "Stop_01022020_SMB2.csv": {
+      "rows": 49,
+      "hits": 0,
+      "misses": 49,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 0.848674,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "Stop_01022020_SMB3.csv": {
+      "rows": 46,
+      "hits": 0,
+      "misses": 46,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 0.926257,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "wannaCry_09082021_NFS.csv": {
+      "rows": 32,
+      "hits": 3,
+      "misses": 29,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 2.466382,
+      "precision": 1.0,
+      "recall": 0.09375,
+      "f1": 0.17142857142857143
+    },
+    "wannaCry_09082021_SMB2.csv": {
+      "rows": 64,
+      "hits": 9,
+      "misses": 55,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 8.747434,
+      "precision": 1.0,
+      "recall": 0.140625,
+      "f1": 0.2465753424657534
+    },
+    "wannaCry_09082021_SMB3.csv": {
+      "rows": 32,
+      "hits": 1,
+      "misses": 31,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        92
+      ],
+      "feature_min": -0.460178,
+      "feature_max": 3.398132,
+      "precision": 1.0,
+      "recall": 0.03125,
+      "f1": 0.06060606060606061
+    },
+    "zeroDays.csv": {
+      "rows": 116,
+      "hits": 115,
+      "misses": 1,
+      "false_positive_rows": 0,
+      "true_negative_rows": 0,
+      "column_counts": [
+        91
+      ],
+      "feature_min": 0.0,
+      "feature_max": 26430468.0,
+      "precision": 1.0,
+      "recall": 0.9913793103448276,
+      "f1": 0.9956709956709957
+    }
+  },
+  "evaluation_scope": "Compatibility diagnostic of the released tree on released rows as stored. Scaling differs between files. Family filenames identify recording groups.",
+  "local_packet_transform_verified": false,
+  "live_detector_validated": false,
+  "published_scaling_equivalence_verified": false,
+  "false_alerts_per_benign_hour": null,
+  "detection_delay_seconds": null,
+  "timing_reason": "Row timestamps and packet-to-row equivalence are unavailable.",
+  "pcap_inspections": {
+    "SMB2.pcap": {
+      "capture_sha256": "e4feea38dfa9212e957994ea5eccb00de1e2ea08f6cce1da74730af7b88b0c9a",
+      "capture_frames": 18,
+      "admitted_windows": 0,
+      "reasons": [
+        [
+          "missing_opening_syn",
+          "sequence_gap_overlap_or_reordering",
+          "unresolved_final_exchange"
+        ]
+      ]
+    },
+    "SMB3.pcap": {
+      "capture_sha256": "708284b31b8feee633341dd4a2f3288bb8177d45052336cf9611d2482c05a546",
+      "capture_frames": 18,
+      "admitted_windows": 0,
+      "reasons": [
+        [
+          "missing_opening_syn",
+          "sequence_gap_overlap_or_reordering",
+          "unresolved_final_exchange"
+        ]
+      ]
+    }
+  }
+}
