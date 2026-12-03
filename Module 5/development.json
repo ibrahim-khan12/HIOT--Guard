@@ -1,0 +1,15 @@
+{
+  "version": "development-example-2",
+  "verified_bidirectional": false,
+  "timeout_seconds": 5,
+  "mqtt_broker_ports": [1883],
+  "recon_idle_seconds": 60,
+  "arp_seconds": 60,
+  "approved_changes": [],
+  "outbound_policy": {"hospital": {"": {"10.77.20.20": [["10.77.30.40", "tcp", 2575]]}}},
+  "failure_probabilities": [0.2, 0.8],
+  "recon_h": 4,
+  "cusum": {"udp": [10, 2, 20], "multi_udp": [20, 4, 40], "mqtt": [5, 1, 10]}
+}
+
+
