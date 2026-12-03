@@ -1,0 +1,323 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIoT-Guard · Security monitoring</title>
+<style>
+:root{color-scheme:light;--ink:#142a2a;--muted:#536a67;--line:#d6dfd9;--pine:#0d302d;--teal:#006859;--lime:#c6ec81;--paper:#f4f6f1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}button,input,select{font:inherit;color:inherit}button,a,input,select,summary{outline-offset:3px}button,select,summary{cursor:pointer}button{border:0;background:none}a{color:var(--teal)}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,3.2vw,52px);font-weight:620;letter-spacing:-.055em;line-height:1.13}h2{font-size:21px;letter-spacing:-.035em;font-weight:650}h3{font-size:17px}small,.muted{color:var(--muted)}.mono,time,code{font:12px/1.55 Consolas,"Courier New",monospace}.mono,code{overflow-wrap:anywhere}svg.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+aside{width:221px;position:fixed;inset:0 auto 0 0;background:#102e2c;color:#e7f0e9;padding:31px 17px;display:flex;flex-direction:column;z-index:2}.brand{display:flex;gap:11px;align-items:center;font-size:22px;font-weight:650;letter-spacing:-1px}.logo{display:grid;place-items:center;width:37px;height:41px;background:var(--lime);color:#153d32;clip-path:polygon(50% 0,94% 14%,91% 66%,78% 81%,50% 100%,22% 81%,9% 66%,6% 14%)}.logo svg{width:27px;height:27px}.cap{font-size:10px;font-weight:720;letter-spacing:.13em;text-transform:uppercase}.navlabel{color:#a4bcb2;margin:52px 12px 13px}nav{display:grid;gap:5px}nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#c6d6d0;padding:11px 13px;border-radius:6px;font-weight:550}nav a:hover{background:#1c413c}nav a[aria-current=page]{background:#c6ec81;color:#133728}.navnum{margin-left:auto;font:12px Consolas,monospace;background:#0001;padding:2px 7px;border-radius:4px}.sidefoot{margin-top:auto;border-top:1px solid #35534c;padding:19px 6px 1px;color:#c7d6d0;font-size:13px}.sidefoot small{display:block;color:#a8bfb4;margin-top:3px}
+.shell{margin-left:221px}.top{height:57px;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(18px,3vw,52px);background:#fafbf7;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}.top b{color:#26453e;font-weight:600}.crumb{padding:0 10px;color:#81938b}.mode{display:inline-flex;align-items:center;gap:7px;color:#34574c;font-size:12px;font-weight:600}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#65a176}main{max-width:1720px;margin:auto;padding:clamp(22px,2.8vw,46px)}header{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.eyebrow{color:var(--teal);margin-bottom:7px}.date{font:12px Consolas,monospace;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:17px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:10px}.stat{padding:16px 18px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px}.stat .ico{color:#598577;width:18px;height:18px}.stat strong{font-size:32px;letter-spacing:-.06em;font-weight:650;line-height:1.2}.stat span{font-size:13px;color:var(--muted)}.split{display:grid;grid-template-columns:1.38fr 1fr;gap:16px;margin:0 0 18px}.panel{padding:19px 21px;min-width:0}.dark{background:var(--pine);border-color:var(--pine);color:#eff8eb;position:relative;overflow:hidden}.dark .cap{color:#a7d4ad}.between{display:flex;align-items:center;justify-content:space-between;gap:10px}.dark h2{margin:3px 0 0}.dark small{color:#bfd5ca}.timeline{display:block;width:100%;height:100px;margin:8px 0 0}.axis{display:flex;justify-content:space-between;color:#c2dbca;font:10px Consolas,monospace}.distribution{display:grid;gap:5px;margin-top:11px}.barrow{display:grid;grid-template-columns:minmax(106px,1fr) minmax(30px,1.25fr) 22px;gap:10px;align-items:center;font-size:12px}.barrow b{text-align:right}.track{height:6px;background:#edf2ec;border-radius:8px;overflow:hidden}.fill{height:100%;background:#428375;border-radius:8px}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0}.filters input,input,select{border:1px solid #cbd7ce;border-radius:6px;padding:8px 10px;background:#fff}.filters input{flex:1;min-width:155px}.filters select{font-size:13px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#576c64;background:#f3f6f1;font-weight:650}th,td{padding:10px 9px;border-bottom:1px solid #e2e9e1}tbody tr:last-child td{border-bottom:0}td strong{font-weight:620}.alertrow:hover{background:#f5f9f3}.link{color:#155b50;padding:0;text-align:left;font-weight:650}.link:hover{text-decoration:underline}.pill{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:650;background:#eaf0ed;color:#41594d}.high{background:#fae3db;color:#8c3526}.critical{background:#75281f;color:white}.medium{background:#faefd1;color:#76500a}.open{background:#e3eff7;color:#225777}.acknowledged{background:#ede9f7;color:#584581}.resolved{background:#e3f1e2;color:#305c39}.soft{color:#60746d;font-size:12px}.btn{border:1px solid #bfcec4;border-radius:6px;background:white;padding:7px 12px;font-weight:600;font-size:13px}.primary{background:#155d50;color:white;border-color:#155d50}.foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.foot button+button{margin-left:6px}button:disabled{opacity:.4;cursor:default}.stack{display:grid;gap:15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}.kv{display:grid;grid-template-columns:minmax(125px,1fr) 2fr;border-bottom:1px solid #e3e9e2;gap:12px;padding:8px 0}.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}.event{border-top:1px solid var(--line);padding:13px 0}.event summary{font-weight:600}.event summary time{color:var(--muted);margin-right:12px}.notice{padding:12px 16px;border-left:3px solid #77a990;background:#edf4ed;margin:14px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions input{min-width:150px;flex:1}.tiny{font-size:12px}.spaced{margin-top:14px}.endpoint{display:flex;align-items:center;gap:9px}.endpoint svg{color:#377f6e}.empty{padding:24px 0;color:var(--muted)}body:has(#detail) header{align-items:start}
+@media(min-width:1600px){body{font-size:16px}.panel{padding:23px 26px}.timeline{height:123px}td{padding:13px}}@media(max-width:1100px){aside{width:184px;padding:25px 12px}.shell{margin-left:184px}.panel{padding:15px}main{padding:23px 18px}.stat{padding:13px}.split{grid-template-columns:1.15fr 1fr}.brand{font-size:20px}}@media(max-width:780px){aside{position:static;width:100%;padding:12px 16px;display:block}.brand{font-size:18px}.logo{height:29px;width:27px}.logo svg{width:21px}.navlabel,.sidefoot{display:none}nav{display:flex;overflow:auto;margin-top:12px}nav a{padding:8px;font-size:12px;white-space:nowrap;gap:5px}nav .ico{width:15px}.shell{margin:0}.top{height:41px}.stats{gap:8px;grid-template-columns:1fr 1fr}.stat strong{font-size:26px}.split{grid-template-columns:1fr}.date{display:none}main{padding:20px 12px}.filters input{width:100%}.panel{padding:13px}.kv{grid-template-columns:1fr 1.4fr}}@media print{aside,.top,.filters,.actions,.foot button{display:none}.shell{margin:0}main{padding:0}.panel,.stat{break-inside:avoid}}
+body{font-size:16px}table{font-size:14px}.soft,.tiny,.mode{font-size:13px}.stat span{font-size:14px}th{font-size:12px}.stack>.panel{margin:0}
+.overview-sections{display:grid;gap:18px}.health-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:15px}.health-item{border-top:2px solid #bad0c4;padding-top:10px}.health-item strong{display:block;font-size:17px}.health-item small{display:block;margin-top:4px}.caution{border-left-color:#bc8137;background:#fbf1df;color:#67491d}.coverage-detail{margin-top:8px}.device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.device-grid dl{margin:12px 0}.device-grid .kv{grid-template-columns:1fr 1.6fr;font-size:14px}.capture-list details{padding:12px 0;border-top:1px solid var(--line)}.capture-list summary{display:flex;gap:12px;flex-wrap:wrap;font-weight:600}.capture-list .mono{font-size:13px}.event-measurements{margin:12px 0}.reference-list{display:block;overflow-wrap:anywhere;font:13px/1.8 Consolas,monospace}.status-line{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.coverage-note{display:block;color:var(--muted);font-size:13px;margin-top:4px}@media(max-width:780px){.health-grid{grid-template-columns:1fr}.device-grid{grid-template-columns:1fr}.coverage-detail th,.coverage-detail td{min-width:100px}}
+</style></head><body>
+<aside><div class="brand"><span class="logo" id="mark"></span>HIoT-Guard</div><div class="navlabel cap">Workspace</div><nav aria-label="Security workspace"></nav><div class="sidefoot">Hospital network<small>Module 5 · Security monitoring</small></div></aside>
+<div class="shell"><div class="top"><span>Workspace<span class="crumb">/</span><b id="crumb">Security monitoring</b></span><span class="mode" id="mode"><i class="dot"></i>Offline replay</span></div><main aria-live="polite">Loading recordings…</main></div>
+<script>
+'use strict';
+const main=document.querySelector('main'),nav=document.querySelector('nav');
+const paths={pulse:'M2 13h5l3-8 4 14 3-8h5',overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',alerts:'M12 3l10 17H2z M12 8v5 M12 16v1',endpoints:'M3 3h18v12H3z M12 15v5 M7 21h10',evaluation:'M4 3v17h17 M8 16v-5 M13 16V6 M18 16v-7',record:'M3 4h18v16H3z M6 9h4 M6 14h12',stack:'M12 3l10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5',clock:'M12 3a9 9 0 1 0 .1 0 M12 7v6l4 2'};
+const menu={overview:'Overview',alerts:'Alerts',endpoints:'Endpoint security',evaluation:'Evaluation'};
+const labels={recon:'Reconnaissance',policy:'Communication policy',udp:'UDP burst',multi_udp:'Multi-source UDP',mqtt:'MQTT publishing',arp:'ARP conflict'};
+const labelNames={'Suspected reconnaissance':'Reconnaissance','Unexpected device communication':'Communication policy','Abnormal UDP burst':'UDP burst','Multi-source UDP burst':'Multi-source UDP','Abnormal MQTT publishing':'MQTT publishing','ARP address conflict':'ARP conflict'};
+let alerts=[],records={},evaluation=null,filters={q:'',severity:'',status:'',type:''},offset=0,renderId=0;
+function el(parent,tag,value,cls){const n=document.createElement(tag);if(value!=null)n.textContent=value;if(cls)n.className=cls;parent.append(n);return n}
+function icon(parent,name){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ico');s.setAttribute('aria-hidden','true');const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',paths[name]);s.append(p);parent.append(s)}
+function btn(parent,label,action,cls='btn'){const b=el(parent,'button',label,cls);b.onclick=action;return b}
+function panel(parent=main,cls=''){return el(parent,'section',null,'panel '+cls)}
+function badge(parent,text){return el(parent,'span',text[0].toUpperCase()+text.slice(1),'pill '+text)}
+function title(parent,text){return el(parent,'h2',text)}
+const num=n=>Number(n).toLocaleString('en-US'), iso=t=>new Date(t*1000).toISOString(), clock=t=>iso(t).slice(11,19), datetime=t=>iso(t).slice(0,19).replace('T',' ')+' UTC';
+const endpointList=a=>[...new Set([...a.source.split(', '),a.target])], peers=()=>new Set(alerts.flatMap(endpointList));
+const allRec=()=>Object.values(records), sortCounts=items=>Array.from(items.reduce((m,x)=>m.set(x,(m.get(x)||0)+1),new Map())).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+async function api(url,options){const r=await fetch(url,options);if(!r.ok)throw Error('Request failed ('+r.status+')');return r.json()}
+function stat(p,label,value,glyph){const s=el(p,'div',null,'stat');el(s,'span',label);icon(s,glyph);el(s,'strong',num(value))}
+function stats(items){const s=el(main,'div',null,'stats');for(const row of items)stat(s,...row)}
+function kv(p,key,val){const d=el(p,'div',null,'kv');el(d,'dt',key);el(d,'dd',val)}
+function header(page){const h=el(main,'header'),left=el(h,'div');el(left,'div','MODULE 5  /  HOSPITAL NETWORK','cap eyebrow');el(left,'h1',page);const times=allRec().map(r=>Number(r.capture.first_epoch)).filter(t=>t>0);if(times.length)el(h,'div',new Date(Math.max(...times)*1000).toLocaleDateString('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'long',year:'numeric'})+' · PKT','date')}
+function table(parent,columns){const wrap=el(parent,'div',null,'tablewrap'),tab=el(wrap,'table'),tr=el(el(tab,'thead'),'tr');columns.forEach(c=>el(tr,'th',c));return el(tab,'tbody')}
+function cell(row,text,cls){return el(row,'td',text,cls)}
+function charts(parent=main){const split=el(parent,'div',null,'split'),p=panel(split,'dark');el(p,'div','RECORDED ALERT OPENINGS','cap');title(p,'Alert activity');if(!alerts.length){el(p,'p','No alert openings');}else{
+const ts=alerts.map(a=>a.first),start=Math.floor(Math.min(...ts)/60)*60,step=Math.max(1,Math.ceil((Math.max(...ts)-start+1)/36)),bins=Array(36).fill(0);ts.forEach(t=>bins[Math.floor((t-start)/step)]++);const peak=Math.max(...bins);
+const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 540 95');s.setAttribute('preserveAspectRatio','none');s.setAttribute('class','timeline');s.setAttribute('role','img');s.setAttribute('aria-label','Grouped alert openings in '+step+' second intervals; peak '+peak);p.append(s);
+function shape(tag,attrs){const n=document.createElementNS(s.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);s.append(n);return n}
+for(const y of [14,39,64,89])shape('line',{x1:0,x2:540,y1:y,y2:y,stroke:'#45625b','stroke-dasharray':'3 5'});
+bins.forEach((v,i)=>{const height=v?74*v/peak:2;const b=shape('rect',{x:i*15+2,y:89-height,width:10,height,rx:2,fill:v?'#c6ec81':'#58776c'});const t=document.createElementNS(s.namespaceURI,'title');t.textContent=clock(start+i*step)+' UTC · '+v+' alerts';b.append(t)});
+const axis=el(p,'div',null,'axis');el(axis,'span',iso(start).slice(5,16).replace('T',' ')+' UTC');el(axis,'span',step+'s bins · peak '+peak);el(axis,'span',iso(start+36*step).slice(5,16).replace('T',' ')+' UTC')}
+const dist=panel(split);title(dist,'Alerts by detector');const bars=el(dist,'div',null,'distribution');const pairs=sortCounts(alerts.map(a=>labelNames[a.label]||a.label));for(const [label,n] of pairs){const row=el(bars,'div',null,'barrow');el(row,'span',label);const track=el(row,'div',null,'track');el(track,'div',null,'fill').style.width=100*n/pairs[0][1]+'%';el(row,'b',num(n))}if(!pairs.length)el(bars,'p','No detections recorded','muted')}
+function select(p,label,options,key,draw){const s=el(p,'select');s.setAttribute('aria-label',label);for(const [v,text] of [['',label],...options.map(x=>[x,x])]){const o=el(s,'option',text);o.value=v}s.value=filters[key];s.onchange=()=>{filters[key]=s.value;offset=0;draw()}}
+function alertTable(){const p=panel(),heading=el(p,'div',null,'between');title(heading,'Alert queue');const count=el(heading,'span','','soft');const f=el(p,'div',null,'filters'),input=el(f,'input');input.type='search';input.placeholder='Search alerts, endpoints or UTC date';input.setAttribute('aria-label','Search alerts');input.value=filters.q;
+select(f,'All detectors',[...new Set(alerts.map(a=>a.label))].sort(),'type',draw);select(f,'All severities',['critical','high','medium','low'],'severity',draw);select(f,'All statuses',['open','acknowledged','resolved'],'status',draw);
+const rows=table(p,['Opened (UTC)','Detection','Source → target','Severity','Status']),foot=el(p,'div',null,'foot'),range=el(foot,'span','','soft'),controls=el(foot,'div'),prev=btn(controls,'Previous',()=>{offset-=8;draw()}),next=btn(controls,'Next',()=>{offset+=8;draw()});
+function draw(){const list=alerts.filter(a=>(!filters.type||a.label===filters.type)&&(!filters.status||a.status===filters.status)&&(!filters.severity||a.severity===filters.severity)&&[datetime(a.first),a.label,a.source,a.target].join(' ').toLowerCase().includes(filters.q.toLowerCase().trim()));offset=Math.max(0,Math.min(offset,8*Math.floor(Math.max(0,list.length-1)/8)));rows.replaceChildren();for(const a of list.slice(offset,offset+8)){const tr=el(rows,'tr',null,'alertrow');cell(tr,clock(a.first),'mono').title=datetime(a.first);const link=el(cell(tr),'a',a.label,'link');link.href='#alerts/'+a.id;const ep=cell(tr,null,'mono');el(ep,'div',a.source);el(ep,'div','→ '+a.target,'muted');badge(cell(tr),a.severity);badge(cell(tr),a.status)}if(!list.length){const td=cell(el(rows,'tr'),'No alerts match these filters.','empty');td.colSpan=5}count.textContent=list.length+' alerts';range.textContent=list.length?(offset+1)+'–'+Math.min(offset+8,list.length)+' of '+list.length:'0 results';prev.disabled=!offset;next.disabled=offset+8>=list.length}
+input.oninput=()=>{filters.q=input.value;offset=0;draw()};draw()}
+let contextSummary=null;
+let checkedAt=null;
+const detectorLabels={recon:'Suspected reconnaissance',policy:'Unexpected device communication',udp:'Abnormal UDP burst',multi_udp:'Multi-source UDP burst',mqtt:'Abnormal MQTT publishing',arp:'ARP address conflict',smb:'Suspected ransomware-like SMB activity'};
+
+function filterAlertsFor(query,type=''){
+  filters={q:query,type,severity:'',status:''};
+  offset=0;
+  location.hash='alerts';
+}
+function classifierText(value){
+  if(value&&typeof value==='object')return value.category||'Unknown';
+  return 'Unassessed';
+}
+function deviceContext(parent,ip,context){
+  const card=panel(parent);
+  const head=el(card,'div',null,'endpoint');
+  icon(head,'endpoints');
+  el(head,'strong',context.registry_name||ip);
+  if(context.registry_name)el(card,'p',ip,'mono');
+  const dl=el(card,'dl');
+  kv(dl,'Registry criticality',context.critical===true?'Critical asset':context.critical===false?'Standard asset':'Unrecorded');
+  const value=context.classification;
+  kv(dl,'Device category',classifierText(value));
+  if(value&&typeof value==='object'){
+    kv(dl,'Assessment state',value.assessment_state||value.state||'Unrecorded');
+    if(value.reason)kv(dl,'Assessment reason',value.reason.replaceAll('_',' '));
+    if(value.assessment_scope)kv(dl,'Assessment scope',value.assessment_scope.replaceAll('_',' ').replaceAll(';',' ·'));
+    if(value.workflows?.length)kv(dl,'Observed workflows',readable(value.workflows));
+    if(value.model_score!=null)kv(dl,'Model score',String(value.model_score));
+    if(value.capture_sha256)kv(dl,'Assessment capture',value.capture_sha256);
+    if(value.inventory_revision!=null)kv(dl,'Inventory revision',String(value.inventory_revision));
+  }
+  if(context.registry_name)el(card,'p','Name and criticality come from the lab registry. The device category comes from its recorded assessment.','soft');
+  return card;
+}
+function monitoringSummary(parent){
+  const p=panel(parent);
+  title(p,'Monitoring status');
+  const grid=el(p,'div',null,'health-grid');
+  const source=el(grid,'div',null,'health-item');
+  el(source,'strong',document.body.dataset.follow?'Capture updates enabled':'Recorded evidence');
+  el(source,'small',document.body.dataset.follow?'Reading observations from the configured capture source.':'This dashboard displays saved monitoring and evaluation sessions.');
+  const apiState=el(grid,'div',null,'health-item');
+  el(apiState,'strong','Dashboard connected');
+  el(apiState,'small',checkedAt?'Last checked '+checkedAt.toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi'})+' PKT':'Request completed');
+  const processing=el(grid,'div',null,'health-item');
+  const stamp=contextSummary?.latest_processing_epoch;
+  el(processing,'strong',stamp?'Last capture processing':'Source freshness unmeasured');
+  el(processing,'small',stamp?datetime(stamp):'Loaded sessions have no processing heartbeat.');
+  const states=el(p,'div',null,'status-line');
+  for(const status of ['open','acknowledged','resolved']){
+    badge(states,status);
+    el(states,'span',num(alerts.filter(a=>a.status===status).length));
+  }
+}
+function detectorSettings(kind,config){
+  if(kind==='smb')return '30-second windows · signed file-operation rule or frozen volume tree';
+  if(!config)return 'Settings unavailable in loaded recordings';
+  if(kind==='recon')return 'Sequential score > '+config.recon_h+' · '+config.recon_idle_seconds+'s service memory';
+  if(kind==='policy'){
+    const rules=Object.values(config.outbound_policy||{}).flatMap(v=>Object.values(v)).flatMap(v=>Object.entries(v));
+    return rules.map(([ip,services])=>ip+' permits '+services.map(s=>s[0]+' '+s[1].toUpperCase()+'/'+s[2]).join(', ')).join(' · ')||'No source policy recorded';
+  }
+  if(kind==='arp')return 'Conflicting MAC claims within '+config.arp_seconds+' seconds';
+  const values=config.cusum?.[kind];
+  return values?'1s bins · baseline '+values[0]+' · allowance '+values[1]+' · threshold '+values[2]+(kind==='multi_udp'?' · at least 2 sources':''):'Settings unavailable';
+}
+function detectionCoverage(parent){
+  const p=panel(parent);
+  title(p,'Detection coverage');
+  const config=allRec().find(r=>r.config?.cusum)?.config;
+  const rows=table(p,['Detector','Verified coverage','Loaded alerts','Decision settings']);
+  for(const [kind,label] of Object.entries(detectorLabels)){
+    const facts=contextSummary?.detectors?.[kind];
+    const row=el(rows,'tr');
+    const col=cell(row);
+    btn(col,labels[kind]||'SMB modification',()=>filterAlertsFor('',label),'link');
+    if(facts?.description)el(col,'small',facts.description,'coverage-note');
+    const proof=evaluation?.followup?.live?.find(r=>r.kind===kind);
+    const status=kind==='smb'?'Experimental':proof?'Live lab proof':'Evaluation pending';
+    cell(row,status);
+    cell(row,num(alerts.filter(a=>a.label===label).length));
+    cell(row,detectorSettings(kind,config));
+  }
+  el(p,'p','Coverage describes completed laboratory checks. Alert counts describe the loaded evidence.','soft spaced');
+}
+function recordingCoverage(parent){
+  const p=panel(parent);
+  title(p,'Recording quality and provenance');
+  el(p,'p','Expand a recording to inspect its capture identity, method and processing exclusions.','soft');
+  const list=el(p,'div',null,'capture-list');
+  for(const [recordId,r] of Object.entries(records)){
+    const d=el(list,'details');
+    d.dataset.recording=recordId;
+    const heading=el(d,'summary');
+    const link=evaluation?.recordings?.find(x=>x.capture.sha256===r.capture.sha256)?.link;
+    el(heading,'span',link||r.session||r.segment||'Recording');
+    el(heading,'span',num(r.capture.frames)+' frames','soft');
+    const issues=Object.entries(r.health||{}).filter(([,value])=>value);
+    el(heading,'span',issues.length?'Processing exclusions present':'No processing exclusions recorded','soft');
+    const dl=el(d,'dl');
+    kv(dl,'Capture SHA-256',r.capture.sha256);
+    kv(dl,'Segment',r.segment||'Unrecorded');
+    kv(dl,'Method',r.method_version||'Unrecorded');
+    if(r.smb_method_version)kv(dl,'SMB method',r.smb_method_version);
+    if(r.smb_model_sha256)kv(dl,'SMB model SHA-256',r.smb_model_sha256);
+    if(r.config_sha256)kv(dl,'Settings SHA-256',r.config_sha256);
+    if(r.capture.first_epoch)kv(dl,'First packet',datetime(Number(r.capture.first_epoch)));
+    if(r.capture.last_epoch)kv(dl,'Last packet',datetime(Number(r.capture.last_epoch)));
+    kv(dl,'Duplicate frames',String(r.duplicate_frames??'Unmeasured'));
+    kv(dl,'Processing exclusions',issues.length?issues.map(([key,n])=>key.replaceAll('_',' ')+' '+n).join(' · '):'None reported');
+    kv(dl,'Capture packet loss','Unmeasured in these recordings');
+  }
+}
+function overview(){
+  stats([['Recordings',allRec().length,'record'],['Recorded frames',allRec().reduce((n,r)=>n+r.capture.frames,0),'stack'],['Unresolved alerts',alerts.filter(a=>a.status!=='resolved').length,'alerts'],['Endpoints in alerts',peers().size,'endpoints']]);
+  const sections=el(main,'div',null,'overview-sections');
+  monitoringSummary(sections);
+  const smb=evaluation?.encrypted_independent?.summary?.methods?.baseline;
+  if(smb){
+    const note=el(sections,'div',null,'notice caution');
+    el(note,'strong','Encrypted SMB needs further validation');
+    el(note,'p',smb.episodes.missed+' of '+(smb.episodes.detected+smb.episodes.missed)+' scored modification episodes missed · '+smb.episodes.excluded+' sessions excluded by capture checks.');
+    const a=el(note,'a','Inspect evaluation results');a.href='#evaluation';
+  }
+  charts(sections);
+  detectionCoverage(sections);
+  recordingCoverage(sections);
+}
+function endpoints(){
+  const items=contextSummary?.endpoints||Array.from(peers()).map(ip=>({ip,alerts:alerts.filter(a=>endpointList(a).includes(ip)).length,registry_names:[],classification:null,critical:null}));
+  stats([['Endpoints in alerts',items.length,'endpoints'],['Registry critical assets',items.filter(e=>e.critical===true).length,'alerts'],['Current assessments',items.filter(e=>e.classification?.assessment_state==='current').length,'record'],['Unknown categories',items.filter(e=>!e.classification?.category||e.classification.category==='unknown').length,'stack']]);
+  el(main,'p','Endpoints represented in the loaded alerts. Device context belongs to each alert’s evidence capture.','soft spaced');
+  const grid=el(main,'div',null,'device-grid spaced');
+  for(const endpoint of items){
+    const card=deviceContext(grid,endpoint.ip,{registry_name:endpoint.registry_names.join(', '),critical:endpoint.critical,classification:endpoint.classification});
+    el(card,'p',endpoint.alerts+' related alerts'+(endpoint.unresolved!=null?' · '+endpoint.unresolved+' unresolved':''),'spaced');
+    if(endpoint.last_observed)el(card,'p','Last alert evidence '+datetime(endpoint.last_observed),'soft');
+    btn(card,'Inspect related alerts',()=>filterAlertsFor(endpoint.ip),'btn spaced');
+  }
+  if(!items.length)el(grid,'p','No endpoints appear in the loaded alerts.','empty');
+}
+function eventMeasurements(parent,measurements){
+  const path=measurements.decision_path;
+  if(Array.isArray(path)){
+    const rows=table(parent,['Second','Measurement','Observed value','Comparison','Threshold']);
+    for(const step of path){const row=el(rows,'tr');[step.second??'Whole window',step.measurement,step.value,step.comparison,step.threshold].forEach(value=>cell(row,value))}
+  }
+  const dl=el(parent,'dl');
+  for(const [key,value] of Object.entries(measurements)){
+    if(key!=='decision_path')kv(dl,key.replaceAll('_',' '),readable(value));
+  }
+}
+function evidenceFrames(parent,frames){
+  el(parent,'p',frames.length+' supporting frame references','soft');
+  el(parent,'code',frames.slice(0,20).join(', '),'reference-list');
+  if(frames.length>20){const d=el(parent,'details');el(d,'summary','Show all frame references');el(d,'code',frames.join(', '),'reference-list')}
+}
+function followupView(study) {
+  const live=panel(); title(live,'Live pipeline verification');
+  el(live,'p','Each result links a dashboard alert to packets processed by Modules 2–4. Delivery times are upper bounds measured at the API.','soft');
+  const liveRows=table(live,['Detector','Traffic source','Observed within','Evidence frames']);
+  for(const r of study.live){const tr=el(liveRows,'tr');[labels[r.kind]||r.kind,r.source,r.delay.toFixed(2)+' s',r.frame_count].forEach(v=>cell(tr,v))}
+  const external=panel(); title(external,'External device setup traffic');
+  const x=study.external; el(external,'p',x.unique_captures+' IoT Sentinel recordings across '+x.mac_groups+' device address groups. The UDP rule raised '+(x.grouped_alerts['Abnormal UDP burst']||0)+' alerts in '+x.capture_hours.toFixed(2)+' capture-hours ('+x.alerts_per_capture_hour.toFixed(2)+' per hour).');
+  const smb=panel();title(smb,'SMB transfer tests');
+  el(smb,'p','Clean 30-second windows only. A signed session can show which files were rewritten. Encrypted sessions use the packet-volume tree.','soft');
+  const rows=table(smb,['Recording','Transport','Clean windows','Modification hits / tested','False positives','Live delivery']);
+  for(const r of study.transfers){
+    const m=r.metrics.deployed, tr=el(rows,'tr');
+    const delivery=r.live ? (r.live.clean_modification_deliveries.some(x=>x.before_workload_finish)?'Verified during workload':r.live.clean_modification_deliveries.length?'After workload':'No clean alert observed'):'Offline evaluation';
+    [r.recording,r.transport,r.clean,r.clean?(m.hits+' / '+(m.hits+m.misses)):'Unscored',r.clean?m.false_positives:'—',delivery].forEach(v=>cell(tr,v))
+  }
+}
+function encryptedEvaluation(study) {
+  const section=panel();
+  title(section,'Independent encrypted SMB tests');
+  const summary=study.summary, baseline=summary.methods.baseline;
+  el(section,'p',summary.recordings+' recorded sessions · '+summary.scored_recordings+' with clean windows · '+(baseline.reviewed_benign_seconds/60).toFixed(1)+' reviewed benign minutes','soft');
+  const body=table(section,['Workload','Clean windows','Excluded windows','Modification episode','False positive windows','Benign alert openings','Clean-window delay']);
+  for(const record of study.recordings){
+    const r=record.methods.baseline, row=el(body,'tr');
+    [record.recording,record.clean_windows,record.excluded_windows,r.modification_episode,
+     r.reviewed_benign_seconds?r.false_positives:'—',r.reviewed_benign_seconds?r.benign_alert_openings:'—',
+      r.clean_modification_delay_seconds==null?'—':r.clean_modification_delay_seconds.toFixed(2)+' s'].forEach(value=>cell(row,value))
+  }
+  title(section,'Frozen model comparison');
+  const scores=table(section,['Model','Missed modification windows','False positive windows','Precision','Recall','F1','False alert openings / benign hour']);
+  for(const [name,r] of Object.entries(summary.methods)){
+    const row=el(scores,'tr');
+    [name==='baseline'?'Original tree':'Summary tree',r.misses,r.false_positives,
+     r.precision?.toFixed(2)??'—',r.recall?.toFixed(2)??'—',r.f1?.toFixed(2)??'—',
+     r.false_alert_openings_per_benign_hour?.toFixed(2)??'—'].forEach(value=>cell(row,value))
+  }
+  el(section,'p','Both models were frozen before these sessions. Grouped alert openings and positive windows are counted separately. Openings in transition windows remain unscored.','soft');
+  el(section,'p','The test uses dummy files on one lab client and server. Encrypted ransomware discrimination remains experimental.','notice');
+}
+function evaluationView(){if(!evaluation){el(panel(),'p','No evaluation report loaded.');return}if(evaluation.encrypted_independent)encryptedEvaluation(evaluation.encrypted_independent);if(evaluation.followup)followupView(evaluation.followup);const values=Object.values(evaluation.detectors),sum=k=>values.reduce((s,r)=>s+r[k],0);stats([['Matched episodes',sum('hits'),'evaluation'],['Missed episodes',sum('misses'),'alerts'],['Unscored alerts',sum('unscored_alerts'),'stack'],['Recordings',evaluation.recordings.length,'record']]);const p=panel();title(p,'Detector results');el(p,'p',evaluation.split+' · '+evaluation.method_version,'soft');if(values.every(r=>!r.benign_seconds))el(p,'p','No reviewed benign time in this report. The false-alert rate is unmeasured.','notice');const rows=table(p,['Detector','Matched','Missed','Unscored','False alerts / benign hour','Mean replay delay']);for(const [k,r] of Object.entries(evaluation.detectors)){const tr=el(rows,'tr');for(const v of [labels[k]||k,r.hits,r.misses,r.unscored_alerts,r.false_alerts_per_benign_hour?.toFixed(2)??'—',r.delay_seconds.length?(r.delay_seconds.reduce((a,b)=>a+b,0)/r.delay_seconds.length).toFixed(3)+' s':'—'])cell(tr,v)}
+if(evaluation.live){const live=panel(main);title(live,'Hospital demonstration');el(live,'p','Pump to PACS · '+evaluation.live.severity+' priority · frame '+evaluation.live.frame);el(live,'p',evaluation.live.onset_to_api_seconds.toFixed(2)+' s to the dashboard API'+(evaluation.live.onset_to_visible_seconds!=null?' · '+evaluation.live.onset_to_visible_seconds.toFixed(2)+' s to visible alert in Chrome':'')+'.','soft')}if(evaluation.archived_session){const archived=panel(main);title(archived,"Separate hospital session");const vals=Object.values(evaluation.archived_session);el(archived,"p",vals.reduce((n,x)=>n+x.hits,0)+" matched episodes · "+vals.reduce((n,x)=>n+x.misses,0)+" misses · "+vals.reduce((n,x)=>n+x.unscored_alerts,0)+" alert openings outside reviewed intervals");el(archived,"p","Archived GNS3 scenario recordings, evaluated with the same frozen thresholds.","soft")}if(evaluation.archived_normal){const normal=panel(main);title(normal,"Normal clinical traffic");const v=Object.values(evaluation.archived_normal);el(normal,"p",(v[0].benign_seconds/60).toFixed(1)+" reviewed minutes · "+v.reduce((n,x)=>n+x.benign_false_alerts,0)+" grouped false alerts across the six rules");el(normal,"p","Separate archived pump recording. The duration is counted once across detectors.","soft")}if(evaluation.smb){const section=panel(main);title(section,'SMB modification classifier');el(section,'p','Held-out simulated file operations · '+evaluation.smb.test_recordings.length+' recording(s)');const body=table(section,['Scenario','Clean windows','Positive predictions']);for(const [k,v] of Object.entries(evaluation.smb.by_scenario)){const row=el(body,'tr');cell(row,k.replaceAll('_',' '));cell(row,v.windows);cell(row,v.positive)}el(section,'p',['Precision','Recall','F1'].map(k=>k+' '+(evaluation.smb[k.toLowerCase()]?.toFixed(2)??'—')).join(' · '),'notice');el(section,'p','Window-level results on generated dummy files. Backups and bulk copies are benign controls.','soft')}const more=el(p,'details',null,'spaced');el(more,'summary','Scoring details');for(const [k,r] of Object.entries(evaluation.detectors)){el(more,'h3',labels[k]||k,'spaced');const dl=el(more,'dl');for(const key of ['precision','recall','f1','false_alerts','benign_seconds','excluded_episodes'])kv(dl,key.replaceAll('_',' '),r[key]??'Unmeasured')}}
+function readable(v){if(Array.isArray(v))return v.map(readable).join(' · ');if(v&&typeof v==='object')return Object.entries(v).map(([k,x])=>k.replaceAll('_',' ')+' = '+readable(x)).join(', ');return String(v??'Unknown')}
+async function detail(a,id){
+  const events=await api('/api/alerts/'+a.id);
+  if(id!==renderId)return;
+  main.replaceChildren();
+  const back=el(main,'a','Alert queue','link');back.href='#alerts';
+  header(a.label);
+  const stack=el(main,'div',null,'stack');
+  const p=panel(stack),r=records[a.recording]||{};
+  const heading=el(p,'div',null,'between');
+  title(heading,'Why this alert opened');
+  const tags=el(heading,'div',null,'actions');badge(tags,a.severity);badge(tags,a.status);
+  el(p,'p',events[0]?.reason||'No event details available','notice');
+  el(p,'p',events.length+' detector events · '+new Set(events.map(e=>e.capture_sha256).filter(Boolean)).size+' evidence captures','soft');
+  const dl=el(p,'dl');
+  const kind=events[0]?.detector;
+  const method=kind==='smb'?(events[0]?.measurements?.method||r.smb_method_version||
+    (r.method_version?.startsWith('smb')?r.method_version:'SMB method unrecorded')):r.method_version;
+  const facts={'Source':a.source,'Target':a.target,'First packet evidence':datetime(a.first),'Latest packet evidence':datetime(a.latest),
+    'Alert stored':datetime(a.created),'Method':method,'Resolution':a.resolution};
+  for(const [key,value] of Object.entries(facts))if(value)kv(dl,key,value);
+  if(events[0]?.severity_reason)kv(dl,'Severity basis',readable(events[0].severity_reason));
+  const peers=new Map();
+  for(const event of events){
+    for(const [ip,context] of Object.entries(event.device_context||{}))peers.set(ip,{...context,capture:event.capture_sha256});
+  }
+  const contextSection=panel(stack);title(contextSection,'Device context from packet evidence');
+  el(contextSection,'p','The most recent recorded context for each endpoint is shown.','soft spaced');
+  if(peers.size){
+    const grid=el(contextSection,'div',null,'device-grid spaced');
+    for(const [ip,context] of peers){
+      const card=deviceContext(grid,ip,context);
+      if(context.capture&&context.capture!==context.classification?.capture_sha256)el(card,'p','Evidence capture '+context.capture,'mono');
+    }
+  }else{
+    el(contextSection,'p','This recording contains no device assessment. The detector decision and packet evidence remain available below.','soft spaced');
+  }
+  const timeline=panel(stack);title(timeline,'Measurements and supporting packets');
+  events.forEach((event,index)=>{
+    const d=el(timeline,'details',null,'event');d.open=index===0;
+    const line=el(d,'summary');el(line,'time',clock(Number(event.time))+' UTC');el(line,'span',event.reason);
+    const measured=el(d,'div',null,'event-measurements');eventMeasurements(measured,event.measurements||{});
+    evidenceFrames(d,event.frames||[]);
+    if(event.capture_sha256){
+      const facts=el(d,'dl');kv(facts,'Evidence SHA-256',event.capture_sha256);
+      if(r.evidence_download){
+        const link=el(d,'a','Download packet evidence','btn');
+        link.href='/evidence/'+event.capture_sha256+'.pcap';link.download=event.capture_sha256+'.pcap';
+      }
+    }
+  });
+if(a.status==='resolved')return;const review=panel(stack);title(review,'Alert review');const form=el(review,'div',null,'actions spaced'),reason=el(form,'input');reason.placeholder='Resolution reason';reason.setAttribute('aria-label','Resolution reason');const feedback=el(review,'p','','soft');async function change(status){if(status==='resolved'&&!reason.value.trim()){feedback.textContent='Enter a reason to resolve this alert.';reason.focus();return}try{await api('/api/alerts/'+a.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status,reason:reason.value.trim()})});await load()}catch(err){feedback.textContent=err.message}}if(a.status==='open')btn(form,'Acknowledge',()=>change('acknowledged'));btn(form,'Resolve alert',()=>change('resolved'),'btn primary')}
+function render(){const id=++renderId;let [page,selected]=location.hash.slice(1).split('/');if(!Object.hasOwn(menu,page))page='overview';document.querySelector('#crumb').textContent=menu[page];for(const link of nav.children){if(link.hash==='#'+page)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}main.replaceChildren();document.title=menu[page]+' · HIoT-Guard';if(page==='alerts'&&selected){const a=alerts.find(x=>String(x.id)===selected);if(a){el(main,'p','Loading evidence…');detail(a,id).catch(err=>{if(id===renderId)main.textContent=err.message});return}}header(page==='alerts'?'Alert monitoring':page==='overview'?'Security overview':menu[page]);if(page==='overview')overview();if(page==='endpoints')endpoints();if(page==='evaluation')evaluationView();if(page==='alerts'){stats([['Total alerts',alerts.length,'stack'],['High or critical',alerts.filter(a=>['high','critical'].includes(a.severity)).length,'alerts'],['Open alerts',alerts.filter(a=>a.status==='open').length,'clock'],['Affected endpoints',peers().size,'endpoints']]);charts();alertTable()}}
+async function load(){[alerts,records,evaluation,contextSummary]=await Promise.all([api('/api/alerts'),api('/api/recordings'),api('/api/evaluation'),api('/api/summary').catch(()=>null)]);checkedAt=new Date();alerts.sort((a,b)=>b.first-a.first||b.id-a.id);document.querySelector('#mode').textContent=document.body.dataset.follow?'Capture updates enabled':'Recorded monitoring sessions';document.querySelector('.navnum').textContent=alerts.length;render()}
+icon(document.querySelector('#mark'),'pulse');for(const [key,name] of Object.entries(menu)){const link=el(nav,'a');link.href='#'+key;icon(link,key);el(link,'span',name);if(key==='alerts')el(link,'span','','navnum')}window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});load().catch(err=>main.textContent='Unable to load the rehearsal. '+err.message);
+setInterval(async()=>{
+  if(!document.body.dataset.follow||document.hidden||location.hash.includes('/')||document.activeElement?.matches('input,select'))return;
+  const opened=new Set(Array.from(main.querySelectorAll('details[data-recording][open]')).map(node=>node.dataset.recording));
+  const position=window.scrollY;
+  try{
+    await load();
+    for(const node of main.querySelectorAll('details[data-recording]'))node.open=opened.has(node.dataset.recording);
+    window.scrollTo(0,position);
+  }catch{
+    document.querySelector('#mode').textContent='Dashboard disconnected';
+  }
+},5000);
+</script></body></html>
+
+
+
+
+
+
+
