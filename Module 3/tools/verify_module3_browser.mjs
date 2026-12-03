@@ -29,7 +29,7 @@ try{
  await page.waitForFunction(()=>document.querySelectorAll('#assetRows tr[data-id]').length===1);
  await page.locator('#assetRows button').first().press('Enter');
  await page.waitForFunction(()=>document.getElementById('configured').textContent.includes('pump'));
- check('Readable profile separates observed and configured facts',(await page.locator('#facts').textContent()).includes('HL7/MLLP')&&(await page.locator('#unknown').textContent()).includes('Device category')&&await page.locator('#facts dl').count()>0&&await page.locator('#facts pre').count()===0);
+ check('Readable profile separates observed and configured facts',(await page.locator('#facts').textContent()).includes('HL7/MLLP')&&(await page.locator('#configured').textContent()).includes('IP-based registry association')&&(await page.locator('#unknown').textContent()).includes('Physical identity is unverified')&&await page.locator('#facts dl').count()>0&&await page.locator('#facts pre').count()===0);
  await page.locator('#history .timeline-item').first().waitFor();
  check('Audit history renders as a timeline',await page.locator('#history .timeline-item').count()>0);
  await page.screenshot({path:path.join(output,'desktop-profile.png'),fullPage:true});
