@@ -1,0 +1,128 @@
+{
+  "model": {
+    "schema": "hiot.smb.decision-tree.v1",
+    "width": 90,
+    "layout": "second-major",
+    "left": [
+      1,
+      -1,
+      -1
+    ],
+    "right": [
+      2,
+      -1,
+      -1
+    ],
+    "feature": [
+      38,
+      -2,
+      -2
+    ],
+    "threshold": [
+      165356.5,
+      -2.0,
+      -2.0
+    ],
+    "positive": [
+      false,
+      false,
+      true
+    ],
+    "training_digests": [
+      "e9374be0917a3faf2f3916718a39c393c5bec80c390ada38f18a02502ea28346",
+      "6f64f2183e0a4ebbb5d8327fdcb66982907cb662d6edae46b541b349d5d5d0dc"
+    ],
+    "validation_digests": [
+      "8aaee51c9d43de160c8999b0547cdf6ac8cf054fd3874f7facf3b1940938270d"
+    ]
+  },
+  "task": "controlled dummy-file modification",
+  "feature_schema": "hiot.smb.raw.v2",
+  "candidates": [
+    {
+      "max_depth": 1,
+      "validation_window_f1": 0.5,
+      "validation_by_scenario": {
+        "backup": {
+          "windows": 1,
+          "positive": 1
+        },
+        "batch_rename": {
+          "windows": 1,
+          "positive": 0
+        },
+        "bulk_copy": {
+          "windows": 1,
+          "positive": 1
+        },
+        "document_access": {
+          "windows": 1,
+          "positive": 0
+        },
+        "mass_modify": {
+          "windows": 1,
+          "positive": 1
+        }
+      },
+      "tree": "|--- feature_38 <= 165356.500000\n|   |--- class: False\n|--- feature_38 >  165356.500000\n|   |--- class: True\n"
+    },
+    {
+      "max_depth": 2,
+      "validation_window_f1": 0.5,
+      "validation_by_scenario": {
+        "backup": {
+          "windows": 1,
+          "positive": 1
+        },
+        "batch_rename": {
+          "windows": 1,
+          "positive": 0
+        },
+        "bulk_copy": {
+          "windows": 1,
+          "positive": 1
+        },
+        "document_access": {
+          "windows": 1,
+          "positive": 0
+        },
+        "mass_modify": {
+          "windows": 1,
+          "positive": 1
+        }
+      },
+      "tree": "|--- feature_38 <= 165356.500000\n|   |--- class: False\n|--- feature_38 >  165356.500000\n|   |--- class: True\n"
+    },
+    {
+      "max_depth": 3,
+      "validation_window_f1": 0.5,
+      "validation_by_scenario": {
+        "backup": {
+          "windows": 1,
+          "positive": 1
+        },
+        "batch_rename": {
+          "windows": 1,
+          "positive": 0
+        },
+        "bulk_copy": {
+          "windows": 1,
+          "positive": 1
+        },
+        "document_access": {
+          "windows": 1,
+          "positive": 0
+        },
+        "mass_modify": {
+          "windows": 1,
+          "positive": 1
+        }
+      },
+      "tree": "|--- feature_38 <= 165356.500000\n|   |--- class: False\n|--- feature_38 >  165356.500000\n|   |--- class: True\n"
+    }
+  ],
+  "selected_depth": 1,
+  "train_windows": 5,
+  "validation_windows": 5,
+  "holdout_opened": false
+}
