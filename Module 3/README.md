@@ -33,12 +33,18 @@ For a downloaded delivery ZIP, extract it first and create the environment insid
 its hiot-guard-module3 folder before using the launcher:
 
     python -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install -r requirements-module2.txt
+    .\.venv\Scripts\python.exe -m pip install -r requirements-module2.txt -r "Module 4/requirements-module4.txt"
     .\.venv\Scripts\python.exe -m module3 serve --offline
 
 A delivery contains source only, so it initially has no hospital inventory.
 Import an authorized Module 2 snapshot or connect to an available monitoring
 service using the commands in the architecture guide.
+
+This branch includes the Module 4 runtime dependencies needed by the optional
+live-assessment adapter. Research datasets and fitted model artifacts are separate
+inputs; the source delivery does not include them. Inventory-only operation does
+not require a model. Model-backed assessment requires an explicitly supplied,
+verified fitted-model folder and a 120-second observation window.
 
 ## Verify
 
@@ -54,5 +60,8 @@ Read the [architecture and commands](docs/MODULE3.md) and
 [evaluation and outstanding acceptance work](docs/MODULE3_EVALUATION.md).
 The [CI and delivery guide](docs/CI_CD.md) explains automatic browser checks,
 downloadable verified source packages and independent artifact validation.
-The offline/API phase is verified; fresh pinned-sensor MAC and full live hospital
-acceptance remain outstanding. Source organization does not change those claims.
+The offline/API checks and the 12 November 2026 GNS3 live acceptance passed,
+including fresh pump and CT protocol evidence, pinned-sensor MAC/frame references,
+and recovery after a Module 2 API interruption. See the evaluation record for the
+six checks and their limits. Module 2's separate 15-minute sustained-health check
+remains failed, so this does not establish uninterrupted capture coverage.
