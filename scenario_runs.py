@@ -94,6 +94,7 @@ class ScenarioRuns:
         ip = lambda role: ROLE_IPS[role] if role in ROLE_IPS else address(role, "gns3")
         record = {"schema_version": 1, "scenario_id": key, "label": spec["label"], "run_id": run,
                   "request_id": token, "project_id": context["project_id"], "capture_scope": context["scope"],
+                  "recording_instance": context["recording_instance"],
                   "profile": PROFILE, "observation_only": True, "status": "preparing",
                   "expected_sources": {role: ip(role) for role in spec["actors"]},
                   "expected_destinations": {role: {"ip": ip(role), "ports": ports}
@@ -200,7 +201,10 @@ class ScenarioRuns:
             try:
                 if key in ("udp-single", "udp-dual", "mqtt-burst"):
                     receiver = "arp_observer" if key == "mqtt-burst" else "scenario_service"
-                    record["receiver"] = self.call(receiver, run, "receipts")["counts"]
+                    receipts = self.call(receiver, run, "receipts")
+                    record["receiver"] = receipts["counts"]
+                    if key.startswith("udp-") and "received_ids" in receipts:
+                        record["received_ids"] = receipts["received_ids"]
                 if key == "arp-conflict" and "expected_service_mac" in record:
                     record["neighbor_after"] = self.call("arp_observer", run, "neighbor")["neighbor"]
                 if status == "completed":
