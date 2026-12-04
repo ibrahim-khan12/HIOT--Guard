@@ -6,6 +6,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import ProxyHandler, build_opener
 
 from .input import stage
+from .store import valid_controller
 
 
 class Worker:
@@ -42,6 +43,10 @@ class Worker:
             with self.get("/api/status") as response:
                 health = json.load(response)
             collector = health.get("collector", {})
+            controller = health.get("controller_evidence")
+            active_scope = health.get("scope")
+            if active_scope in scopes and valid_controller(controller, version["source_id"], active_scope):
+                self.store.setting("controller:"+version["source_id"]+":"+active_scope, controller)
             self.store.setting("worker_config", {"registry": self.store.registry, "direct_links": self.store.direct_links})
             self.store.setting("input", {"state": "degraded" if collector.get("state") not in ("running", "stopped", None) else "connected",
                                         "url": self.url, "source_id": version["source_id"], "checked_at": time.time(),
