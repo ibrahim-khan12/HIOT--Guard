@@ -1,0 +1,2 @@
+# The frozen study verifies inference source bytes across platforms.
+*.py text eol=lf
