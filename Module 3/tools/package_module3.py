@@ -13,7 +13,7 @@ import zipfile
 
 ROOT = _bootstrap.ROOT
 PREFIX = "hiot-guard-module3"
-INCLUDE = ["Module 3", "module3/__init__.py", "Module 4/module4", "Module 4/requirements-module4.txt", "module4/__init__.py", "module2", "config.py", "gns3.py",
+INCLUDE = ["Module 3", "module3/__init__.py", "Module 4/docs/final-evaluation-scorecard.json", "Module 4/module4", "Module 4/requirements-module4.txt", "module4/__init__.py", "module2", "config.py", "gns3.py",
            "requirements.txt", "requirements-module2.txt", "test_module2.py", "MODULE2.md"]
 REQUIRED = {"Module 3/module3/__main__.py", "Module 3/module3/server.py",
             "Module 3/module3/index.html", "Module 3/module3/app.js",
