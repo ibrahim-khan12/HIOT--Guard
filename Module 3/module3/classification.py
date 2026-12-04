@@ -99,7 +99,8 @@ def handoff(asset, version):
 class LiveClassification:
     """Refresh one scope away from the HTTP and inventory synchronization threads."""
 
-    def __init__(self, store, scope, capture_root, tshark, window=120, interval=5, model_root=None):
+    def __init__(self, store, scope, capture_root, tshark, window=120, interval=5, model_root=None,
+                 *, replay_cache=None):
         from module4.evidence_v2 import analyze, packets
 
         self.store = store
@@ -122,9 +123,10 @@ class LiveClassification:
         self.cache_lock = Lock()
         self.prefix_cache = OrderedDict()
         self.analysis_cache = OrderedDict()
-        self.evidence_root = (self.capture_root / '.module4-evidence').resolve()
-        if not self.evidence_root.is_relative_to(self.capture_root):
+        self.retained_root = (self.capture_root / '.module4-evidence').resolve()
+        if not self.retained_root.is_relative_to(self.capture_root):
             raise ValueError('Assessment evidence directory must stay within the capture root')
+        self.evidence_root = Path(replay_cache).resolve() if replay_cache else self.retained_root
         self.evidence_root.mkdir(exist_ok=True)
         self.predictor = None
         if model_root is not None:
@@ -161,6 +163,8 @@ class LiveClassification:
         # displaying the previous committed inventory snapshot. Retain a bounded
         # verified copy for that snapshot; explicit raw expiry still fails closed.
         selected = path if path.is_file() else pinned
+        if not selected.is_file() and self.evidence_root != self.retained_root:
+            selected = self.retained_root / pinned.name
         with selected.open("rb") as stream:
             data = stream.read(CAPTURE_LIMIT + 1)
         if len(data) > CAPTURE_LIMIT or hashlib.sha256(data).hexdigest() != digest:
