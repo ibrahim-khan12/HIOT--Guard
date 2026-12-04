@@ -12,6 +12,7 @@ from sklearn import __version__
 
 from module4.evidence_v2 import analyze
 from module4.final_study import source_digest
+from module4.forwarding_study import Transaction
 from module4.live_inference import FrozenPredictor
 from test_evidence_v2 import exchange, message, packet
 
@@ -90,6 +91,42 @@ class LiveInferenceTests(unittest.TestCase):
         with patch('joblib.load') as load, self.assertRaises(ValueError):
             FrozenPredictor(self.root)
         load.assert_not_called()
+
+    def test_health_check_role_requires_repeated_completed_client_exchanges(self):
+        rows = self.two_exchanges()
+        for offset in (0, 4):
+            rows[offset + 2]['payload'] = b'GET /health HTTP/1.0\r\n\r\n'
+            rows[offset + 3]['payload'] = b'HTTP/1.0 200 OK\r\n\r\n'
+        # A retransmission in one stream cannot establish repetition.
+        self.assertEqual(self.score(rows[:4] + rows[2:4])['observed_roles'], [])
+        result = self.score(rows)
+        self.assertEqual(result['category'], 'unknown')
+        self.assertEqual(result['observed_roles'], ['http_health_check_client'])
+        self.assertEqual([e['frames'] for e in result['evidence'] if e['protocol'] == 'HTTP'],
+                         [[3, 4], [7, 8]])
+        model = FrozenPredictor(self.root)
+        self.assertEqual(model.predict(analyze(rows, 'b', 120, 130), rows, 'b', 'f'*64)['observed_roles'], [])
+        self.assertEqual(self.score(rows, end=90)['observed_roles'], [])
+        for index, changes in ((7, {'payload': b'HTTP/1.0 403 Forbidden\r\n\r\n'}),
+                               (7, {'time': 131}), (7, {'time': 1}),
+                               (6, {'captured': 1}), (6, {'payload': b'GET / HTTP/1.0\r\n\r\n'})):
+            invalid = copy.deepcopy(rows)
+            invalid[index].update(changes)
+            self.assertEqual(self.score(invalid)['observed_roles'], [])
+
+    def test_dx_role_is_directional_and_preserves_portability_abstention(self):
+        rows = [packet(1, 0, 100, syn=True), packet(2, 1, 200, reverse=True, syn=True)]
+        transfers = [Transaction('a', 'b', 'DICOM', ('dx_storage',), bytes([i]), 'f'*64,
+                                 {'frames': [i+3], 'completed_at': 2+i},
+                                 {'frames': [i+5], 'completed_at': 4+i}) for i in range(2)]
+        predictor = FrozenPredictor(self.root)
+        for endpoint, paired, forwarded, roles in (
+                ('a', transfers, [], ['digital_xray_storage_sender']), ('b', transfers, [], []),
+                ('a', transfers[:1], [], []), ('a', transfers, ['dx_storage'], [])):
+            result = predictor.predict(analyze(rows, endpoint, 120, 130), rows, endpoint, 'f'*64,
+                                       paired=paired, forwarded=forwarded)
+            self.assertEqual(result['category'], 'unknown')
+            self.assertEqual(result['observed_roles'], roles)
 
     def test_identifiers_do_not_change_model_features_or_decision(self):
         original = self.two_exchanges()

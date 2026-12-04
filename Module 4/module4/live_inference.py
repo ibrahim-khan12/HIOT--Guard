@@ -12,6 +12,7 @@ from . import UNKNOWN
 from .final_study import (argmax, evidence, matrix, model_decision, probabilities,
                           rule_decision, source_digest, temperature_scale)
 from .forwarding_study import exchanges
+from .observed_roles import health_check_references
 
 
 VERSION = 'hiot.lab-category.v1'
@@ -60,7 +61,16 @@ class FrozenPredictor:
                  'workflows': list(t.workflows), 'capture_sha256': capture_sha256,
                  'frames': sorted(set(t.request['frames'] + t.reply['frames'])),
                  'completed_at': t.reply['completed_at']} for t in paired]
+        roles = []
+        if row['features'].get('coverage_sufficient') == 1:
+            if candidate[2] == 'shared_digital_xray_evidence' and features['accepted_dx_storage'] >= 2:
+                roles.append('digital_xray_storage_sender')
+            health_refs = health_check_references(prefix, endpoint, capture_sha256)
+            if health_refs:
+                roles.append('http_health_check_client')
+                refs.extend(health_refs)
         return {**row, 'schema_version': VERSION, 'category': category, 'reason': reason,
+                'observed_roles': roles,
                 'workflow_reason': row['reason'], 'features': features,
                 'method': 'final_study_selected_fallback', 'decision_basis': 'evidence_rules' if rule != UNKNOWN else 'guarded_model',
                 'model_score': float(confidence), 'model_candidate': str(label),
