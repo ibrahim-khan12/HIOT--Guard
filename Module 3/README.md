@@ -29,6 +29,44 @@ command views previously imported records without a running sensor.
 The service binds to http://127.0.0.1:8879/. It does not start any VM. Runtime state
 continues to live under ignored runs/module3; moving source does not move or reset it.
 
+### Panel walkthrough with the saved hospital recording
+
+    .\.venv\Scripts\python.exe "Module 3/tools/show_panel_recording.py"
+
+Open [the CT profile](http://127.0.0.1:8918/?endpoint=10.77.20.30).
+The launcher checks the project and capture links in the December 3 recording
+against the scenarios-v1 manifest, then applies the hospital registry from
+`config.registry("gns3")` to a temporary inventory copy. Names come from IP
+matches. Module 4 uses the saved traffic, the recorded direct links and the
+same frozen model in both runs. To view the registry-free control alongside
+the panel, run the same command with `--without-registry --port 8919`.
+Set HIOT_PANEL_RUNS to the existing runs directory when using a separate checkout.
+Both commands require the local recording, fitted model and TShark.
+
+### Recording checks
+
+Open **Evidence and health → Recording checks**. The saved panel replay checks the numbered
+single-sender UDP trial on the receiver link. It hashes the retained Module 2 bytes, filters
+by run ID, addresses, port and time, and compares phase and sequence numbers. The original
+application receipts contain counts. For this older run the independent endpoint-link PCAPs
+supply the sequence IDs. New UDP actor receipts include sequence IDs after the updated
+Module 1 actor is installed. Different IDs with equal packet counts still produce a discrepancy.
+
+For another completed trial, synchronize its recording and use the same inventory state:
+
+    python -m module3 --state <inventory-folder> verify-stream --source-id <monitor-id> --context <capture-context.json> --run <udp-single.run.json>
+
+For legacy receipts, supply the original sender and receiver link PCAPs using
+`--sender-capture` and `--receiver-capture`. Use `--archive` for preserved, hash-named
+Module 2 captures. The check requires a retained receiver-link revision covering the
+trial. Its result stays associated with the tested capture digest, source and scope.
+
+During a live capture the Module 2 recorder uses the Module 1 GNS3 adapter to sample
+project nodes every 30 seconds. Module 3 preserves the latest timestamped controller
+sample for each recording and compares it with address observations. Failed reads
+show the error and the last successful sample from that recording instance when available.
+Older scopes without a sample display **Controller state was not recorded**.
+
 For a downloaded delivery ZIP, extract it first and create the environment inside
 its hiot-guard-module3 folder before using the launcher:
 
