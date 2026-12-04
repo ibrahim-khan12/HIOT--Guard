@@ -112,6 +112,9 @@ class Live:
         self.analysis_workers = []
         self.lifecycle = threading.RLock()
         self.started_at = time.time()
+        self.stream_epochs = {}
+        self.recording_instance = None
+        self.node_sampler = None
 
     def status(self):
         readers = sum(thread.is_alive() for thread in self.threads[:-1])
@@ -140,14 +143,21 @@ class Live:
         manifest = json.loads(self.manifest_path.read_text())
         if not manifest.get("complete") or not set(CAPTURE_ROLES).issubset(manifest.get("links", {})):
             raise ValueError("A complete Module 1 manifest with all actor capture links is required")
+        sources = manifest.get('capture_sources', list(CAPTURE_ROLES))
+        if (not isinstance(sources, list) or not 1 <= len(sources) <= 32
+                or any(not isinstance(s, str) or s not in manifest['links'] for s in sources)
+                or len(set(sources)) != len(sources) or not set(CAPTURE_ROLES).issubset(sources)):
+            raise ValueError('Capture sources must uniquely identify the declared hospital links')
         self.adapter = GNS3(manifest["server"], self.manifest_path.parent)
         self.adapter.manifest = manifest
         prior = self.store.setting("live") or {}
         self.scope = prior["scope"] if prior.get("enabled") and prior.get("manifest") == str(self.manifest_path.resolve()) else "live-" + uuid.uuid4().hex
         self.stop_event.clear()
+        self.stream_epochs.clear()
+        self.recording_instance = uuid.uuid4().hex
         self.started_at = time.time()
         self.store.health("sensor", state="connecting", error=None, analysis_error=None)
-        self.spools = {source: Spool(self.state / "live" / self.scope / source, source, self.scope, self.store, window=self.window) for source in CAPTURE_ROLES}
+        self.spools = {source: Spool(self.state / "live" / self.scope / source, source, self.scope, self.store, window=self.window) for source in sources}
         try:
             archive_processed(self.store, self.state, required=8*1024*1024)
         except BufferError as error:
@@ -155,10 +165,36 @@ class Live:
             self.store.health("sensor", state="limited", error=str(error))
         self.running = True
         self.store.setting("live", {"enabled": True, "scope": self.scope, "manifest": str(self.manifest_path.resolve()), "interval": self.interval})
-        self.threads = [threading.Thread(target=self.read, args=(source,), daemon=True) for source in CAPTURE_ROLES]
+        self.threads = [threading.Thread(target=self.read, args=(source,), daemon=True) for source in sources]
         self.threads.append(threading.Thread(target=self.analyze, daemon=True))
         for thread in self.threads:
             thread.start()
+        if manifest.get("nodes"):
+            self.node_sampler = threading.Thread(target=self.sample_nodes, daemon=True)
+            self.node_sampler.start()
+
+    def sample_nodes(self):
+        key = "controller:" + self.scope
+        previous = None
+        while not self.stop_event.is_set():
+            try:
+                previous = self.adapter.node_state_sample()
+                error = None
+            except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+                error = type(exc).__name__
+            self.store.setting(key, {"scope": self.scope, "source_id": self.store.setting("discovery_source_id"),
+                                     "recording_instance": self.recording_instance, "sample": previous,
+                                     "checked_at": time.time(), "error": error})
+            self.stop_event.wait(30)
+
+    def capture_context(self):
+        adapter = getattr(self, 'adapter', None)
+        manifest = adapter.manifest if adapter else {}
+        with self.lock:
+            streams = {source: self.stream_epochs[source] for source in self.streams}
+        return dict(scope=getattr(self, 'scope', None), project_id=manifest.get('project_id'),
+                    recording_instance=self.recording_instance, server=manifest.get('server'),
+                    links=manifest.get('links', {}), collector=self.status(), streams=streams)
 
     def read(self, source):
         failures = 0
@@ -170,6 +206,7 @@ class Live:
                 stream = self.adapter.stream(source)
                 with self.lock:
                     self.streams[source] = stream
+                    self.stream_epochs[source] = self.stream_epochs.get(source, 0) + 1
                 self.store.health(source, state="waiting_for_packets", error=None)
                 self.spools[source].reconnect()
                 while not self.stop_event.is_set():
@@ -301,6 +338,10 @@ class Live:
             except OSError:
                 pass
         deadline = time.monotonic()+timeout
+        if self.node_sampler:
+            self.node_sampler.join(timeout=max(0, deadline-time.monotonic()))
+            if self.node_sampler.is_alive():
+                raise RuntimeError("Controller sampler is still stopping")
         for thread in self.threads:
             thread.join(timeout=max(0, deadline-time.monotonic()))
         if any(thread.is_alive() for thread in self.threads):
