@@ -27,6 +27,7 @@ class ScenarioActor:
         self.command = None
         self.cancel = threading.Event()
         self.receipts = {}
+        self.udp_sequences = {}
         self.mqtt_ready = False
         self.broker = None
         self.mqtt_client = None
@@ -44,12 +45,17 @@ class ScenarioActor:
         key = parse_payload(raw)
         if key is None:
             return
-        run, phase, _ = key
+        run, phase, sequence = key
         with self.lock:
             if run not in self.receipts and len(self.receipts) >= 64:
-                del self.receipts[next(iter(self.receipts))]
+                retired = next(iter(self.receipts))
+                del self.receipts[retired]
+                self.udp_sequences.pop(retired, None)
             counts = self.receipts.setdefault(run, {})
             counts.setdefault(source, {"baseline": 0, "burst": 0})[phase] += 1
+            if source in (ROLE_IPS["burst_a"], ROLE_IPS["burst_b"]):
+                phases = self.udp_sequences.setdefault(run, {}).setdefault(source, {})
+                phases.setdefault(phase, set()).add(sequence)
 
     def start_services(self):
         role = self.agent.role
@@ -95,7 +101,9 @@ class ScenarioActor:
             raise ValueError("Invalid scenario run ID")
         if operation == "receipts":
             with self.lock:
-                return {"counts": {source: dict(counts) for source, counts in self.receipts.get(run, {}).items()}}
+                return {"counts": {source: dict(counts) for source, counts in self.receipts.get(run, {}).items()},
+                        "received_ids": {source: {phase: sorted(ids) for phase, ids in phases.items()}
+                                         for source, phases in self.udp_sequences.get(run, {}).items()}}
         if operation == "neighbor":
             return {"neighbor": self.neighbor()}
         if operation == "pin":
@@ -167,6 +175,7 @@ class ScenarioActor:
             sender.bind((self.agent.ip, 0))
             sender.settimeout(0.25)
         counts = {}
+        sent_ids = {}
         try:
             if mqtt and (not connected.wait(min(2, max(0, start - time.monotonic()))) or not sender.is_connected()):
                 raise RuntimeError("MQTT publisher could not connect before baseline")
@@ -175,6 +184,7 @@ class ScenarioActor:
                 ("burst", MQTT_RATE if mqtt else UDP_RATE, start + BASELINE_SECONDS, BURST_SECONDS),
             ):
                 counts[phase] = 0
+                sent_ids[phase] = []
                 next_send, end = begin, begin + duration
                 for index in range(rate * duration):
                     if self.cancel.wait(max(0, next_send - time.monotonic())) or time.monotonic() >= end:
@@ -188,10 +198,11 @@ class ScenarioActor:
                             raise RuntimeError("MQTT publish did not complete")
                     else:
                         sender.sendto(raw, (ROLE_IPS["scenario_service"], UDP_PORT))
+                        sent_ids[phase].append(index)
                     counts[phase] += 1
                     # Skip missed slots instead of releasing queued packets in a burst.
                     next_send = sent_at + 1 / rate
-            return {"sent": counts}
+            return {"sent": counts} if mqtt else {"sent": counts, "sent_ids": sent_ids}
         finally:
             if mqtt:
                 sender.disconnect()
