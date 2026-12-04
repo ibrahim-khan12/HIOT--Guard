@@ -22,6 +22,9 @@ function node(type,cls,text){const n=document.createElement(type);if(cls)n.class
 function icon(key){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');for(const [k,v] of Object.entries({viewBox:'0 0 20 20',fill:'none',stroke:'currentColor','stroke-width':'1.3','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))s.setAttribute(k,v);s.innerHTML=icons[key]||icons.endpoint;return s;}
 function tag(text,tone=''){return node('span','tag '+tone,text);}
 function human(value){
+ if(value==='digital_xray_storage_sender')return 'Digital X-ray image sender';
+ if(value==='http_health_check_client')return 'HTTP health-check client';
+ if(value==='shared_digital_xray_evidence')return 'Both portable and fixed X-ray workflows use this storage class.';
  const assessment={unknown:'Unknown',ct_storage:'CT image storage',mr_storage:'MR image storage',ultrasound_storage:'Ultrasound image storage',dx_storage:'Digital X-ray image storage',flow_rate_reporting:'Flow-rate reporting',heart_rate_reporting:'Heart-rate reporting',conservative_workflow_rules:'Conservative workflow rules',workflow_does_not_establish_physical_device:'This workflow does not uniquely identify the physical device.',insufficient_workflow_evidence:'Insufficient readable workflow evidence.',insufficient_observation_coverage:'The recording does not cover the requested observation period.',inventory_changed_since_classification:'The inventory changed after this assessment.',capture_provenance_mismatch:'The supporting capture does not match this inventory.',awaiting_current_assessment:'Waiting for the latest capture assessment.',no_verified_capture_for_endpoint:'No verified capture is available for this endpoint.',assessment_refresh_failed:'The latest assessment could not be retrieved.'};
  if(assessment[value])return assessment[value];
  const map={observed_transmitting:'Transmitting',addressed_only:'Addressed only',unresolved:'Unresolved',multiple_exchange_labels_review_context:'Multiple exchange labels',multiple_macs_on_configured_direct_link:'Multiple MACs on a direct link',multiple_configured_registry_records:'Multiple registry records',configured_direct_link:'Configured direct link',unresolved_link_observation:'Link observation only',physical_device_identity:'Physical device identity',device_category:'Device category',mac_not_available:'MAC address not available',not_recently_observed:'Outside recency window',recently_observed:'Within recency window',unicast_address:'Unicast address',multicast_group:'Multicast group',unspecified:'Unspecified address'};
@@ -32,7 +35,7 @@ function number(n){return Number(n||0).toLocaleString('en-GB');}
 function facts(rows,wide=false){const dl=node('dl','fact-list'+(wide?' wide':''));for(const [label,value,mono] of rows)dl.append(node('dt','',label),node('dd',mono?'mono':'',value===null||value===undefined||value===''?'Not available':String(value)));return dl;}
 function technical(value,label='Technical record'){const d=node('details');d.append(node('summary','',label),node('pre','',JSON.stringify(value,null,2)));return d;}
 function empty(title,copy){const div=node('div','empty');div.append(icon('endpoint'),node('strong','',title),node('p','',copy));return div;}
-function endpointName(a){const r=a.configured?.records?.[0];return r?.name||r?.label||(r?.role?human(r.role):a.address_kind==='multicast_group'?'Multicast group':a.ip.includes(':')?'IPv6 endpoint':'Unregistered endpoint');}
+function configuredName(a){const record=a.configured.records.find(r=>r.name||r.label);return record?.name||record?.label;}
 function scopeName(scope){return scope.startsWith('acceptance-')?'Reference capture · '+scope.slice(-6):scope.startsWith('live-')?'Live recording · '+scope.slice(-6):scope.includes('fixture')?'UI verification fixture':human(scope);}
 async function get(path){const r=await fetch(path);if(!r.ok)throw Error((await r.json()).error||'Request failed ('+r.status+')');return r.json();}
 function safe(task){return async(...args)=>{try{$('error').textContent='';await task(...args);}catch(e){$('error').textContent='Unable to load this view. '+e.message;}};}
@@ -69,7 +72,9 @@ async function inventory(){
  next=r.next_offset;$('resultCount').textContent=number(r.total);$('assetRows').replaceChildren();
  for(const a of r.records){
   const tr=node('tr');tr.dataset.id=a.asset_id;const td=node('td'),wrap=node('div','endpoint-cell'),symbol=node('span','endpoint-icon');symbol.append(icon(a.address_kind==='multicast_group'?'group':['pacs','ehr'].includes(a.configured.records[0]?.role)?'server':'endpoint'));
-  const identity=node('div'),button=node('button','asset-name',endpointName(a));button.title=a.ip;button.setAttribute('aria-label','Open '+a.ip);button.addEventListener('click',safe(()=>select(a.asset_id)));identity.append(button,node('span','asset-ip mono',a.ip));wrap.append(symbol,identity);td.append(wrap);tr.append(td);
+  const name=configuredName(a),identity=node('div'),button=node('button','asset-name',name||a.ip);
+  button.title=a.ip;button.setAttribute('aria-label','Open '+(name?name+' '+a.ip:a.ip));button.addEventListener('click',safe(()=>select(a.asset_id)));
+  identity.append(button);if(name)identity.append(node('span','asset-ip mono',a.ip));wrap.append(symbol,identity);td.append(wrap);tr.append(td);
   const presence=node('td'),state=node('span');state.append(node('span','presence-dot'+(a.presence!=='observed_transmitting'?' amber':'')),document.createTextNode(human(a.presence)));presence.append(state);
   if(a.address_kind==='multicast_group')presence.append(node('span','cell-sub','Multicast group'));else if(a.review_findings.length){const review=node('span','cell-sub','Context to review');review.prepend(node('span','review-dot'));review.title=a.review_findings.map(human).join('; ');presence.append(review);}tr.append(presence);
   const protocols=node('td'),list=node('div','protocol-list');if(a.protocols.length)a.protocols.forEach(p=>list.append(tag(p,p==='DICOM'?'blue':'teal')));else list.append(node('span','muted','Not identified'));protocols.append(list);tr.append(protocols);
@@ -82,7 +87,9 @@ async function inventory(){
 }
 function renderProfile(a){
  $('detailEmpty').hidden=true;$('detailContent').hidden=false;
- const hero=$('endpointHero'),symbol=node('span','endpoint-icon');symbol.append(icon('endpoint'));const heading=node('div');heading.append(node('h2','',endpointName(a)),node('span','mono muted',a.ip));const badges=node('div','protocol-list');badges.append(tag(human(a.presence),'teal'));a.protocols.forEach(p=>badges.append(tag(p,'blue')));const commButton=node('button','btn','View communications →');commButton.addEventListener('click',()=>show('communications'));hero.replaceChildren(symbol,heading,badges,commButton);
+ const hero=$('endpointHero'),symbol=node('span','endpoint-icon');symbol.append(icon('endpoint'));
+ const name=configuredName(a),heading=node('div');heading.append(node('h2','',name||a.ip));if(name)heading.append(node('span','mono muted',a.ip));
+ const badges=node('div','protocol-list');badges.append(tag(human(a.presence),'teal'));a.protocols.forEach(p=>badges.append(tag(p,'blue')));const commButton=node('button','btn','View communications →');commButton.addEventListener('click',()=>show('communications'));hero.replaceChildren(symbol,heading,badges,commButton);
  $('facts').replaceChildren(facts([['Network address',a.ip,true],['Address type',human(a.address_kind)],['Presence',human(a.presence)],['First observed',date(a.first_seen)],['Last observed',date(a.last_seen)],['Recorded flows',number(a.flow_count)],['Unique peers',number(a.peer_count)],['Transports',a.transports.join(', ').toUpperCase()],['Protocol participation',a.protocols.join(', ')||'Not established'],['Capture sources',a.observation_sources.join(', ')]]));
  $('facts').append(node('div','divider'),node('h3','subhead','Observed ports'));const ports=node('div','chip-list');a.local_ports.slice(0,12).forEach(p=>ports.append(tag(p[0].toUpperCase()+' / '+p[1],'outline')));if(!a.local_ports.length)ports.append(node('span','muted','No TCP/UDP port information'));$('facts').append(ports);
  if(a.local_ports.length>12){const more=node('details');more.append(node('summary','','View all '+number(a.local_ports.length)+' local ports'),node('p','fact-note',a.local_ports.map(p=>p[0]+'/'+p[1]).join(', ')));$('facts').append(more);}
@@ -96,14 +103,15 @@ function renderProfile(a){
  if(a.review_findings.length){$('unknown').append(node('div','divider'),node('h3','subhead','Context to review'));a.review_findings.forEach(f=>$('unknown').append(node('p','fact-note',human(f)+'. Inspect the supporting exchange before drawing a conclusion.')));}
  $('macFacts').replaceChildren();if(!a.mac_observations.length)$('macFacts').append(node('p','muted','No MAC evidence is available in these records.'),node('p','fact-note','Older monitoring exports may not contain Ethernet fields. Missing data is kept unknown.'));
  else{a.mac_observations.forEach(m=>{const item=node('div','registry-entry');item.append(facts([['MAC address',m.mac,true],['Observation source',m.observation_source],['Association',human(m.association)]]));$('macFacts').append(item);});$('macFacts').append(node('p','fact-note','A routed Ethernet address may identify a next hop. Only explicitly configured direct-link context supports a device association.'));}
- $('commEndpoint').textContent=endpointName(a)+' · '+a.ip;$('commSummary').replaceChildren();for(const [label,value] of [['recorded flows',a.flow_count],['unique peers',a.peer_count],['evidence-backed protocols',a.protocols.length]]){const span=node('span');span.append(node('b','',number(value)),document.createTextNode(label));$('commSummary').append(span);}
+ $('commEndpoint').textContent=name?name+' · '+a.ip:a.ip;$('commSummary').replaceChildren();for(const [label,value] of [['recorded flows',a.flow_count],['unique peers',a.peer_count],['evidence-backed protocols',a.protocols.length]]){const span=node('span');span.append(node('b','',number(value)),document.createTextNode(label));$('commSummary').append(span);}
 }
 function renderAssessment(assessment){
  const slot=$('module4Assessment');slot.replaceChildren();
  if(!assessment)return;
  const box=node('div','registry-entry');box.append(node('h3','subhead','Module 4 assessment'));
  if(assessment.state==='current'){
-  box.append(facts([['Inferred device category',human(assessment.category)],['Observed workflow',(assessment.workflows||[]).map(human).join(', ')||'Insufficient evidence'],['Reason',human(assessment.reason)],['Observation',assessment.observed_seconds+' / '+assessment.window_seconds+' seconds'],['Method',human(assessment.method)],['Version',assessment.schema_version]]));
+  if(assessment.observed_roles?.length)box.append(facts([['Observed endpoint role',assessment.observed_roles.map(human).join(', ')]]));
+  box.append(facts([['Inferred device category',human(assessment.category)],['Observed medical workflow',(assessment.workflows||[]).map(human).join(', ')||'None confirmed'],['Reason',human(assessment.reason)],['Observation',assessment.observed_seconds+' / '+assessment.window_seconds+' seconds'],['Method',human(assessment.method)],['Version',assessment.schema_version]]));
   if(assessment.model_sha256){
    if(assessment.observed_services?.length)box.append(facts([['Observed service',assessment.observed_services.map(human).join(', ')]]));
    box.append(facts([['Decision basis',human(assessment.decision_basis)],['Model',assessment.selected_candidate],['Model top category',human(assessment.model_candidate)],['Model score',(100*assessment.model_score).toFixed(2)+'%'],['Model acceptance threshold',(100*assessment.threshold).toFixed(2)+'%'],['Model decision',human(assessment.model_decision)],['Model reason',human(assessment.model_reason)]]));
@@ -157,13 +165,45 @@ function openEvidence(proof,flow){
  if(proof.link_layer_evidence.length){const mac=node('div','evidence-card');mac.append(node('h3','','Ethernet observations'));for(const e of proof.link_layer_evidence){const item=node('div','evidence-event');item.append(facts([['MAC address',e.mac,true],['Frame / source',e.frame+' / '+e.observation_source],['Ethernet direction',human(e.ethernet_direction)],['Association','Link observation; inspect capture context']],true));mac.append(item);}c.append(mac);}
  c.append(technical(proof,'Full technical evidence record'));if(!$('evidenceDialog').open)$('evidenceDialog').showModal();
 }
+function renderRecordingChecks(){
+ const slot=$('recordingChecks');slot.replaceChildren();
+ for(const check of status.recording_checks||[]){
+  const group=node('div','registry-entry');group.append(node('h3','subhead',scopeName(check.scope)));
+  group.append(node('h3','','Numbered packet test'));
+  const s=check.stream;
+  if(!s||s.error)group.append(node('p','fact-note',s?.error?'Measurement unavailable: '+s.error:'No numbered packet test is attached to this recording.'));
+  else{
+   const clean=s.sender_counts_agree&&s.receiver_counts_agree&&
+    ![s.missing_ids,s.unexpected_ids,s.receiver_missing_ids,s.receiver_unexpected_ids].some(ids=>ids.length)&&!s.duplicate_capture_packets;
+   group.append(tag(clean?'All tested IDs accounted for':'Discrepancy recorded',clean?'teal':'amber'),
+    facts([['Sender → receiver',s.sender_ip+' → '+s.receiver_ip],['Expected unique IDs',s.expected],['Received unique IDs',s.received_unique],
+     ['Captured expected IDs',s.captured_unique],['Missing from capture',s.missing_ids.length],['Duplicate captured packets',s.duplicate_capture_packets],
+     ['Test window',date(s.start)+' – '+date(s.end)]]),
+    node('p','fact-note',Object.keys(s.reference_capture_hashes).length?'Historical application receipts contain counts. Original endpoint-link captures provide sequence IDs for comparison.':'Sequence IDs come from the sender and receiver application logs.'),
+    technical(s,'Test link, packet IDs and capture provenance'));
+  }
+  group.append(node('h3','','GNS3 node state'));
+  const c=check.controller;
+  if(c?.error)group.append(node('p','identity-note','Controller read failed at '+date(c.checked_at)+'.'));
+  if(!c?.sample)group.append(node('p','fact-note','Controller state was not recorded for this scope.'));
+  else{
+   group.append(node('p','fact-note','Controller sampled '+date(c.sample.sampled_at)+'. Address observations cover this recording.'));
+   for(const n of c.sample.nodes.filter(n=>n.presence==='no_address_observation')){
+    group.append(node('p','context-row',human(n.role)+' · '+n.ip+' · '+human(n.state)+' at sample · No address observation'));
+   }
+   group.append(technical(c,'All sampled nodes and recording provenance'));
+  }
+  slot.append(group);
+ }
+ if(!slot.children.length)slot.append(node('p','fact-note','No recording checks available.'));
+}
 function renderHealth(){
+ renderRecordingChecks();
  const input=status.input;$('healthBadge').textContent=inputLabel();$('healthBadge').className='tag '+(['unavailable','degraded'].includes(input.state)?'amber':'blue');const head=node('div','health-head'),symbol=node('span','health-icon');symbol.append(icon('shield'));const title=node('div');title.append(node('h3','',input.state==='imported_snapshot'?'Saved monitoring observations':'Module 2 passive monitoring'),node('p','','Inventory is preserved independently of browser activity.'));head.append(symbol,title);
  $('healthData').replaceChildren(head,facts([['Source mode',inputLabel()],['Last successful sync',date(input.last_success)],['Last input check',date(input.checked_at)],['Collector state',input.state==='imported_snapshot'?'Not running for this saved dataset':human(input.collector?.state)],['Upstream',input.url||'Explicit offline import']]));
  if(input.error)$('healthData').append(node('p','identity-note',input.error));$('healthData').append(node('p','fact-note','An input outage does not establish that any endpoint is offline. Recency is based on available observations.'),technical(input,'Input diagnostics'));
  $('syncData').replaceChildren();for(const s of status.synchronizations){const item=node('div','registry-entry');item.append(node('h3','',scopeName(s.scope)),node('p','fact-note','Last committed '+date(s.at)),facts([['Input mode',s.mode==='imported_snapshot'?'Imported snapshot':'Consistent monitoring snapshot'],['Recording scope',s.scope,true]]),technical({source:s.source,revision:s.revision,digest:s.digest},'Snapshot integrity'));$('syncData').append(item);}if(!status.synchronizations.length)$('syncData').append(node('p','muted','No snapshots have been committed yet.'));
  $('silentCount').textContent=number(status.configured_unobserved.length);$('silent').replaceChildren();for(const e of status.configured_unobserved){const item=node('div','silent-item'),records=Array.isArray(e.configured)?e.configured:[e.configured],info=node('div');info.append(node('div','silent-name',records.map(r=>r.name||r.label||human(r.role)).join(' / ')),node('div','silent-ip mono',e.ip));item.append(info,tag('Not observed','outline'));$('silent').append(item);}if(!status.configured_unobserved.length)$('silent').append(node('p','muted','No additional configured entries are unobserved in the stored recordings.'));
- const limits=['Passive visibility: only endpoints mentioned in monitored traffic can appear. A silent device may remain undiscovered.','Identity boundaries: a registry match, DICOM association or HL7 exchange does not authenticate a physical device or establish its model.','Inherited monitoring limits: Module 2 did not pass its historical strict sustained acceptance. Capture completeness and zero packet loss are not established.'];$('limitations').replaceChildren();limits.forEach((text,i)=>{const row=node('div','limit');row.append(node('span','number','0'+(i+1)),node('span','',text));$('limitations').append(row);});
 }
 document.querySelectorAll('[data-view]').forEach(b=>{b.setAttribute('aria-label',({inventory:'Inventory',detail:'Endpoint details',communications:'Communications',health:'Evidence and health'})[b.dataset.view]);b.addEventListener('click',()=>show(b.dataset.view));});
 document.querySelectorAll('[data-open-inventory]').forEach(b=>b.addEventListener('click',()=>show('inventory')));
@@ -188,7 +228,7 @@ $('export').addEventListener('click',()=>{const a=document.createElement('a');a.
 async function loadEvaluation(){
  const result=await get('/api/module4-evaluation');
  if(!result)return;
- $('evaluationContext').textContent='Held-out GNS3 results at '+number(result.window_seconds)+' seconds.';
+ $('evaluationContext').textContent='Held-out GNS3 results at '+number(result.window_seconds)+' seconds. Study target: at least 0.70 macro F1 across ten medical categories.';
  for(const cohort of result.cohorts){
   const row=node('tr');
   const name=node('th','evaluation-cohort',cohort.name);
@@ -203,6 +243,15 @@ async function loadEvaluation(){
  $('evaluationGain').textContent='After the study rules abstained, the fallback added '+number(correct)+' correct and '+number(wrong)+' incorrect decisions across both cohorts.';
  $('module4Evaluation').hidden=false;
 }
-renderComms();safe(async()=>{await health();await inventory();})();
+renderComms();safe(async()=>{
+ await health();await inventory();
+ const endpoint=new URLSearchParams(location.search).get('endpoint');
+ if(new URLSearchParams(location.search).get('view')==='health')show('health');
+ else if(endpoint){
+  const matches=dataset.filter(a=>a.ip===endpoint);
+  if(matches.length===1)await select(matches[0].asset_id);
+  else throw Error(matches.length?'This address appears in multiple recordings. Select its inventory row.':'Address absent from this inventory.');
+ }
+})();
 loadEvaluation().catch(()=>{});
 setInterval(safe(async()=>{await Promise.all([health(currentView==='inventory'),refreshAssessment()]);if(currentView==='inventory')await inventory();}),15000);
