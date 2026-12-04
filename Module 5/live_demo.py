@@ -87,11 +87,11 @@ def demo(manifest, folder, tshark, port, enrich=None):
         for work in (reader,observer):
             thread=threading.Thread(target=work,daemon=True);thread.start();threads.append(thread)
         receipts=[]
-        for i in range(34):
+        for i in range(66):
             receipts.append(lab.agent("pump","/action",{"action":"probe"}))
             if not receipts[-1].get("success"):raise ValueError("Clinical control failed")
             if i==0:benign_start=time.time()
-            if i==32:benign_end=time.time()
+            if i==64:benign_end=time.time()
             time.sleep(2)
         with urllib.request.urlopen(url,timeout=2) as reply:
             if json.load(reply): raise RuntimeError("Unexpected alert during normal control")

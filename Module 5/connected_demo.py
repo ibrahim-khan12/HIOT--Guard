@@ -17,8 +17,9 @@ from module3.classification import LiveClassification, handoff, inventory_versio
 from live_demo import demo
 
 
-def context_reader(sensor, folder, tshark, source):
+def context_reader(sensor, folder, tshark, source, *, model_root=None):
     versions = sensor.inspect(sensor.image())
+    model_root = model_root or Path(__file__).resolve().parents[1] / 'runs/module4-final-20261126/fitted'
     root = folder / "module2"
     def enrich(pcap, events, digest):
         monitoring = Monitoring(root / "monitoring.sqlite3")
@@ -29,7 +30,8 @@ def context_reader(sensor, folder, tshark, source):
         inventory = Inventory(folder / "inventory.sqlite3")
         with stage(snapshot(monitoring, folder.name), scope=folder.name) as (db, header):
             inventory.apply(db, header)
-        assessment = LiveClassification(inventory, folder.name, root, tshark, window=10)
+        assessment = LiveClassification(inventory, folder.name, root, tshark, window=120,
+                                        model_root=model_root)
         assessment.once()
         endpoints = {ip for event in events for ip in [*event["source"].split(", "), event["target"]]}
         result = {}

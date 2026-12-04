@@ -69,6 +69,8 @@ function deviceContext(parent,ip,context){
   const dl=el(card,'dl');
   kv(dl,'Registry criticality',context.critical===true?'Critical asset':context.critical===false?'Standard asset':'Unrecorded');
   const value=context.classification;
+  const roleNames={digital_xray_storage_sender:'Digital X-ray image sender',http_health_check_client:'HTTP health-check client'};
+  if(value?.observed_roles?.length)kv(dl,'Observed endpoint role',value.observed_roles.map(role=>roleNames[role]||role.replaceAll('_',' ')).join(', '));
   kv(dl,'Device category',classifierText(value));
   if(value&&typeof value==='object'){
     kv(dl,'Assessment state',value.assessment_state||value.state||'Unrecorded');
@@ -77,6 +79,8 @@ function deviceContext(parent,ip,context){
     if(value.workflows?.length)kv(dl,'Observed workflows',readable(value.workflows));
     if(value.model_score!=null)kv(dl,'Model score',String(value.model_score));
     if(value.capture_sha256)kv(dl,'Assessment capture',value.capture_sha256);
+      if(value.context_relation==='prior_observation')kv(dl,'Prior clinical evidence age',Math.round(value.context_age_seconds)+' seconds');
+      if(value.observation_end)kv(dl,'Evidence window ended',new Date(value.observation_end*1000).toISOString());
     if(value.inventory_revision!=null)kv(dl,'Inventory revision',String(value.inventory_revision));
   }
   if(context.registry_name)el(card,'p','Name and criticality come from the lab registry. The device category comes from its recorded assessment.','soft');

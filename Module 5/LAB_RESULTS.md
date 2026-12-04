@@ -1,5 +1,15 @@
 # Module 5 laboratory evaluation
 
+## Live registry integration — 4 December 2026
+
+The [registry integration verification](REGISTRY_INTEGRATION_RESULTS.md) passed a fresh original six-scenario session with the registry wired into the actual live Module 3 inventory. Fourteen hospital address records matched before and after attacks, other addresses stayed unregistered, and all twelve clinical checks passed. Same-capture controls with no registry and deliberately conflicting registry metadata produced identical classification outputs. This supersedes the missing-registry finding in the earlier 4 December recheck, while preserving its historical evidence.
+
+## Original six-scenario runtime verification — 3 December 2026
+
+All six original Module 1 scenarios now passed in each of two fresh hospital recording sessions through Modules 2–5. Both Module 1 and Module 2 packet cross-checks passed for all twelve executions. All involved endpoints had current, capture-matched Module 3/4 context, and all twelve clinical service checks passed after each session. Device categories remained unknown where workflow evidence was insufficient.
+
+The [runtime report](RUNTIME_SIX_RESULTS.md) records the successful processing configuration, alert delivery measurements, packet evidence checks, retained failed attempt and stream shutdown fix. The [numerical proof](results/original-six-live.json) preserves both sessions. This closes the previously pending fresh runtime test of the original six scenarios; it does not establish reliable encrypted-SMB detection or complete IoT-DIAD evaluation.
+
 ## Independent encrypted SMB recordings — 2 December 2026
 
 The [independent results](results/encrypted-independent.json) preserve the precollection model hashes, initial test allocation, capture-quality retry amendment, per-recording results and window decisions. The original tree and the summary tree used their existing training and validation recordings. These new sessions were reserved for testing.

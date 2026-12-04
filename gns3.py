@@ -5,6 +5,7 @@ import ipaddress
 import json
 import os
 import socket
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -29,8 +30,13 @@ class PCAPStream:
         self.connection, self.transport = connection, transport
         self.response = None
         self.closed = False
+        self.read_lock = threading.Lock()
 
     def read1(self, size):
+        with self.read_lock:
+            return self._read1(size)
+
+    def _read1(self, size):
         if self.closed:
             return b""
         if self.response is None:
@@ -50,9 +56,12 @@ class PCAPStream:
             self.transport.shutdown(socket.SHUT_RDWR)
         except OSError:
             pass
-        if self.response is not None:
-            self.response.close()
-        self.connection.close()
+        # HTTPResponse.close() must not clear its buffered file while read1()
+        # is unwinding after shutdown. The socket wake-up stays outside the lock.
+        with self.read_lock:
+            if self.response is not None:
+                self.response.close()
+            self.connection.close()
 
 
 def private_url(value):

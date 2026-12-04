@@ -1,8 +1,12 @@
 # Module 5 — Attack and behavior detection
 
+The [4 December registry integration fix](REGISTRY_INTEGRATION_RESULTS.md) now wires configured device names into the live inventory. A fresh six-scenario session verified fourteen known hospital address matches, retained unregistered status for other addresses, and reproduced unchanged classification outputs with the registry removed or deliberately mislabeled. The [earlier recheck](RUNTIME_RECHECK_20261204.md) preserves the original omission that led to this fix.
+
 See the [implementation plan](IMPLEMENTATION_PLAN.md) and [core detector contracts and replay demo](REPLAY.md).
 
 Current laboratory results, limitations, and the presentation walkthrough are in [the evaluation report](LAB_RESULTS.md). The feasibility notes below describe the earlier published-model investigation.
+
+The [3 December original-scenario runtime verification](RUNTIME_SIX_RESULTS.md) covers two fresh sessions through Modules 1–5: all six original scenarios generated live alerts in each session, with independently corroborated packets and capture-matched endpoint context. This verifies the six controlled behaviors; encrypted SMB remains experimental.
 
 The 2 December follow-up adds live controls for the five remaining core rules, a complete public IoT Sentinel setup-traffic evaluation, signed SMB read/rewrite corroboration and concurrent clinical SMB recordings. Encrypted SMB discrimination remains experimental.
 
@@ -89,4 +93,8 @@ python 'Module 5/audit_artifacts.py' authors.zip --neural
 
 The local development dependency directory is runs/module5-feasibility/bigml-runtime. To reuse it, append that directory to PYTHONPATH. Raw packet vectors remain in the local documented layout until the published transformation is verified.
 
+
+# Classification during the six scenarios
+
+See [verified classification results](CLASSIFICATION_FIX_RESULTS.md) and the [clinical context integration guide](CLASSIFICATION_INTEGRATION.md) for the normal-history gate, frozen classifier invocation and historical evidence attached to alerts.
 

@@ -1,0 +1,230 @@
+{
+  "schema": "hiot.registry-wiring-verification.v1",
+  "date": "2026-12-04",
+  "recording": "module5-registry-wiring-20261204-01",
+  "registry_verification": {
+    "inventory": {
+      "normal_inventory": {
+        "matched": {
+          "10.77.10.10": "Nurses workstation",
+          "10.77.10.20": "Vendor maintenance workstation",
+          "10.77.20.100": "Dialysis machine emulator",
+          "10.77.20.110": "ECG monitor emulator",
+          "10.77.20.20": "Infusion pump emulator",
+          "10.77.20.30": "CT imaging emulator",
+          "10.77.20.40": "Ultrasound emulator",
+          "10.77.20.50": "Bedside monitor emulator",
+          "10.77.20.60": "Laboratory analyzer emulator",
+          "10.77.20.70": "MRI scanner emulator",
+          "10.77.20.80": "Portable X-ray emulator",
+          "10.77.20.90": "Ventilator emulator",
+          "10.77.30.30": "PACS DICOM service",
+          "10.77.30.40": "EHR telemetry service"
+        },
+        "unregistered_endpoints": [
+          "10.77.90.20",
+          "10.77.90.30",
+          "fe80::42:11ff:fee9:f500",
+          "fe80::42:19ff:fec0:6b00",
+          "fe80::42:2fff:fe1a:200",
+          "fe80::42:2fff:fe1a:201",
+          "fe80::42:44ff:fe21:8800",
+          "fe80::42:55ff:fead:1800",
+          "fe80::42:58ff:fe65:8f00",
+          "fe80::42:82ff:fe2c:ad00",
+          "fe80::42:9ff:fe2a:1500",
+          "fe80::42:a3ff:fefb:3c00",
+          "fe80::42:aeff:fe19:2700",
+          "fe80::42:aeff:fea3:4700",
+          "fe80::42:bbff:fe54:5200",
+          "fe80::42:bcff:fe30:9e00",
+          "fe80::42:deff:fe2e:a600",
+          "fe80::42:e3ff:fe02:800",
+          "fe80::42:edff:fecd:d600",
+          "fe80::42:f9ff:fe92:3900",
+          "fe80::8cd8:cfff:fe01:83c0",
+          "ff02::2"
+        ]
+      },
+      "final_inventory": {
+        "matched": {
+          "10.77.10.10": "Nurses workstation",
+          "10.77.10.20": "Vendor maintenance workstation",
+          "10.77.20.100": "Dialysis machine emulator",
+          "10.77.20.110": "ECG monitor emulator",
+          "10.77.20.20": "Infusion pump emulator",
+          "10.77.20.30": "CT imaging emulator",
+          "10.77.20.40": "Ultrasound emulator",
+          "10.77.20.50": "Bedside monitor emulator",
+          "10.77.20.60": "Laboratory analyzer emulator",
+          "10.77.20.70": "MRI scanner emulator",
+          "10.77.20.80": "Portable X-ray emulator",
+          "10.77.20.90": "Ventilator emulator",
+          "10.77.30.30": "PACS DICOM service",
+          "10.77.30.40": "EHR telemetry service"
+        },
+        "unregistered_endpoints": [
+          "10.77.90.11",
+          "10.77.90.12",
+          "10.77.90.20",
+          "10.77.90.30",
+          "fe80::42:11ff:fee9:f500",
+          "fe80::42:19ff:fec0:6b00",
+          "fe80::42:2fff:fe1a:200",
+          "fe80::42:2fff:fe1a:201",
+          "fe80::42:44ff:fe21:8800",
+          "fe80::42:55ff:fead:1800",
+          "fe80::42:58ff:fe65:8f00",
+          "fe80::42:82ff:fe2c:ad00",
+          "fe80::42:9ff:fe2a:1500",
+          "fe80::42:a3ff:fefb:3c00",
+          "fe80::42:aeff:fe19:2700",
+          "fe80::42:aeff:fea3:4700",
+          "fe80::42:bbff:fe54:5200",
+          "fe80::42:bcff:fe30:9e00",
+          "fe80::42:deff:fe2e:a600",
+          "fe80::42:e3ff:fe02:800",
+          "fe80::42:edff:fecd:d600",
+          "fe80::42:f9ff:fe92:3900",
+          "fe80::8cd8:cfff:fe01:83c0",
+          "ff02::2"
+        ]
+      }
+    },
+    "alerts": [
+      {
+        "scenario": "workstation-recon",
+        "names": {
+          "10.77.10.10": "Nurses workstation",
+          "10.77.30.40": "EHR telemetry service"
+        }
+      },
+      {
+        "scenario": "pump-to-pacs",
+        "names": {
+          "10.77.20.20": "Infusion pump emulator",
+          "10.77.30.30": "PACS DICOM service"
+        }
+      },
+      {
+        "scenario": "udp-single",
+        "names": {}
+      },
+      {
+        "scenario": "udp-dual",
+        "names": {}
+      },
+      {
+        "scenario": "mqtt-burst",
+        "names": {}
+      },
+      {
+        "scenario": "arp-conflict",
+        "names": {}
+      }
+    ],
+    "independence_capture_views": 10,
+    "classification_registry_independence": true,
+    "passed": true
+  },
+  "medical_categories": {
+    "10.77.20.100": {
+      "before": "dialysis_machine",
+      "after": "dialysis_machine"
+    },
+    "10.77.20.110": {
+      "before": "unknown",
+      "after": "unknown"
+    },
+    "10.77.20.20": {
+      "before": "infusion_pump",
+      "after": "infusion_pump"
+    },
+    "10.77.20.30": {
+      "before": "ct",
+      "after": "ct"
+    },
+    "10.77.20.40": {
+      "before": "ultrasound",
+      "after": "ultrasound"
+    },
+    "10.77.20.50": {
+      "before": "unknown",
+      "after": "unknown"
+    },
+    "10.77.20.60": {
+      "before": "lab_analyzer",
+      "after": "lab_analyzer"
+    },
+    "10.77.20.70": {
+      "before": "mri",
+      "after": "mri"
+    },
+    "10.77.20.80": {
+      "before": "unknown",
+      "after": "unknown"
+    },
+    "10.77.20.90": {
+      "before": "ventilator",
+      "after": "ventilator"
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "workstation-recon",
+      "completed": true,
+      "detected_live": true,
+      "module1_packets": true,
+      "module2_packets": true
+    },
+    {
+      "scenario": "pump-to-pacs",
+      "completed": true,
+      "detected_live": true,
+      "module1_packets": true,
+      "module2_packets": true
+    },
+    {
+      "scenario": "udp-single",
+      "completed": true,
+      "detected_live": true,
+      "module1_packets": true,
+      "module2_packets": true
+    },
+    {
+      "scenario": "udp-dual",
+      "completed": true,
+      "detected_live": true,
+      "module1_packets": true,
+      "module2_packets": true
+    },
+    {
+      "scenario": "mqtt-burst",
+      "completed": true,
+      "detected_live": true,
+      "module1_packets": true,
+      "module2_packets": true
+    },
+    {
+      "scenario": "arp-conflict",
+      "completed": true,
+      "detected_live": true,
+      "module1_packets": true,
+      "module2_packets": true
+    }
+  ],
+  "clinical_path_checks": 12,
+  "packet_classification_verification": true,
+  "focused_tests": {
+    "context_and_registry": 7,
+    "module3_registry_classification": 5
+  },
+  "limitations": [
+    "Registry names are configured IP associations, not authenticated physical identities.",
+    "The three shared-evidence medical profiles remain unknown under the evaluated policy.",
+    "Scenarios run sequentially in one fresh session while normal hospital traffic continues.",
+    "Classifier independence compared all inference output fields except the local retained-file path, using ten immutable clinical views.",
+    "The independent packet verifier re-extracted normal/post-attack categories and corroborated all six original scenarios."
+  ],
+  "passed": true
+}
