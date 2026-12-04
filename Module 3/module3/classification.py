@@ -89,7 +89,8 @@ def handoff(asset, version):
         for key in ("assessment_scope", "category", "workflows", "evidence", "method", "model_score",
                     "window_seconds", "observed_seconds", "capture_id", "capture_sha256", "workflow_reason",
                     "decision_basis", "model_candidate", "model_decision", "model_reason", "model_version",
-                    "model_sha256", "selected_candidate", "threshold", "temperature", "category_scope", "observed_services", "assessment_capture"):
+                    "model_sha256", "selected_candidate", "threshold", "temperature", "category_scope", "observed_services", "assessment_capture",
+                    "observation_start", "observation_end", "observed_roles"):
             if key in assessment:
                 context[key] = assessment[key]
         context["assessment_version"] = assessment["schema_version"]
@@ -289,7 +290,10 @@ class LiveClassification:
                 forwarded = [w for match in attribute(upstream, downstream) if match['upstream_sender'] is not None
                              for w in match['downstream']['workflows']]
                 row = self.predictor.predict(row, items, endpoint, record['sha256'], forwarded=forwarded, paired=paired)
-            rows[endpoint] = current_assessment({**row, "capture_id": capture_id, "capture_sha256": record["sha256"],
+            observation_start = min(p['time'] for p in items if endpoint in (p['src'], p['dst']))
+            rows[endpoint] = current_assessment({**row, "observation_start": observation_start,
+                                                "observation_end": observation_start + row['observed_seconds'],
+                                                "capture_id": capture_id, "capture_sha256": record["sha256"],
                                                 "assessment_capture": str(self.evidence_root / (record['sha256']+'.pcap'))})
         # The HTTP reader compares the revision again inside its inventory read snapshot.
         # Revalidate provenance against the latest committed inventory snapshot.
