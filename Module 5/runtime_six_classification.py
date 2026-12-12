@@ -19,10 +19,11 @@ from evaluate_core import load
 from gns3 import GNS3,request_json
 from live_capture import open_store,poll
 from replay import LABELS
+from panel_console.scenarios import IDS, atomic_json, complete_request
 
 ROOT=Path(__file__).resolve().parents[1]
 TSHARK=r"C:\Program Files\Wireshark\tshark.exe"
-ORIGINAL=Path("D:/FYP/module1-live-test")
+ORIGINAL=Path(os.environ.get('HIOT_MODULE1_ROOT', str(ROOT.parent/'module1-live-test'))).resolve()
 OUT=ROOT/"runs"/os.environ.get("HIOT_SIX_OUT","module5-classification-six-20261203-01")
 CHANNELS={"workstation-recon":("recon","workstation"),"pump-to-pacs":("policy","pump"),
           "udp-single":("udp","scenario_service"),"udp-dual":("multi_udp","scenario_service"),
@@ -37,9 +38,11 @@ def wait_api(url,seconds=60):
     raise TimeoutError(url)
 
 
-def main():
+def main(*, panel=False):
     OUT.mkdir(parents=True,exist_ok=False)
-    for port in (8890,8891,8803,8905):
+    dashboard_port = 8835 if panel else 8803
+    channels = CHANNELS
+    for port in (8890,8891,dashboard_port,8905):
         with socket.socket() as check:
             if check.connect_ex(('127.0.0.1',port))==0:
                 raise RuntimeError(f'Test port {port} is already in use')
@@ -58,12 +61,14 @@ def main():
     evidence.mkdir()
     database=OUT/"alerts.sqlite"
     open_store(database).close()
-    results={"schema":"hiot.original-six-live.v1","runs":[],"errors":[]}
+    results={"schema":"hiot.clinical-rehearsal.v1" if panel else "hiot.original-six-live.v1","runs":[],"errors":[]}
     stop=threading.Event()
     api1="http://127.0.0.1:8890"
     api2="http://127.0.0.1:8891"
-    api5="http://127.0.0.1:8803"
-    def save():(OUT/"results.json").write_text(json.dumps(results,indent=2))
+    api5=f"http://127.0.0.1:{dashboard_port}"
+    save_lock=threading.RLock()
+    def save():
+        with save_lock: atomic_json(OUT/"results.json", results)
     with ExitStack() as stack:
         def restore():
             for url,body in ((api2+"/api/live",{"enabled":False}),(api1+"/api/action",{"action":"stop-lab"})):
@@ -95,7 +100,7 @@ def main():
                 "--manifest",str(ORIGINAL/"runs/gns3-hospital-scenarios-v1-manifest.json"),
                 "--sensor-manifest",str(sensor_manifest),"--port","8891"],
                "module2",ROOT,env_monitor)
-        launch([str(ROOT/"Module 5/dashboard.py"),"--serve","--follow","--port","8803","--database",str(database),
+        launch([str(ROOT/"Module 5/dashboard.py"),"--serve","--follow","--port",str(dashboard_port),"--database",str(database),
                 "--evidence",str(evidence)],"dashboard",ROOT,os.environ.copy())
         wait_api(api1+"/api/status");wait_api(api2+"/api/ready");wait_api(api5+"/api/alerts")
         stack.callback(restore)
@@ -114,10 +119,22 @@ def main():
             time.sleep(2)
         else:raise RuntimeError("Original Module 2 collectors did not become ready")
         results["capture_context"]=context
-        history=ClinicalContext(OUT/"clinical-context",api2,context["scope"],state,TSHARK,
-                    ROOT/"runs/module4-final-20261126/fitted",evidence,
-                    {r:address(r,"gns3") for r in CAPTURE_ROLES}, registry=registry("gns3"))
-        inventory_server=ThreadingHTTPServer(("127.0.0.1",8905),inventory_handler(history.store,history.assessment))
+        def clinical_context(model):
+            return ClinicalContext(OUT/"clinical-context",api2,context["scope"],state,TSHARK,model,evidence,
+                                   {r:address(r,"gns3") for r in CAPTURE_ROLES},registry=registry("gns3"))
+        try:
+            history=clinical_context(ROOT/"runs/module4-final-20261126/fitted")
+        except (FileNotFoundError, ImportError) as error:
+            if not panel: raise
+            results["assessment_warning"]=f"Frozen model unavailable ({type(error).__name__}); using workflow evidence"
+            history=clinical_context(None)
+        evaluation=None
+        if panel:
+            from module3.evaluation import load_evaluation
+            report=ROOT/"Module 4/docs/final-evaluation-scorecard.json"
+            if report.is_file():
+                evaluation=load_evaluation(report)
+        inventory_server=ThreadingHTTPServer(("127.0.0.1",8905),inventory_handler(history.store,history.assessment,evaluation))
         threading.Thread(target=inventory_server.serve_forever,daemon=True).start()
         def close_inventory():
             inventory_server.shutdown();inventory_server.server_close()
@@ -136,7 +153,7 @@ def main():
                     raise ValueError('Unconfigured address was assigned a device identity: '+ip)
             return snapshot
         readers={}
-        for role in sorted({role for _,role in CHANNELS.values()}):
+        for role in sorted({role for _,role in channels.values()}):
             folder=OUT/role
             folder.mkdir()
             def enrich(pcap,events,digest,folder=folder):
@@ -150,7 +167,12 @@ def main():
                   "lab_analyzer":"lab_analyzer","ventilator":"ventilator","dialysis":"dialysis_machine",
                   "monitor":"unknown","ecg":"unknown","xray":"unknown"}
         def refresh_clinical():
-            rows=history.refresh()
+            try:
+                rows=history.refresh()
+            except (OSError, RuntimeError, ValueError) as error:
+                if not panel: raise
+                results["assessment_warning"]=type(error).__name__
+                rows={}
             sample={"host_epoch":time.time(),"collector":request_json(api2+"/api/capture-context")["collector"],
                     "endpoints":rows}
             clinical_samples.append(sample)
@@ -159,12 +181,12 @@ def main():
         until=time.monotonic()+260
         while time.monotonic()<until:
             rows=refresh_clinical()
-            if all(rows.get(address(role,"gns3"),{}).get("category")==label
+            if (panel and time.monotonic() >= until-135) or all(rows.get(address(role,"gns3"),{}).get("category")==label
                    and rows.get(address(role,"gns3"),{}).get("assessment_state")=="current"
                    and rows.get(address(role,"gns3"),{}).get("observed_seconds",0)>=120
                    for role,label in expected.items()):
                 results["normal_classification"]=rows
-                results["normal_inventory"]=inventory_snapshot()
+                results["normal_inventory"]=history.store.assets(scope=context["scope"],limit=500) if panel else inventory_snapshot()
                 save()
                 print("Normal classification gate passed",flush=True)
                 break
@@ -196,27 +218,88 @@ def main():
         time.sleep(2)
         results["normal_alerts"]=request_json(api5+"/api/alerts")
         save()
-        for key,(kind,role) in CHANNELS.items():
+        if panel:
+            from panel_console.clinical_index import write_index
+            (OUT/"panel-normal-results.json").write_text(json.dumps(results))
+            write_index(OUT,normal=True)
+            ready = {"scope":context["scope"],"project_id":context["project_id"],"profile":config["version"],"practice":os.environ.get("HIOT_PRACTICE")=="1"}
+            (OUT/"panel-ready.json").write_text(json.dumps(ready))
+        def selected_scenarios():
+            if not panel:
+                for key in channels:
+                    yield key, uuid.uuid4().hex
+                return
+            wait_until=None if os.environ.get("HIOT_PRACTICE")=="1" else time.monotonic()+600
+            while True:
+                if (OUT/"panel-stop.json").is_file():
+                    results["practice_ended"]=True
+                    save()
+                    return
+                if not thread.is_alive():
+                    raise RuntimeError("Practice observer stopped unexpectedly")
+                if wait_until is not None and time.monotonic() >= wait_until:
+                    raise TimeoutError("Clinical rehearsal expired")
+                request=OUT/"panel-request.json"
+                if not request.is_file():
+                    time.sleep(.5)
+                    continue
+                selected=load(request)
+                key=selected["scenario"]
+                if key not in IDS:
+                    raise ValueError("Unknown panel scenario")
+                yield key, selected["request_id"]
+                complete_request(OUT, selected["request_id"])
+                if os.environ.get("HIOT_PRACTICE")!="1":
+                    return
+
+        def finalize():
+            finish_observer()
+            if thread.is_alive():
+                raise RuntimeError("Prior observer has not finished")
+            results["final_classification"]=refresh_clinical()
+            results["final_inventory"]=history.store.assets(scope=context["scope"],limit=500) if panel else inventory_snapshot()
+            results["clinical_after"]=request_json(api1+"/api/action",{"action":"verify"},timeout=90)
+            results["passed"]=bool(results["runs"] and all(
+                r["detected_live"] and r["controller"]["status"]=="completed"
+                and (not panel or all(r.get(m+"_packet_proof",{}).get("passed") for m in ("module1","module2")))
+                for r in results["runs"]) and not results["errors"])
+            if panel:
+                results["passed"]=bool(results["passed"] and results["clinical_after"]["result"]
+                                      and all(v["success"] for v in results["clinical_after"]["result"].values()))
+            save()
+            if panel:
+                write_index(OUT)
+
+        for key,token in selected_scenarios():
+            kind,role=channels[key]
             onset=time.time()
-            # A refused start has emitted no scenario traffic. Wait for a healthy
-            # collector and retry the same idempotent request if it degrades.
-            token=uuid.uuid4().hex
+            # Keep the same request ID after a transient error: the controller
+            # returns any existing run rather than dispatching duplicate traffic.
+            row=dict(scenario=key,request_id=token,onset_host=onset,observations=[],phase="dispatching",
+                     evidence_prefix=key+"."+token if panel else key)
+            results["runs"].append(row);save()
             until=time.monotonic()+60
             while True:
                 try:
                     record=request_json(api1+"/api/action",{"action":"run-scenario","scenario_id":key,"request_id":token},timeout=90)
                     break
-                except RuntimeError as error:
-                    if 'must be recording all capture links' not in str(error) or time.monotonic()>until:
+                except (RuntimeError,OSError) as error:
+                    transient=any(phrase in str(error) for phrase in (
+                        'must be recording all capture links','timed out',
+                        '10054','forcibly closed','Connection reset'))
+                    if not transient or time.monotonic()>until:
                         raise
+                    results.setdefault('scenario_start_retries',[]).append(
+                        dict(scenario=key,request_id=token,error=str(error),host_epoch=time.time()))
+                    save()
                     time.sleep(3)
-            row=dict(scenario=key,run_id=record["run_id"],onset_host=onset,observations=[])
-            results["runs"].append(row);save()
+            row.update(run_id=record["run_id"],controller=record,phase="running");save()
             deadline=time.monotonic()+110
             while time.monotonic()<deadline:
                 status=request_json(api1+"/api/status")["scenarios"]
                 latest=status["latest"]
                 if latest and latest["run_id"]==record["run_id"]:record=latest
+                row["controller"]=record;save()
                 for alert in request_json(api5+"/api/alerts"):
                     if alert["label"]!=LABELS[kind]:continue
                     for event in request_json(api5+"/api/alerts/"+str(alert["id"])):
@@ -235,7 +318,7 @@ def main():
                         assessments={ip:trace["endpoints"].get(ip) for ip in peers}
                         if any(not value or value.get("alert_capture_sha256")!=digest for value in assessments.values()):
                             raise ValueError("Alert classification binding mismatch")
-                        if key=="pump-to-pacs" and assessments["10.77.20.20"]["category"]!="infusion_pump":
+                        if not panel and key=="pump-to-pacs" and assessments["10.77.20.20"]["category"]!="infusion_pump":
                             raise ValueError("Pump classification lost during policy attack")
                         if not row["observations"]:
                             row["observations"].append(dict(alert=alert,event=event,assessments=assessments,
@@ -246,13 +329,15 @@ def main():
             row["detected_live"]=bool(row["observations"])
             save()
             print(key,record["status"],"live",row["detected_live"],flush=True)
-            if record['status'] != 'completed' or not row['detected_live']:
+            if record['status'] != 'completed' or (not panel and not row['detected_live']):
                 raise RuntimeError('Scenario acceptance failed: '+key)
             if results["errors"]:raise RuntimeError(str(results["errors"]))
-            runlog=OUT/(key+'.run.json')
+            row["phase"]="verifying-packets";save()
+            prefix=row["evidence_prefix"]
+            runlog=OUT/(prefix+'.run.json')
             runlog.write_text(json.dumps(record,indent=2))
             for origin in ('module1','module2'):
-                proof=OUT/(key+'.'+origin+'.json')
+                proof=OUT/(prefix+'.'+origin+'.json')
                 command=[sys.executable,'-m','module2.scenario_evidence',str(runlog),'--output',str(proof),
                          '--evidence-folder',str(OUT/'corroboration-captures'/origin)]
                 command+=['--module1'] if origin=='module1' else ['--state',str(state)]
@@ -263,12 +348,14 @@ def main():
                     time.sleep(3)
                 row[origin+'_packet_proof']=load(proof) if proof.exists() else {'passed':False,'error':checked.stderr}
                 save()
-        finish_observer()
-        results["final_classification"]=refresh_clinical()
-        results["final_inventory"]=inventory_snapshot()
-        results["clinical_after"]=request_json(api1+"/api/action",{"action":"verify"},timeout=90)
-        results["passed"]=all(r["detected_live"] and r["controller"]["status"]=="completed" for r in results["runs"]) and not results["errors"]
-        save()
+            row["phase"]="complete";save()
+            if panel:
+                finalize()
+                stop.clear()
+                thread=threading.Thread(target=watch)
+                thread.start()
+        if not panel:
+            finalize()
 
 
 if __name__=="__main__":

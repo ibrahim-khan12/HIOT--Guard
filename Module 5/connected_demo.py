@@ -59,10 +59,10 @@ def context_reader(sensor, folder, tshark, source, *, model_root=None):
     return enrich
 
 
-def integration(manifest, folder, tshark, port, sensor_state):
+def integration(manifest, folder, tshark, port, sensor_state, config_path=None):
     sensor = Sensor(urlparse(manifest["server"]).hostname, sensor_state, persistent=True)
     try:
-        demo(manifest, folder, tshark, port, enrich=context_reader(sensor, folder, tshark, "pump"))
+        demo(manifest, folder, tshark, port, enrich=context_reader(sensor, folder, tshark, "pump"), config_path=config_path)
     finally:
         sensor.close()
 
@@ -75,8 +75,9 @@ if __name__=="__main__":
     p.add_argument("--port",type=int,default=8791)
     p.add_argument("--prompt",action="store_true",help="Read the SSH password without echoing or saving it")
     p.add_argument("--tshark",default=r"C:\Program Files\Wireshark\tshark.exe")
+    p.add_argument("--config",type=Path,help="Detector profile, e.g. results/udp-guard-profile.json")
     a=p.parse_args()
     if a.prompt:os.environ["GNS3_SSH_PASSWORD"]=getpass.getpass("Module 2 sensor SSH password: ")
     path=a.folder or Path("runs")/time.strftime("module5-connected-%Y%m%d-%H%M%S")
-    integration(json.loads(a.manifest.read_text()),path,a.tshark,a.port,a.sensor_state)
+    integration(json.loads(a.manifest.read_text()),path,a.tshark,a.port,a.sensor_state,a.config)
     print("Capture-matched five-module proof:",path/"demo.json")

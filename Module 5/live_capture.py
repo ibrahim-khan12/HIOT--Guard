@@ -11,7 +11,7 @@ from pathlib import Path
 from config import registry
 from dashboard import SCHEMA
 from module2.pcap import snapshot
-from replay import run
+from guarded_replay import run
 
 
 def poll(db, capture, evidence, config, segment, tshark, session, smb=None, enrich=None):
@@ -129,6 +129,3 @@ if __name__=="__main__":
             time.sleep(1)
     finally:
         db.close()
-
-
-

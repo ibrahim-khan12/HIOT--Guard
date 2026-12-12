@@ -14,7 +14,7 @@ from module2.store import Store
 from live_capture import open_store, poll
 
 
-def demo(manifest, folder, tshark, port, enrich=None):
+def demo(manifest, folder, tshark, port, enrich=None, config_path=None):
     lab = GNS3(manifest["server"], folder)
     lab.manifest = manifest
     pid = manifest["project_id"]
@@ -27,7 +27,8 @@ def demo(manifest, folder, tshark, port, enrich=None):
     database=folder/"alerts.sqlite"
     store=open_store(database)
     store.close()
-    config=json.loads(Path(__file__).with_name("development.json").read_text())
+    config_path = config_path or Path(__file__).with_name('development.json')
+    config=json.loads(Path(config_path).read_text())
     dashboard=Popen([sys.executable,str(Path(__file__).with_name("dashboard.py")),"--serve","--follow",
                      "--port",str(port),"--database",str(database),"--evidence",str(folder/"evidence")])
     url=f"http://127.0.0.1:{port}/api/alerts"
@@ -141,11 +142,6 @@ if __name__=="__main__":
     p.add_argument("new_folder",type=Path)
     p.add_argument("--port",type=int,default=8777)
     p.add_argument("--tshark",default="tshark")
+    p.add_argument("--config",type=Path,help="Detector profile, e.g. results/udp-guard-profile.json")
     a=p.parse_args()
-    demo(json.loads(a.manifest.read_text()),a.new_folder,a.tshark,a.port)
-
-
-
-
-
-
+    demo(json.loads(a.manifest.read_text()),a.new_folder,a.tshark,a.port,config_path=a.config)

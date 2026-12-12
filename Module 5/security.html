@@ -6,6 +6,7 @@ aside{width:221px;position:fixed;inset:0 auto 0 0;background:#102e2c;color:#e7f0
 @media(min-width:1600px){body{font-size:16px}.panel{padding:23px 26px}.timeline{height:123px}td{padding:13px}}@media(max-width:1100px){aside{width:184px;padding:25px 12px}.shell{margin-left:184px}.panel{padding:15px}main{padding:23px 18px}.stat{padding:13px}.split{grid-template-columns:1.15fr 1fr}.brand{font-size:20px}}@media(max-width:780px){aside{position:static;width:100%;padding:12px 16px;display:block}.brand{font-size:18px}.logo{height:29px;width:27px}.logo svg{width:21px}.navlabel,.sidefoot{display:none}nav{display:flex;overflow:auto;margin-top:12px}nav a{padding:8px;font-size:12px;white-space:nowrap;gap:5px}nav .ico{width:15px}.shell{margin:0}.top{height:41px}.stats{gap:8px;grid-template-columns:1fr 1fr}.stat strong{font-size:26px}.split{grid-template-columns:1fr}.date{display:none}main{padding:20px 12px}.filters input{width:100%}.panel{padding:13px}.kv{grid-template-columns:1fr 1.4fr}}@media print{aside,.top,.filters,.actions,.foot button{display:none}.shell{margin:0}main{padding:0}.panel,.stat{break-inside:avoid}}
 body{font-size:16px}table{font-size:14px}.soft,.tiny,.mode{font-size:13px}.stat span{font-size:14px}th{font-size:12px}.stack>.panel{margin:0}
 .overview-sections{display:grid;gap:18px}.health-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:15px}.health-item{border-top:2px solid #bad0c4;padding-top:10px}.health-item strong{display:block;font-size:17px}.health-item small{display:block;margin-top:4px}.caution{border-left-color:#bc8137;background:#fbf1df;color:#67491d}.coverage-detail{margin-top:8px}.device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.device-grid dl{margin:12px 0}.device-grid .kv{grid-template-columns:1fr 1.6fr;font-size:14px}.capture-list details{padding:12px 0;border-top:1px solid var(--line)}.capture-list summary{display:flex;gap:12px;flex-wrap:wrap;font-weight:600}.capture-list .mono{font-size:13px}.event-measurements{margin:12px 0}.reference-list{display:block;overflow-wrap:anywhere;font:13px/1.8 Consolas,monospace}.status-line{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.coverage-note{display:block;color:var(--muted);font-size:13px;margin-top:4px}@media(max-width:780px){.health-grid{grid-template-columns:1fr}.device-grid{grid-template-columns:1fr}.coverage-detail th,.coverage-detail td{min-width:100px}}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}.demo-number{font-size:clamp(28px,3vw,42px);letter-spacing:-.04em;font-weight:700;line-height:1.15;margin:10px 0}.demo-links{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}.demo-links a,.panel .btn{white-space:normal}.panel .mono{overflow-wrap:anywhere}.demo-scope{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.demo-steps{display:grid;gap:18px}
 </style></head><body>
 <aside><div class="brand"><span class="logo" id="mark"></span>HIoT-Guard</div><div class="navlabel cap">Workspace</div><nav aria-label="Security workspace"></nav><div class="sidefoot">Hospital network<small>Module 5 · Security monitoring</small></div></aside>
 <div class="shell"><div class="top"><span>Workspace<span class="crumb">/</span><b id="crumb">Security monitoring</b></span><span class="mode" id="mode"><i class="dot"></i>Offline replay</span></div><main aria-live="polite">Loading recordings…</main></div>
@@ -62,12 +63,14 @@ function classifierText(value){
 }
 function deviceContext(parent,ip,context){
   const card=panel(parent);
+  const scenario=evaluation?.schema==='hiot.runtime-evaluation.v1'?evaluation.scenario_endpoints?.[ip]:null;
   const head=el(card,'div',null,'endpoint');
   icon(head,'endpoints');
-  el(head,'strong',context.registry_name||ip);
-  if(context.registry_name)el(card,'p',ip,'mono');
+  el(head,'strong',context.registry_name||scenario?.name||ip);
+  if(context.registry_name||scenario)el(card,'p',ip,'mono');
   const dl=el(card,'dl');
-  kv(dl,'Registry criticality',context.critical===true?'Critical asset':context.critical===false?'Standard asset':'Unrecorded');
+  if(scenario)kv(dl,'Configured scenario role',scenario.role.replaceAll('_',' '));
+  kv(dl,'Registry criticality',context.critical===true?'Critical asset':context.critical===false?'Standard asset':scenario?'Not assigned to this test actor':'Not recorded');
   const value=context.classification;
   const roleNames={digital_xray_storage_sender:'Digital X-ray image sender',http_health_check_client:'HTTP health-check client'};
   if(value?.observed_roles?.length)kv(dl,'Observed endpoint role',value.observed_roles.map(role=>roleNames[role]||role.replaceAll('_',' ')).join(', '));
@@ -84,6 +87,10 @@ function deviceContext(parent,ip,context){
     if(value.inventory_revision!=null)kv(dl,'Inventory revision',String(value.inventory_revision));
   }
   if(context.registry_name)el(card,'p','Name and criticality come from the lab registry. The device category comes from its recorded assessment.','soft');
+  if(scenario){
+    el(card,'p','Scenario role comes from the original Module 1 controller configuration. This is a test actor, not a registered hospital device.','soft');
+    el(card,'p','Unknown means no supported medical-device category. The attack detector can still identify its network behaviour.','soft spaced');
+  }
   return card;
 }
 function monitoringSummary(parent){
@@ -116,12 +123,18 @@ function detectorSettings(kind,config){
   }
   if(kind==='arp')return 'Conflicting MAC claims within '+config.arp_seconds+' seconds';
   const values=config.cusum?.[kind];
+  const guard=config.udp_guard;
+  if(guard && (kind==='udp'||kind==='multi_udp')){
+    const floor=kind==='udp'?guard.udp_pps:guard.multi_udp_pps;
+    const peers=kind==='multi_udp'?' · ≥2 persistent sources, each ≥'+guard.source_pps+' PPS and ≥'+(guard.source_share*100)+'%':'';
+    return '≥'+floor+' PPS · '+guard.consecutive_seconds+' consecutive seconds'+peers+' · CUSUM > '+values[2]+' (baseline '+values[0]+', allowance '+values[1]+')';
+  }
   return values?'1s bins · baseline '+values[0]+' · allowance '+values[1]+' · threshold '+values[2]+(kind==='multi_udp'?' · at least 2 sources':''):'Settings unavailable';
 }
 function detectionCoverage(parent){
   const p=panel(parent);
   title(p,'Detection coverage');
-  const config=allRec().find(r=>r.config?.cusum)?.config;
+  const configs=new Map(allRec().filter(r=>r.config?.cusum).map(r=>[r.config_sha256||JSON.stringify(r.config),r.config]));
   const rows=table(p,['Detector','Verified coverage','Loaded alerts','Decision settings']);
   for(const [kind,label] of Object.entries(detectorLabels)){
     const facts=contextSummary?.detectors?.[kind];
@@ -130,10 +143,15 @@ function detectionCoverage(parent){
     btn(col,labels[kind]||'SMB modification',()=>filterAlertsFor('',label),'link');
     if(facts?.description)el(col,'small',facts.description,'coverage-note');
     const proof=evaluation?.followup?.live?.find(r=>r.kind===kind);
-    const status=kind==='smb'?'Experimental':proof?'Live lab proof':'Evaluation pending';
+    const scenarioNames={recon:'workstation-recon',policy:'pump-to-pacs',udp:'udp-single',multi_udp:'udp-dual',mqtt:'mqtt-burst',arp:'arp-conflict'};
+    const runtime=evaluation?.schema==='hiot.runtime-evaluation.v1'?evaluation.scenarios.find(r=>r.name===scenarioNames[kind]):null;
+    const status=kind==='smb'?'Experimental':runtime?
+      (runtime.passed&&runtime.module1_packets&&runtime.module2_packets?'Live runtime verified':'Runtime check failed'):
+      isGuardDemo() && ['udp','multi_udp'].includes(kind)?'GNS3 rate study':
+      proof?'Live lab proof':evaluation?.detectors?.[kind]?'Replay evaluated':'Not evaluated in loaded report';
     cell(row,status);
     cell(row,num(alerts.filter(a=>a.label===label).length));
-    cell(row,detectorSettings(kind,config));
+    cell(row,configs.size>1?'Multiple profiles · see recording details':detectorSettings(kind,configs.values().next().value));
   }
   el(p,'p','Coverage describes completed laboratory checks. Alert counts describe the loaded evidence.','soft spaced');
 }
@@ -155,6 +173,8 @@ function recordingCoverage(parent){
     kv(dl,'Capture SHA-256',r.capture.sha256);
     kv(dl,'Segment',r.segment||'Unrecorded');
     kv(dl,'Method',r.method_version||'Unrecorded');
+    if(r.config?.version)kv(dl,'Detector profile',r.config.version);
+    if(r.config?.udp_guard)for(const kind of ['udp','multi_udp'])kv(dl,labels[kind],detectorSettings(kind,r.config));
     if(r.smb_method_version)kv(dl,'SMB method',r.smb_method_version);
     if(r.smb_model_sha256)kv(dl,'SMB model SHA-256',r.smb_model_sha256);
     if(r.config_sha256)kv(dl,'Settings SHA-256',r.config_sha256);
@@ -168,6 +188,11 @@ function recordingCoverage(parent){
 function overview(){
   stats([['Recordings',allRec().length,'record'],['Recorded frames',allRec().reduce((n,r)=>n+r.capture.frames,0),'stack'],['Unresolved alerts',alerts.filter(a=>a.status!=='resolved').length,'alerts'],['Endpoints in alerts',peers().size,'endpoints']]);
   const sections=el(main,'div',null,'overview-sections');
+  if(isGuardDemo()){
+    const p=panel(sections);title(p,'Active replay profile · '+evaluation.profile.version);
+    el(p,'p','Normal clinical traffic and both 300 PPS cases from the recorded GNS3 study.','soft');
+    const link=el(p,'a','Open evaluation demo','btn primary');link.href='#evaluation';
+  }
   monitoringSummary(sections);
   const smb=evaluation?.encrypted_independent?.summary?.methods?.baseline;
   if(smb){
@@ -209,6 +234,38 @@ function evidenceFrames(parent,frames){
   el(parent,'code',frames.slice(0,20).join(', '),'reference-list');
   if(frames.length>20){const d=el(parent,'details');el(d,'summary','Show all frame references');el(d,'code',frames.join(', '),'reference-list')}
 }
+function runtimeEvaluation(study){
+  stats([['Detected scenarios (of '+study.scenarios.length+')',study.scenarios.filter(r=>r.passed).length,'alerts'],
+    ['Matched names (of '+study.inventory.length+')',study.inventory.filter(r=>r.before&&r.after).length,'endpoints'],
+    ['Supported categories (of '+study.categories.length+')',study.supported_categories,'record'],
+    ['Unavailable assessments',study.unavailable,'clock']]);
+  const outcome=panel();title(outcome,'Fresh runtime evaluation');
+  el(outcome,'p',study.status,'notice');
+  el(outcome,'p',study.date+' · '+study.recording,'mono spaced');
+  const checks=el(outcome,'dl');
+  kv(checks,'Six-scenario detection',study.detection_passed?'Passed':'Failed');
+  kv(checks,'Module 3 registry matching',study.registry_passed?'Passed':'Failed');
+  kv(checks,'Full post-attack classification availability',study.classification_availability_passed?'Passed':'Failed — final ECG assessment unavailable');
+  kv(checks,'Clinical service checks',study.clinical_checks.passed+' / '+study.clinical_checks.total+' passed');
+  kv(checks,'Alert evidence checksums',study.evidence_captures+' captures · '+(study.evidence_checksums_passed?'verified':'failed'));
+  const link=el(outcome,'a','Download evaluation report (JSON)','btn');link.href='/api/evaluation';link.download='runtime-evaluation.json';
+  const scenario=panel();title(scenario,'Original Module 1 scenarios');
+  el(scenario,'p','All six ran sequentially through Modules 1–5. API delay includes collection, processing, enrichment and polling.','soft');
+  const rows=table(scenario,['Scenario','Live result','Module 1 packets','Module 2 packets','Active start to API','Frames']);
+  for(const r of study.scenarios){const tr=el(rows,'tr');
+    [r.name,r.passed?'Passed':'Failed',r.module1_packets?'Verified':'Failed',r.module2_packets?'Verified':'Failed',r.api_delay_seconds==null?'Unmeasured':r.api_delay_seconds.toFixed(2)+' s',r.frames].forEach(v=>cell(tr,v));}
+  const category=panel();title(category,'Module 4 category assessment');
+  el(category,'p','Normal clinical observations and the final post-attack sample. Unknown and unavailable remain distinct outcomes.','soft');
+  const cats=table(category,['Device','Before attacks','After attacks','Final evidence status','Reason']);
+  for(const r of study.categories){const tr=el(cats,'tr');
+    [r.name,r.before??'Unavailable',r.after??'Unavailable',r.after_state,r.reason.replaceAll('_',' ')].forEach(v=>cell(tr,v));}
+  const inventory=panel();title(inventory,'Module 3 device-name verification');
+  el(inventory,'p','Configured names matched by IP address. Registry names do not supply category predictions or authenticate physical identity.','soft');
+  const assets=table(inventory,['Configured device','IP address','Before attacks','After attacks']);
+  for(const r of study.inventory){const tr=el(assets,'tr');[r.name,r.ip,r.before?'Matched':'Unmatched',r.after?'Matched':'Unmatched'].forEach(v=>cell(tr,v));}
+  const limits=panel();title(limits,'Scope and remaining limitations');
+  for(const text of study.limitations)el(limits,'p',text,'soft spaced');
+}
 function followupView(study) {
   const live=panel(); title(live,'Live pipeline verification');
   el(live,'p','Each result links a dashboard alert to packets processed by Modules 2–4. Delivery times are upper bounds measured at the API.','soft');
@@ -248,7 +305,70 @@ function encryptedEvaluation(study) {
   el(section,'p','Both models were frozen before these sessions. Grouped alert openings and positive windows are counted separately. Openings in transition windows remain unscored.','soft');
   el(section,'p','The test uses dummy files on one lab client and server. Encrypted ransomware discrimination remains experimental.','notice');
 }
-function evaluationView(){if(!evaluation){el(panel(),'p','No evaluation report loaded.');return}if(evaluation.encrypted_independent)encryptedEvaluation(evaluation.encrypted_independent);if(evaluation.followup)followupView(evaluation.followup);const values=Object.values(evaluation.detectors),sum=k=>values.reduce((s,r)=>s+r[k],0);stats([['Matched episodes',sum('hits'),'evaluation'],['Missed episodes',sum('misses'),'alerts'],['Unscored alerts',sum('unscored_alerts'),'stack'],['Recordings',evaluation.recordings.length,'record']]);const p=panel();title(p,'Detector results');el(p,'p',evaluation.split+' · '+evaluation.method_version,'soft');if(values.every(r=>!r.benign_seconds))el(p,'p','No reviewed benign time in this report. The false-alert rate is unmeasured.','notice');const rows=table(p,['Detector','Matched','Missed','Unscored','False alerts / benign hour','Mean replay delay']);for(const [k,r] of Object.entries(evaluation.detectors)){const tr=el(rows,'tr');for(const v of [labels[k]||k,r.hits,r.misses,r.unscored_alerts,r.false_alerts_per_benign_hour?.toFixed(2)??'—',r.delay_seconds.length?(r.delay_seconds.reduce((a,b)=>a+b,0)/r.delay_seconds.length).toFixed(3)+' s':'—'])cell(tr,v)}
+function isGuardDemo(){return evaluation?.schema==='hiot.udp-panel.v1'}
+function captureLink(parent,sha,label){
+  const link=el(parent,'a',label,'btn');link.href='/evidence/'+sha+'.pcap';link.download=sha+'.pcap';return link;
+}
+function demoEvaluation(study){
+  const flow=el(main,'div',null,'demo-steps');
+  const profile=panel(flow),heading=el(profile,'div',null,'demo-scope');
+  title(heading,'Active detector profile');el(heading,'strong',study.profile.version,'mono');
+  el(profile,'p','Offline replay of three original GNS3 captures. All rates are packets per second (PPS).','soft');
+  const settings=el(profile,'dl');
+  for(const k of ['udp','multi_udp'])kv(settings,labels[k],detectorSettings(k,study.profile));
+  const provenance=el(profile,'details');el(provenance,'summary','Profile identity');kv(el(provenance,'dl'),'Settings SHA-256',study.config_sha256);
+  const normal=study.cases.find(c=>c.kind==='normal'),control=panel(flow);
+  title(control,'Normal medical traffic');
+  el(control,'p',normal.reviewed_seconds.toFixed(2)+' seconds · '+normal.false_alerts+' alerts · recorded clinical control','soft');
+  const rows=table(control,['Clinical exchange','Successful exchanges','Original request → reply frames']);
+  for(const e of normal.clinical_examples){
+    const tr=el(rows,'tr');cell(tr,e.protocol==='DICOM'?'CT DICOM C-STORE → success':'HL7 observation → AA acknowledgement');
+    cell(tr,num(normal.accepted_clinical_exchanges[e.protocol]));cell(tr,e.request.frames.join(', ')+' → '+e.reply.frames.join(', '),'mono');
+  }
+  captureLink(el(control,'div',null,'demo-links'),normal.capture_sha256,'Download clinical capture');
+  const cases=el(flow,'div',null,'demo-grid');
+  for(const c of study.cases.filter(c=>c.kind!=='normal')){
+    const card=panel(cases);
+    title(card,c.kind==='single'?'Single-source UDP':'Two-source UDP');
+    el(card,'p',c.pps_per_source+' PPS per sender · GNS3 capture replay','soft');
+    el(card,'div',c.packet_clock_delay_seconds.toFixed(3)+' s','demo-number');
+    el(card,'p','First marked UDP packet to expected detector event','soft');
+    const dl=el(card,'dl');
+    kv(dl,'Captured test datagrams',num(c.captured_packets));
+    kv(dl,'During the burst',c.during_burst_clinical_exchanges['HL7/MLLP']+' HL7 acknowledgements · '+c.during_burst_clinical_exchanges.DICOM+' DICOM successes');
+    const links=el(card,'div',null,'demo-links');
+    const alert=el(links,'a','Open '+(c.kind==='single'?'single-source':'two-source')+' alert','btn primary');alert.href='#alerts/'+c.alert_id;
+    const proof=el(links,'a','Inspect supporting packets','link');proof.href='#alerts/'+c.alert_id+'/packets';
+  }
+  const comparison=panel(flow);title(comparison,'External false-alert comparison');
+  const b=study.external;
+  el(comparison,'div',b.original_false_alerts+' → '+b.revised_false_alerts,'demo-number');
+  el(comparison,'p','Grouped UDP alerts on the same '+(b.usable_seconds/3600).toFixed(3)+' reviewed benign hours in CICIoMT2024.','soft');
+  const rates=table(comparison,['Detector settings','Single-source','Multi-source','False alerts / hour']);
+  for(const line of [[study.original_method+' · original',b.original_grouped.udp,b.original_grouped.multi_udp,b.original_false_alerts_per_hour],
+                     [study.profile.version,b.revised_grouped['Abnormal UDP burst']??0,b.revised_grouped['Multi-source UDP burst']??0,b.revised_false_alerts_per_hour]]){
+    const tr=el(rates,'tr');[line[0],line[1],line[2],line[3].toFixed(2)].forEach(v=>cell(tr,v));
+  }
+  el(comparison,'p','Retrospective comparison on one previously inspected benign recording.','soft');
+  const identities=el(comparison,'details');el(identities,'summary','Settings used for each result');
+  const hashes=el(identities,'dl');
+  kv(hashes,study.original_method+' settings SHA-256',study.original_config_sha256);
+  kv(hashes,study.profile.version+' settings SHA-256',study.config_sha256);
+  const outcome=panel(flow);title(outcome,'GNS3 detection range');
+  const runs=study.study_cases.filter(c=>c.kind!=='normal');
+  const delays=runs.filter(c=>c.detected).map(c=>c.packet_clock_delay_seconds);
+  el(outcome,'p',Math.min(...delays).toFixed(2)+'–'+Math.max(...delays).toFixed(2)+' s packet-clock delay across detected 300 and 600 PPS cases. Dashboard delivery latency was unmeasured.','soft');
+  const matrix=table(outcome,['Requested PPS per sender','Single-source','Two-source']);
+  for(const rate of [...new Set(runs.map(c=>c.pps_per_source))].sort((a,b)=>a-b)){
+    const tr=el(matrix,'tr');cell(tr,rate);
+    for(const kind of ['single','multi']){
+      const c=runs.find(c=>c.kind===kind && c.pps_per_source===rate);
+      cell(tr,c?.detected?'Detected · '+c.packet_clock_delay_seconds.toFixed(3)+' s':c?'Missed':'Unmeasured');
+    }
+  }
+  el(outcome,'p','The tested profile missed both the 25 and 100 PPS bursts in single-source and two-source cases.','notice');
+}
+function evaluationView(){if(isGuardDemo()){demoEvaluation(evaluation);return}if(evaluation?.schema==="hiot.runtime-evaluation.v1"){runtimeEvaluation(evaluation);return}if(!evaluation){el(panel(),'p','No evaluation report loaded.');return}if(evaluation.encrypted_independent)encryptedEvaluation(evaluation.encrypted_independent);if(evaluation.followup)followupView(evaluation.followup);const values=Object.values(evaluation.detectors),sum=k=>values.reduce((s,r)=>s+r[k],0);stats([['Matched episodes',sum('hits'),'evaluation'],['Missed episodes',sum('misses'),'alerts'],['Unscored alerts',sum('unscored_alerts'),'stack'],['Recordings',evaluation.recordings.length,'record']]);const p=panel();title(p,'Detector results');el(p,'p',evaluation.split+' · '+evaluation.method_version,'soft');if(values.every(r=>!r.benign_seconds))el(p,'p','No reviewed benign time in this report. The false-alert rate is unmeasured.','notice');const rows=table(p,['Detector','Matched','Missed','Unscored','False alerts / benign hour','Mean replay delay']);for(const [k,r] of Object.entries(evaluation.detectors)){const tr=el(rows,'tr');for(const v of [labels[k]||k,r.hits,r.misses,r.unscored_alerts,r.false_alerts_per_benign_hour?.toFixed(2)??'—',r.delay_seconds.length?(r.delay_seconds.reduce((a,b)=>a+b,0)/r.delay_seconds.length).toFixed(3)+' s':'—'])cell(tr,v)}
 if(evaluation.live){const live=panel(main);title(live,'Hospital demonstration');el(live,'p','Pump to PACS · '+evaluation.live.severity+' priority · frame '+evaluation.live.frame);el(live,'p',evaluation.live.onset_to_api_seconds.toFixed(2)+' s to the dashboard API'+(evaluation.live.onset_to_visible_seconds!=null?' · '+evaluation.live.onset_to_visible_seconds.toFixed(2)+' s to visible alert in Chrome':'')+'.','soft')}if(evaluation.archived_session){const archived=panel(main);title(archived,"Separate hospital session");const vals=Object.values(evaluation.archived_session);el(archived,"p",vals.reduce((n,x)=>n+x.hits,0)+" matched episodes · "+vals.reduce((n,x)=>n+x.misses,0)+" misses · "+vals.reduce((n,x)=>n+x.unscored_alerts,0)+" alert openings outside reviewed intervals");el(archived,"p","Archived GNS3 scenario recordings, evaluated with the same frozen thresholds.","soft")}if(evaluation.archived_normal){const normal=panel(main);title(normal,"Normal clinical traffic");const v=Object.values(evaluation.archived_normal);el(normal,"p",(v[0].benign_seconds/60).toFixed(1)+" reviewed minutes · "+v.reduce((n,x)=>n+x.benign_false_alerts,0)+" grouped false alerts across the six rules");el(normal,"p","Separate archived pump recording. The duration is counted once across detectors.","soft")}if(evaluation.smb){const section=panel(main);title(section,'SMB modification classifier');el(section,'p','Held-out simulated file operations · '+evaluation.smb.test_recordings.length+' recording(s)');const body=table(section,['Scenario','Clean windows','Positive predictions']);for(const [k,v] of Object.entries(evaluation.smb.by_scenario)){const row=el(body,'tr');cell(row,k.replaceAll('_',' '));cell(row,v.windows);cell(row,v.positive)}el(section,'p',['Precision','Recall','F1'].map(k=>k+' '+(evaluation.smb[k.toLowerCase()]?.toFixed(2)??'—')).join(' · '),'notice');el(section,'p','Window-level results on generated dummy files. Backups and bulk copies are benign controls.','soft')}const more=el(p,'details',null,'spaced');el(more,'summary','Scoring details');for(const [k,r] of Object.entries(evaluation.detectors)){el(more,'h3',labels[k]||k,'spaced');const dl=el(more,'dl');for(const key of ['precision','recall','f1','false_alerts','benign_seconds','excluded_episodes'])kv(dl,key.replaceAll('_',' '),r[key]??'Unmeasured')}}
 function readable(v){if(Array.isArray(v))return v.map(readable).join(' · ');if(v&&typeof v==='object')return Object.entries(v).map(([k,x])=>k.replaceAll('_',' ')+' = '+readable(x)).join(', ');return String(v??'Unknown')}
 async function detail(a,id){
@@ -256,6 +376,7 @@ async function detail(a,id){
   if(id!==renderId)return;
   main.replaceChildren();
   const back=el(main,'a','Alert queue','link');back.href='#alerts';
+  if(isGuardDemo()){const jump=el(main,'a','Back to evaluation demo','btn');jump.href='#evaluation'}
   header(a.label);
   const stack=el(main,'div',null,'stack');
   const p=panel(stack),r=records[a.recording]||{};
@@ -268,9 +389,12 @@ async function detail(a,id){
   const kind=events[0]?.detector;
   const method=kind==='smb'?(events[0]?.measurements?.method||r.smb_method_version||
     (r.method_version?.startsWith('smb')?r.method_version:'SMB method unrecorded')):r.method_version;
-  const facts={'Source':a.source,'Target':a.target,'First packet evidence':datetime(a.first),'Latest packet evidence':datetime(a.latest),
+  const facts={'Source':a.source,'Target':a.target,'First detector event':datetime(a.first),'Latest detector event':datetime(a.latest),
     'Alert stored':datetime(a.created),'Method':method,'Resolution':a.resolution};
   for(const [key,value] of Object.entries(facts))if(value)kv(dl,key,value);
+  if(r.config?.version)kv(dl,'Detector profile',r.config.version);
+  if(r.config?.udp_guard && ['udp','multi_udp'].includes(kind))kv(dl,'Decision settings',detectorSettings(kind,r.config));
+  if(r.config_sha256)kv(dl,'Settings SHA-256',r.config_sha256);
   if(events[0]?.severity_reason)kv(dl,'Severity basis',readable(events[0].severity_reason));
   const peers=new Map();
   for(const event of events){
@@ -288,6 +412,16 @@ async function detail(a,id){
     el(contextSection,'p','This recording contains no device assessment. The detector decision and packet evidence remain available below.','soft spaced');
   }
   const timeline=panel(stack);title(timeline,'Measurements and supporting packets');
+  const demoCase=isGuardDemo()?evaluation.cases.find(c=>c.alert_id===a.id):null;
+  if(demoCase){
+    el(timeline,'p','One original packet per contributing source in the first triggering second.','soft');
+    const rows=table(timeline,['Frame','Epoch timestamp','Source → target','UDP ports','Bytes']);
+    for(const s of demoCase.packet_samples){
+      const tr=el(rows,'tr');[s['frame.number'],s['frame.time_epoch'],s['ip.src']+' → '+s['ip.dst'],
+        s['udp.srcport']+' → '+s['udp.dstport'],s['frame.len']].forEach(v=>cell(tr,v));
+    }
+    captureLink(el(timeline,'div',null,'demo-links'),demoCase.capture_sha256,'Download original case capture');
+  }
   events.forEach((event,index)=>{
     const d=el(timeline,'details',null,'event');d.open=index===0;
     const line=el(d,'summary');el(line,'time',clock(Number(event.time))+' UTC');el(line,'span',event.reason);
@@ -301,6 +435,7 @@ async function detail(a,id){
       }
     }
   });
+  if(location.hash.endsWith('/packets'))timeline.scrollIntoView({block:'start'});
 if(a.status==='resolved')return;const review=panel(stack);title(review,'Alert review');const form=el(review,'div',null,'actions spaced'),reason=el(form,'input');reason.placeholder='Resolution reason';reason.setAttribute('aria-label','Resolution reason');const feedback=el(review,'p','','soft');async function change(status){if(status==='resolved'&&!reason.value.trim()){feedback.textContent='Enter a reason to resolve this alert.';reason.focus();return}try{await api('/api/alerts/'+a.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status,reason:reason.value.trim()})});await load()}catch(err){feedback.textContent=err.message}}if(a.status==='open')btn(form,'Acknowledge',()=>change('acknowledged'));btn(form,'Resolve alert',()=>change('resolved'),'btn primary')}
 function render(){const id=++renderId;let [page,selected]=location.hash.slice(1).split('/');if(!Object.hasOwn(menu,page))page='overview';document.querySelector('#crumb').textContent=menu[page];for(const link of nav.children){if(link.hash==='#'+page)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}main.replaceChildren();document.title=menu[page]+' · HIoT-Guard';if(page==='alerts'&&selected){const a=alerts.find(x=>String(x.id)===selected);if(a){el(main,'p','Loading evidence…');detail(a,id).catch(err=>{if(id===renderId)main.textContent=err.message});return}}header(page==='alerts'?'Alert monitoring':page==='overview'?'Security overview':menu[page]);if(page==='overview')overview();if(page==='endpoints')endpoints();if(page==='evaluation')evaluationView();if(page==='alerts'){stats([['Total alerts',alerts.length,'stack'],['High or critical',alerts.filter(a=>['high','critical'].includes(a.severity)).length,'alerts'],['Open alerts',alerts.filter(a=>a.status==='open').length,'clock'],['Affected endpoints',peers().size,'endpoints']]);charts();alertTable()}}
 async function load(){[alerts,records,evaluation,contextSummary]=await Promise.all([api('/api/alerts'),api('/api/recordings'),api('/api/evaluation'),api('/api/summary').catch(()=>null)]);checkedAt=new Date();alerts.sort((a,b)=>b.first-a.first||b.id-a.id);document.querySelector('#mode').textContent=document.body.dataset.follow?'Capture updates enabled':'Recorded monitoring sessions';document.querySelector('.navnum').textContent=alerts.length;render()}
@@ -318,10 +453,3 @@ setInterval(async()=>{
   }
 },5000);
 </script></body></html>
-
-
-
-
-
-
-

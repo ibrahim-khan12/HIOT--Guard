@@ -1,0 +1,289 @@
+{
+  "schema": "hiot.runtime-evaluation.v1",
+  "recording": "module5-registry-recheck-20261205-01",
+  "date": "2026-12-05",
+  "status": "Partial pass: ECG assessment unavailable",
+  "scenarios": [
+    {
+      "name": "workstation-recon",
+      "passed": true,
+      "module1_packets": true,
+      "module2_packets": true,
+      "api_delay_seconds": 3.9253904819488525,
+      "frames": 11,
+      "capture_sha256": "354aec5fec94c3820fa50465342a619e40fd981901dd2dd825b6c06f5481fc14"
+    },
+    {
+      "name": "pump-to-pacs",
+      "passed": true,
+      "module1_packets": true,
+      "module2_packets": true,
+      "api_delay_seconds": 10.842362880706787,
+      "frames": 1,
+      "capture_sha256": "22d595898b9fc8af93133b1cafc8e6b59e19f4308447052390a88be691d186eb"
+    },
+    {
+      "name": "udp-single",
+      "passed": true,
+      "module1_packets": true,
+      "module2_packets": true,
+      "api_delay_seconds": 7.728581428527832,
+      "frames": 49,
+      "capture_sha256": "8a1404a6e661bc1349d7c677ce07ed80b5909ad9c36b53670dbe4cb914e69055"
+    },
+    {
+      "name": "udp-dual",
+      "passed": true,
+      "module1_packets": true,
+      "module2_packets": true,
+      "api_delay_seconds": 4.334566593170166,
+      "frames": 98,
+      "capture_sha256": "b26de47a5810d7f9e30a3e524ca9e80d24422e475232e671c4d6fc07181a306a"
+    },
+    {
+      "name": "mqtt-burst",
+      "passed": true,
+      "module1_packets": true,
+      "module2_packets": true,
+      "api_delay_seconds": 29.215012788772583,
+      "frames": 29,
+      "capture_sha256": "69209130c2201796b62ab79c18dc642ab39383e3f90d349b886d6d180fa3a235"
+    },
+    {
+      "name": "arp-conflict",
+      "passed": true,
+      "module1_packets": true,
+      "module2_packets": true,
+      "api_delay_seconds": 3.248894214630127,
+      "frames": 2,
+      "capture_sha256": "76ea3819fa1d6439932295e7b52bd9d50c562235f803ab1f12958fa656a1f1f7"
+    }
+  ],
+  "scenario_endpoints": {
+    "10.77.90.11": {
+      "name": "Burst sender A",
+      "role": "burst_a",
+      "provenance": "Original Module 1 scenario controller configuration"
+    },
+    "10.77.90.20": {
+      "name": "UDP/MQTT test service",
+      "role": "scenario_service",
+      "provenance": "Original Module 1 scenario controller configuration"
+    },
+    "10.77.90.12": {
+      "name": "Burst sender B",
+      "role": "burst_b",
+      "provenance": "Original Module 1 scenario controller configuration"
+    },
+    "10.77.90.30": {
+      "name": "ARP test observer",
+      "role": "arp_observer",
+      "provenance": "Original Module 1 scenario controller configuration"
+    }
+  },
+  "inventory": [
+    {
+      "ip": "10.77.10.10",
+      "name": "Nurses workstation",
+      "before": true,
+      "after": true
+    },
+    {
+      "ip": "10.77.20.20",
+      "name": "Infusion pump emulator",
+      "before": true,
+      "after": true
+    },
+    {
+      "ip": "10.77.20.30",
+      "name": "CT imaging emulator",
+      "before": true,
+      "after": true
+    },
+    {
+      "ip": "10.77.20.40",
+      "name": "Ultrasound emulator",
+      "before": true,
+      "after": true
+    },
+    {
+      "ip": "10.77.20.50",
+      "name": "Bedside monitor emulator",
+      "before": true,
+      "after": true
+    },
+    {
+      "ip": "10.77.20.60",
+      "name": "Laboratory analyzer emulator",
+      "before": true,
+      "after": true
+    },
+    {
+      "ip": "10.77.20.70",
+      "name": "MRI scanner emulator",
+      "before": true,
+      "after": true
+    },
+    {
+      "ip": "10.77.20.80",
+      "name": "Portable X-ray emulator",
+      "before": true,
+      "after": true
+    },
+    {
+      "ip": "10.77.20.90",
+      "name": "Ventilator emulator",
+      "before": true,
+      "after": true
+    },
+    {
+      "ip": "10.77.20.100",
+      "name": "Dialysis machine emulator",
+      "before": true,
+      "after": true
+    },
+    {
+      "ip": "10.77.20.110",
+      "name": "ECG monitor emulator",
+      "before": true,
+      "after": true
+    },
+    {
+      "ip": "10.77.10.20",
+      "name": "Vendor maintenance workstation",
+      "before": true,
+      "after": true
+    },
+    {
+      "ip": "10.77.30.30",
+      "name": "PACS DICOM service",
+      "before": true,
+      "after": true
+    },
+    {
+      "ip": "10.77.30.40",
+      "name": "EHR telemetry service",
+      "before": true,
+      "after": true
+    }
+  ],
+  "categories": [
+    {
+      "ip": "10.77.20.20",
+      "name": "Infusion pump emulator",
+      "before": "infusion_pump",
+      "before_state": "current",
+      "after": "infusion_pump",
+      "after_state": "current",
+      "reason": "two_accepted_exchanges"
+    },
+    {
+      "ip": "10.77.20.30",
+      "name": "CT imaging emulator",
+      "before": "ct",
+      "before_state": "current",
+      "after": "ct",
+      "after_state": "current",
+      "reason": "two_accepted_exchanges"
+    },
+    {
+      "ip": "10.77.20.40",
+      "name": "Ultrasound emulator",
+      "before": "ultrasound",
+      "before_state": "current",
+      "after": "ultrasound",
+      "after_state": "current",
+      "reason": "two_accepted_exchanges"
+    },
+    {
+      "ip": "10.77.20.70",
+      "name": "MRI scanner emulator",
+      "before": "mri",
+      "before_state": "current",
+      "after": "mri",
+      "after_state": "current",
+      "reason": "two_accepted_exchanges"
+    },
+    {
+      "ip": "10.77.20.60",
+      "name": "Laboratory analyzer emulator",
+      "before": "lab_analyzer",
+      "before_state": "current",
+      "after": "lab_analyzer",
+      "after_state": "current",
+      "reason": "two_accepted_exchanges"
+    },
+    {
+      "ip": "10.77.20.90",
+      "name": "Ventilator emulator",
+      "before": "ventilator",
+      "before_state": "current",
+      "after": "ventilator",
+      "after_state": "current",
+      "reason": "two_accepted_exchanges"
+    },
+    {
+      "ip": "10.77.20.100",
+      "name": "Dialysis machine emulator",
+      "before": "dialysis_machine",
+      "before_state": "current",
+      "after": "dialysis_machine",
+      "after_state": "current",
+      "reason": "two_accepted_exchanges"
+    },
+    {
+      "ip": "10.77.20.50",
+      "name": "Bedside monitor emulator",
+      "before": "unknown",
+      "before_state": "current",
+      "after": "unknown",
+      "after_state": "current",
+      "reason": "shared_heart_rate_evidence"
+    },
+    {
+      "ip": "10.77.20.110",
+      "name": "ECG monitor emulator",
+      "before": "unknown",
+      "before_state": "current",
+      "after": null,
+      "after_state": "unavailable",
+      "reason": "no_verified_capture_for_endpoint"
+    },
+    {
+      "ip": "10.77.20.80",
+      "name": "Portable X-ray emulator",
+      "before": "unknown",
+      "before_state": "current",
+      "after": "unknown",
+      "after_state": "current",
+      "reason": "shared_digital_xray_evidence"
+    }
+  ],
+  "detection_passed": true,
+  "registry_passed": true,
+  "classification_availability_passed": false,
+  "clinical_checks": {
+    "passed": 12,
+    "total": 12
+  },
+  "evidence_checksums_passed": true,
+  "evidence_captures": 7,
+  "unavailable": 1,
+  "supported_categories": 7,
+  "source_sha256": {
+    "results.json": "abd43c90eee1b74449fab6a6e488011babcbd0c026e130d408a57a34ae35634d",
+    "classification-verification.json": "be49b10d078a2bebd0dfe2dea24577b587a475100f2c903375cc9e2bd8b76510",
+    "registry-verification.json": "e8f8872957c51cfa642f59660d2ee5aca2e90f611de67429bc6b6544d1ac81b6"
+  },
+  "limitations": [
+    "One fresh lab session; the original controller ran six scenarios sequentially with normal hospital traffic.",
+    "API delivery is measured from scheduled active start to first observed alert, not browser rendering time.",
+    "Precision, F1 and false alerts per benign hour were not independently scored for this runtime session.",
+    "The final ECG assessment was unavailable: no_verified_capture_for_endpoint. Earlier samples were unknown for shared heart-rate evidence.",
+    "Bedside monitor and portable X-ray retain unknown under the evaluated policy.",
+    "Registry device names are IP-based operator context; categories come from clinical packet evidence.",
+    "Alert context may use explicitly historical clinical evidence from this session, bounded to five minutes.",
+    "Encrypted-SMB and IoT-DIAD evaluation are separate and are not established by these results.",
+    "Earlier incomplete and startup-failed attempts are preserved; this report covers the named completed session."
+  ]
+}

@@ -1,5 +1,11 @@
 # Module 5 — Attack and behavior detection
 
+The [UDP guard panel demo](UDP_GUARD_GNS3_RESULTS.md#open-the-panel-dashboard) replays the clinical control and both 300 PPS captures and opens their original packet evidence in the evaluation dashboard.
+
+The [external UDP flood evaluation](CICIOMT_UDP_EVALUATION.md) measures grouped single-source and multi-source alerts on three CICIoMT2024 test recordings. It includes the reviewed benign alert rate, original packet evidence, frozen settings and reproduction commands.
+
+The [5 December registry-aware runtime recheck](REGISTRY_RUNTIME_RECHECK_20261205.md) passed all six original scenario detections and confirmed all fourteen configured hospital device names before and after attacks. Seven medical categories remained correct. Full post-attack classification availability did not pass: the final ECG assessment lacked a verified capture, although preceding samples reported unknown for shared heart-rate evidence. Earlier failed attempts remain preserved.
+
 The [4 December registry integration fix](REGISTRY_INTEGRATION_RESULTS.md) now wires configured device names into the live inventory. A fresh six-scenario session verified fourteen known hospital address matches, retained unregistered status for other addresses, and reproduced unchanged classification outputs with the registry removed or deliberately mislabeled. The [earlier recheck](RUNTIME_RECHECK_20261204.md) preserves the original omission that led to this fix.
 
 See the [implementation plan](IMPLEMENTATION_PLAN.md) and [core detector contracts and replay demo](REPLAY.md).
@@ -97,4 +103,3 @@ The local development dependency directory is runs/module5-feasibility/bigml-run
 # Classification during the six scenarios
 
 See [verified classification results](CLASSIFICATION_FIX_RESULTS.md) and the [clinical context integration guide](CLASSIFICATION_INTEGRATION.md) for the normal-history gate, frozen classifier invocation and historical evidence attached to alerts.
-

@@ -192,11 +192,6 @@ if __name__ == "__main__":
         ingest(db, json.loads(path.read_text(encoding="utf-8-sig")))
     if args.serve:
         result = json.loads(args.evaluation.read_text(encoding="utf-8-sig")) if args.evaluation else None
-        if result is not None and result.get("schema") != "hiot.core-evaluation.v1":
+        if result is not None and result.get("schema") not in ("hiot.core-evaluation.v1", "hiot.runtime-evaluation.v1"):
             parser.error("Unsupported evaluation report")
         serve(db, args.port, result, args.evidence, args.follow)
-
-
-
-
-
