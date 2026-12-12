@@ -119,7 +119,7 @@ The local implementation has six core replay detectors plus a separate SMB resea
 **Development dashboard:** http://127.0.0.1:8765/ when explicitly started.<br>
 **Documentation:** [README](<Module 5/README.md>), [contracts and replay](<Module 5/REPLAY.md>), [implementation blueprint](<Module 5/IMPLEMENTATION_PLAN.md>), [SMB pilot](<Module 5/pilot/README.md>).
 
-Module 5 is currently uncommitted local development in this checkout; its links become available on GitHub after those files are reviewed and committed. Thresholds are development examples. Independent held-out evaluation, benign-hour false-alert measurements, continuous live integration and validated SMB discrimination remain open. Alert severity is not the final safety-aware risk decision.
+Module 5 source, compact evaluation scorecards and the integrated console are published on the module-5 branch. Three external UDP recordings and scoped lab studies are documented under Module 5; profiles, misses and sample limits remain attached to their results. Fresh live acceptance and reliable encrypted-SMB discrimination remain open. Alert severity is separate from a future risk decision. See [integrated console prerequisites](panel_console/README.md) for the separate controller checkout and local-only evidence requirements.
 
 ## Full-project response roadmap
 

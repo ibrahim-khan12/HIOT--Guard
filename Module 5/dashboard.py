@@ -195,3 +195,8 @@ if __name__ == "__main__":
         if result is not None and result.get("schema") not in ("hiot.core-evaluation.v1", "hiot.runtime-evaluation.v1"):
             parser.error("Unsupported evaluation report")
         serve(db, args.port, result, args.evidence, args.follow)
+
+
+
+
+
