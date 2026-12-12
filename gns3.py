@@ -11,7 +11,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from config import CAPTURE_ROLES, NORMAL_ROLES, ROLES
+from config import CAPTURE_ROLES, NORMAL_ROLES, ROLES, address
 
 IMAGE = "iomt-hospital:2"
 MANIFEST_FILE = "gns3-hospital-v2-manifest.json"
@@ -110,6 +110,17 @@ class GNS3:
 
     def api(self, endpoint, data=None, timeout=20):
         return request_json(self.url + "/v2" + endpoint, data, self.headers, timeout=timeout)
+
+    def node_state_sample(self):
+        """Read only controller state for actors explicitly bound by this manifest."""
+        project = self.manifest["project_id"]
+        rows = self.api(f"/projects/{project}/nodes", timeout=3)
+        states = {r["node_id"]: r["status"] for r in rows
+                  if r.get("project_id") == project and r.get("status") in ("started", "stopped", "suspended")}
+        return {"project_id": project, "sampled_at": time.time(), "nodes": [
+            {"role": role, "node_id": node_id, "ip": address(role, "gns3") if role in ROLES else None,
+             "state": states.get(node_id, "unknown")}
+            for role, node_id in self.manifest["nodes"].items()]}
 
     def attach_imported(self, project_id):
         """Register an imported portable project only after validating its full lab wiring."""

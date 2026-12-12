@@ -61,7 +61,9 @@ def handler(store, live, port):
             if parsed.path == "/":
                 return self.send(200, Path(__file__).with_name("index.html").read_bytes(), "text/html; charset=utf-8")
             if parsed.path == "/api/status":
+                selected_scope = scope or getattr(live, "scope", None)
                 return self.send(200, {"app": "hiot-module2", "pid": os.getpid(), "live": live.running, "scope": getattr(live, "scope", None),
+                                       "controller_evidence": store.setting("controller:" + selected_scope) if selected_scope else None,
                                        "collector": live.status(), "snapshot_interval": live.interval, "generated": time.time(), **store.status(scope, limit=200, issue_limit=100)})
             if parsed.path == "/api/health-events":
                 return self.send(200, {"events": store.events()})

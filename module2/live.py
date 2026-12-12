@@ -114,6 +114,7 @@ class Live:
         self.started_at = time.time()
         self.stream_epochs = {}
         self.recording_instance = None
+        self.node_sampler = None
 
     def status(self):
         readers = sum(thread.is_alive() for thread in self.threads[:-1])
@@ -168,6 +169,23 @@ class Live:
         self.threads.append(threading.Thread(target=self.analyze, daemon=True))
         for thread in self.threads:
             thread.start()
+        if manifest.get("nodes"):
+            self.node_sampler = threading.Thread(target=self.sample_nodes, daemon=True)
+            self.node_sampler.start()
+
+    def sample_nodes(self):
+        key = "controller:" + self.scope
+        previous = None
+        while not self.stop_event.is_set():
+            try:
+                previous = self.adapter.node_state_sample()
+                error = None
+            except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+                error = type(exc).__name__
+            self.store.setting(key, {"scope": self.scope, "source_id": self.store.setting("discovery_source_id"),
+                                     "recording_instance": self.recording_instance, "sample": previous,
+                                     "checked_at": time.time(), "error": error})
+            self.stop_event.wait(30)
 
     def capture_context(self):
         adapter = getattr(self, 'adapter', None)
@@ -320,6 +338,10 @@ class Live:
             except OSError:
                 pass
         deadline = time.monotonic()+timeout
+        if self.node_sampler:
+            self.node_sampler.join(timeout=max(0, deadline-time.monotonic()))
+            if self.node_sampler.is_alive():
+                raise RuntimeError("Controller sampler is still stopping")
         for thread in self.threads:
             thread.join(timeout=max(0, deadline-time.monotonic()))
         if any(thread.is_alive() for thread in self.threads):
