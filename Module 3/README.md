@@ -71,6 +71,7 @@ its hiot-guard-module3 folder before using the launcher:
 
     python -m venv .venv
     .\.venv\Scripts\python.exe -m pip install -r requirements-module2.txt
+    .\.venv\Scripts\python.exe -m pip install -r "Module 4/requirements-module4.txt"
     .\.venv\Scripts\python.exe -m module3 serve --offline
 
 A delivery contains source only, so it initially has no hospital inventory.

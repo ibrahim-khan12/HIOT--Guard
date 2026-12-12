@@ -15,12 +15,16 @@ ROOT = _bootstrap.ROOT
 PREFIX = "hiot-guard-module3"
 INCLUDE = ["Module 3", "module3/__init__.py", "module2", "config.py", "gns3.py",
            "scenario_profile.py",
+           "module4/__init__.py", "Module 4/module4", "Module 4/requirements-module4.txt",
            "requirements.txt", "requirements-module2.txt", "test_module2.py", "MODULE2.md"]
 REQUIRED = {"Module 3/module3/__main__.py", "Module 3/module3/server.py",
             "Module 3/module3/index.html", "Module 3/module3/app.js",
             "Module 3/tests/test_module3.py", "Module 3/tools/package_module3.py",
             "module3/__init__.py", "module2/discovery.py", "config.py",
-            "gns3.py", "scenario_profile.py", "requirements-module2.txt", "requirements.txt", "test_module2.py"}
+            "gns3.py", "scenario_profile.py", "requirements-module2.txt", "requirements.txt", "test_module2.py",
+            "module4/__init__.py", "Module 4/module4/__init__.py", "Module 4/module4/evidence_v2.py",
+            "Module 4/module4/forwarding_study.py", "Module 4/module4/live_inference.py",
+            "Module 4/requirements-module4.txt"}
 FORBIDDEN = {"runs", ".git", ".venv", "node_modules", "__pycache__"}
 
 
@@ -76,10 +80,14 @@ import gns3
 import module2.live
 import module2.scenario_evidence
 import scenario_profile
+import module4.evidence_v2
+import module4.forwarding_study
+import module4.live_inference
 from module3.store import Store
 from module3.server import handler
 assert Path(module3.__path__[0]).resolve().is_relative_to(Path.cwd().resolve())
 assert Path(scenario_profile.__file__).resolve().is_relative_to(Path.cwd().resolve())
+assert Path(module4.evidence_v2.__file__).resolve().is_relative_to(Path.cwd().resolve())
 with tempfile.TemporaryDirectory() as state:
     server=ThreadingHTTPServer(("127.0.0.1",0),handler(Store(Path(state)/"inventory.sqlite3")))
     thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
