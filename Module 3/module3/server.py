@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, urlsplit
 from .classification import handoff, inventory_version
 
 
-def handler(store, classification=None, evaluation=None):
+def handler(store, classification=None, evaluation=None, classification_review=None):
     class API(BaseHTTPRequestHandler):
         def send(self, code, data, content_type="application/json"):
             raw = data if isinstance(data, bytes) else json.dumps(data).encode()
@@ -42,6 +42,8 @@ def handler(store, classification=None, evaluation=None):
                     return self.send(200, store.status())
                 if parsed.path == "/api/module4-evaluation":
                     return self.send(200, evaluation)
+                if parsed.path == "/api/classification-review":
+                    return self.send(200, classification_review)
                 if parsed.path == "/api/assets":
                     return self.send(200, store.assets(**filters, limit=limit, offset=offset))
                 if parsed.path == "/api/events":

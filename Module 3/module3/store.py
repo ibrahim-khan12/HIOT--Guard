@@ -2,6 +2,7 @@
 from contextlib import closing, contextmanager, nullcontext
 import json
 import ipaddress
+import math
 from pathlib import Path
 import sqlite3
 import threading
@@ -11,6 +12,23 @@ from . import SCHEMA_VERSION
 from .input import encode, identity
 
 RECORDING_SCHEMA = "hiot.discovery.recording.v1"
+
+
+def valid_controller(data, source, scope):
+    if (not isinstance(data, dict) or data.get("source_id") != source or data.get("scope") != scope
+            or not isinstance(data.get("recording_instance"), str)
+            or type(data.get("checked_at")) not in (int,float) or not math.isfinite(data["checked_at"])):
+        return False
+    sample = data.get("sample")
+    if sample is None:
+        return isinstance(data.get("error"), str)
+    if (not isinstance(sample, dict) or not isinstance(sample.get("project_id"), str)
+            or type(sample.get("sampled_at")) not in (int,float) or not math.isfinite(sample["sampled_at"])
+            or not isinstance(sample.get("nodes"), list) or len(sample["nodes"]) > 512):
+        return False
+    return all(isinstance(n,dict) and isinstance(n.get("role"),str) and isinstance(n.get("node_id"),str)
+               and (n.get("ip") is None or isinstance(n["ip"],str))
+               and n.get("state") in ("started","stopped","suspended","unknown") for n in sample["nodes"])
 
 
 def recording(path, source_id, scope):
@@ -94,6 +112,9 @@ class Store:
         config = encode({"registry": self.registry, "direct_links": self.direct_links})
         with self.lock, self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
+            controller = header.get("controller_evidence")
+            if valid_controller(controller, source, scope):
+                db.execute("INSERT OR REPLACE INTO settings VALUES(?,?)", ("controller:"+source+":"+scope, encode(controller)))
             affected, changed, removed = set(), 0, 0
             old = {r["id"]: r for r in db.execute("SELECT id,hash,src,dst FROM flows WHERE source=? AND scope=?", (source, scope))}
             for row in staged.execute("SELECT id,hash,data FROM flows"):
@@ -217,8 +238,10 @@ class Store:
         db.execute("INSERT INTO events(asset_id,at,kind,data) VALUES(?,?,?,?)", (asset_id, time.time(), kind, encode(data)))
 
     def _activity(self, db, asset):
-        end = db.execute("SELECT MAX(end) FROM flows WHERE source=? AND scope=?", (asset["source_id"], asset["scope"])).fetchone()[0]
-        live = asset["scope"].startswith("live-")
+        key = (asset["source_id"], asset["scope"])
+        end, mode = db.execute("SELECT (SELECT MAX(end) FROM flows WHERE source=? AND scope=?),"
+                               "(SELECT mode FROM sync WHERE source=? AND scope=?)", key + key).fetchone()
+        live = asset["scope"].startswith("live-") and mode != "imported_snapshot"
         anchor = time.time() if live else (end or 0)
         asset["activity"] = {"state": "recently_observed" if asset["current"] and anchor-asset["last_seen"] <= self.activity_window else "not_recently_observed",
                              "window_seconds": self.activity_window, "anchor": "wall_clock" if live else "capture_time",
@@ -282,7 +305,22 @@ class Store:
 
     def status(self):
         with self.connect() as db:
-            return {"schema_version": SCHEMA_VERSION, "app": "hiot-module3", "synchronizations": [dict(r) for r in db.execute("SELECT * FROM sync")],
+            db.execute("BEGIN")
+            syncs = [dict(r) for r in db.execute("SELECT * FROM sync")]
+            checks = []
+            for sync in syncs:
+                source, scope = sync["source"], sync["scope"]
+                suffix = ":"+source+":"+scope
+                data = dict(db.execute("SELECT key,data FROM settings WHERE key IN (?,?)",
+                                       ("controller"+suffix, "stream"+suffix)))
+                controller = json.loads(data.get("controller"+suffix, "null"))
+                stream = json.loads(data.get("stream"+suffix, "null"))
+                if controller and controller.get("sample"):
+                    observed = dict(db.execute("SELECT ip,presence FROM assets WHERE source=? AND scope=? AND active=1", (source,scope)))
+                    for node in controller["sample"]["nodes"]:
+                        node["presence"] = observed.get(node["ip"], "no_address_observation") if node.get("ip") else "no_address_mapping"
+                checks.append({"source_id": source, "scope": scope, "stream": stream, "controller": controller})
+            return {"schema_version": SCHEMA_VERSION, "app": "hiot-module3", "synchronizations": syncs, "recording_checks": checks,
                     "asset_count": db.execute("SELECT COUNT(*) FROM assets WHERE active=1").fetchone()[0],
                     "canonical_flow_count": db.execute("SELECT COUNT(*) FROM flows").fetchone()[0],
                     "events": db.execute("SELECT COUNT(*) FROM events").fetchone()[0],

@@ -27,8 +27,12 @@ try{
  await page.locator('#scope').selectOption(referenceScope);
  await page.locator('#search').fill('10.77.20.20');
  await page.waitForFunction(()=>document.querySelectorAll('#assetRows tr[data-id]').length===1);
+ check('Matched inventory row shows the configured name above its address',
+  await page.locator('#assetRows .asset-name').innerText()==='Infusion pump emulator'&&
+  await page.locator('#assetRows .asset-ip').innerText()==='10.77.20.20');
  await page.locator('#assetRows button').first().press('Enter');
  await page.waitForFunction(()=>document.getElementById('configured').textContent.includes('pump'));
+ check('Matched profile heading uses the registry name',await page.locator('#endpointHero h2').innerText()==='Infusion pump emulator');
  check('Readable profile separates observed and configured facts',(await page.locator('#facts').textContent()).includes('HL7/MLLP')&&(await page.locator('#configured').textContent()).includes('IP-based registry association')&&(await page.locator('#unknown').textContent()).includes('Physical identity is unverified')&&await page.locator('#facts dl').count()>0&&await page.locator('#facts pre').count()===0);
  await page.locator('#history .timeline-item').first().waitFor();
  check('Audit history renders as a timeline',await page.locator('#history .timeline-item').count()>0);
@@ -48,6 +52,13 @@ try{
  await page.locator('#search').fill('');await page.locator('#scope').selectOption('demonstration-fixture');await page.locator('#presence').selectOption('addressed_only');
  await page.waitForFunction(()=>document.querySelectorAll('#assetRows tr[data-id]').length===1&&document.getElementById('assetRows').textContent.includes('10.92.0.250')&&document.getElementById('assetRows').textContent.toLowerCase().includes('addressed only'));
  check('Nonresponding target remains addressed only',(await page.locator('#assetRows').textContent()).toLowerCase().includes('addressed only'));
+ const target=page.locator('#assetRows tr[data-id]');
+ check('Unmatched inventory row uses the IP and registry status',await target.locator('.asset-name').innerText()==='10.92.0.250'&&
+  (await target.locator('td').nth(3).innerText()).trim()==='Unregistered'&&await target.locator('.asset-ip').count()===0);
+ await target.locator('button').click();
+ await page.waitForFunction(()=>document.querySelector('#endpointHero h2')?.textContent==='10.92.0.250');
+ check('Unmatched profile heading uses the address',(await page.locator('#configured').innerText()).includes('No configured registry match'));
+ await page.getByRole('button',{name:'Inventory',exact:true}).click();
  await page.locator('#filterToggle').click();await page.locator('#registered').selectOption('0');
  check('Advanced filters expand accessibly',await page.locator('#extraFilters').isVisible()&&await page.locator('#filterToggle').getAttribute('aria-expanded')==='true');
  await page.locator('#search').fill('no-matching-address');
@@ -64,7 +75,7 @@ try{
  check('Mobile inventory has no page-level overflow',await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await mobile.getByRole('button',{name:'Evidence and health',exact:true}).click();
  await mobile.waitForFunction(()=>document.getElementById('healthData').textContent.includes('Saved monitoring observations'));
- check('Health view uses readable diagnostics and explicit limitations',await mobile.locator('#healthData dl').count()>0&&await mobile.locator('#limitations .limit').count()===3);
+ check('Health view shows recording checks and source diagnostics',await mobile.locator('#healthData dl').count()>0&&await mobile.locator('#recordingChecks').isVisible()&&await mobile.getByRole('heading',{name:'What this inventory establishes'}).count()===0);
  check('Mobile health has no page overflow',await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await mobile.screenshot({path:path.join(output,'mobile-health.png'),fullPage:true});
  check('No browser JavaScript errors',report.errors.length===0);
