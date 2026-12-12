@@ -1,0 +1,76 @@
+{
+  "method": "udp-guard-1",
+  "profile": {
+    "udp_pps": 250,
+    "multi_udp_pps": 500,
+    "source_pps": 50,
+    "source_share": 0.05,
+    "consecutive_seconds": 3
+  },
+  "config_sha256": "12e35fe78cbfb4c4bf9b9df48d975cbc38f4c9f4ddf917ca90528c3f425f58d2",
+  "purpose": "Retrospective regression on three previously inspected external files",
+  "calibration": {
+    "development_device_groups": 21,
+    "validation_device_groups": 8,
+    "peak_development_source_pps": 30,
+    "peak_development_target_pps": 30,
+    "validation_grouped_alerts": 0
+  },
+  "recordings": [
+    {
+      "file": "Benign_test.pcap",
+      "capture_sha256": "711da100d96633d18d3d94aec074026bde88a3773e27b291ec81960c0b4aa99a",
+      "original_grouped": {
+        "udp": 16,
+        "multi_udp": 18
+      },
+      "revised_grouped": {
+        "Abnormal UDP burst": 1
+      },
+      "usable_seconds": 14205,
+      "reviewed_capture_hours": 3.9458333333333333,
+      "original_false_alerts": 34,
+      "revised_false_alerts": 1,
+      "original_false_alerts_per_hour": 8.616684266103485,
+      "revised_false_alerts_per_hour": 0.25343189017951423,
+      "relative_reduction": 0.9705882352941176
+    },
+    {
+      "file": "TCP_IP-DoS-UDP_test.pcap",
+      "capture_sha256": "fc3067ac229c9a1f11a22efb528b4aaa6c1781fc6424cdd15f1d5dbbea6a5948",
+      "original_grouped": {
+        "udp": 2,
+        "multi_udp": 1
+      },
+      "revised_grouped": {
+        "Abnormal UDP burst": 2
+      },
+      "usable_seconds": 677,
+      "expected_rule": "Abnormal UDP burst",
+      "expected_target": "192.168.137.250",
+      "expected_behavior_detected": true
+    },
+    {
+      "file": "TCP_IP-DDoS-UDP1_test.pcap",
+      "capture_sha256": "f98573546ba6fa7d2004b6fad3530888f14f15f31136e4e155c79bb2a87fcf98",
+      "original_grouped": {
+        "udp": 10,
+        "multi_udp": 19
+      },
+      "revised_grouped": {
+        "Abnormal UDP burst": 8,
+        "Multi-source UDP burst": 13
+      },
+      "usable_seconds": 454,
+      "expected_rule": "Multi-source UDP burst",
+      "expected_target": "192.168.137.250",
+      "expected_behavior_detected": true
+    }
+  ],
+  "limitations": [
+    "One false alert remains on the reviewed benign recording.",
+    "Low-rate, short, and highly distributed floods can fail the stricter gates.",
+    "The original 25 PPS laboratory scenarios fall below this profile.",
+    "Fresh external attack holdout and new live GNS3 delivery measurements remain unmeasured."
+  ]
+}
