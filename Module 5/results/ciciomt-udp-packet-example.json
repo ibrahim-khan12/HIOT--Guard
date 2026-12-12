@@ -1,0 +1,105 @@
+{
+  "capture_sha256": "f98573546ba6fa7d2004b6fad3530888f14f15f31136e4e155c79bb2a87fcf98",
+  "file": "TCP_IP-DDoS-UDP1_test.pcap",
+  "detector": "multi_udp",
+  "group_open_epoch": 1693937351,
+  "vlan": "",
+  "trigger_second": 1693937350,
+  "target": "192.168.137.250",
+  "cusum_score": 63958,
+  "datagrams": 63982,
+  "source_packet_counts": {
+    "192.168.137.156": 19508,
+    "192.168.137.212": 21140,
+    "192.168.137.37": 5793,
+    "192.168.137.48": 17540,
+    "8.8.8.8": 1
+  },
+  "evidence_first_second": 1693937350,
+  "supporting_frames": 63982,
+  "all_supporting_frame_numbers_sha256_big_endian_uint64": "0144df1a94af09f9595def3677ae9fe4f4d545fe127d091a63d8dca6b1276d17",
+  "original_capture_display_filter": "frame.number in {37094,37104,37164,37335,99434,100897,101015,101055,101103}",
+  "independently_read_packets": [
+    {
+      "frame.number": "37094",
+      "frame.time_epoch": "1693937350.000011000",
+      "ip.src": "192.168.137.48",
+      "ip.dst": "192.168.137.250",
+      "udp.srcport": "38755",
+      "udp.dstport": "45719",
+      "frame.len": "60"
+    },
+    {
+      "frame.number": "37104",
+      "frame.time_epoch": "1693937350.000103000",
+      "ip.src": "192.168.137.212",
+      "ip.dst": "192.168.137.250",
+      "udp.srcport": "41191",
+      "udp.dstport": "30708",
+      "frame.len": "60"
+    },
+    {
+      "frame.number": "37164",
+      "frame.time_epoch": "1693937350.001609000",
+      "ip.src": "192.168.137.156",
+      "ip.dst": "192.168.137.250",
+      "udp.srcport": "48953",
+      "udp.dstport": "23949",
+      "frame.len": "60"
+    },
+    {
+      "frame.number": "37335",
+      "frame.time_epoch": "1693937350.005769000",
+      "ip.src": "192.168.137.37",
+      "ip.dst": "192.168.137.250",
+      "udp.srcport": "42928",
+      "udp.dstport": "25979",
+      "frame.len": "60"
+    },
+    {
+      "frame.number": "99434",
+      "frame.time_epoch": "1693937350.974885000",
+      "ip.src": "8.8.8.8",
+      "ip.dst": "192.168.137.250",
+      "udp.srcport": "53",
+      "udp.dstport": "48657",
+      "frame.len": "244"
+    },
+    {
+      "frame.number": "100897",
+      "frame.time_epoch": "1693937350.996494000",
+      "ip.src": "192.168.137.37",
+      "ip.dst": "192.168.137.250",
+      "udp.srcport": "39329",
+      "udp.dstport": "30839",
+      "frame.len": "60"
+    },
+    {
+      "frame.number": "101015",
+      "frame.time_epoch": "1693937350.997465000",
+      "ip.src": "192.168.137.156",
+      "ip.dst": "192.168.137.250",
+      "udp.srcport": "42329",
+      "udp.dstport": "39790",
+      "frame.len": "60"
+    },
+    {
+      "frame.number": "101055",
+      "frame.time_epoch": "1693937350.997956000",
+      "ip.src": "192.168.137.212",
+      "ip.dst": "192.168.137.250",
+      "udp.srcport": "45308",
+      "udp.dstport": "16170",
+      "frame.len": "60"
+    },
+    {
+      "frame.number": "101103",
+      "frame.time_epoch": "1693937350.998641000",
+      "ip.src": "192.168.137.48",
+      "ip.dst": "192.168.137.250",
+      "udp.srcport": "35857",
+      "udp.dstport": "30130",
+      "frame.len": "60"
+    }
+  ]
+}

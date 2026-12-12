@@ -1,0 +1,65 @@
+{
+  "method": "core-replay-3",
+  "config": {
+    "version": "development-example-2",
+    "verified_bidirectional": false,
+    "timeout_seconds": 5,
+    "mqtt_broker_ports": [
+      1883
+    ],
+    "recon_idle_seconds": 60,
+    "arp_seconds": 60,
+    "approved_changes": [],
+    "outbound_policy": {
+      "hospital": {
+        "": {
+          "10.77.20.20": [
+            [
+              "10.77.30.40",
+              "tcp",
+              2575
+            ]
+          ]
+        }
+      }
+    },
+    "failure_probabilities": [
+      0.2,
+      0.8
+    ],
+    "recon_h": 4,
+    "cusum": {
+      "udp": [
+        10,
+        2,
+        20
+      ],
+      "multi_udp": [
+        20,
+        4,
+        40
+      ],
+      "mqtt": [
+        5,
+        1,
+        10
+      ]
+    }
+  },
+  "config_sha256": "671bd678fd14ad372d9a32d91410303ddd1335ea4c5fa6d51156805f45d66069",
+  "source_sha256": {
+    "replay.py": "633387ab092b587390d9fe289b9640df4eeb81845c83b3f1552da8f8fea0f08d",
+    "dashboard.py": "87b109e2c284ae3b1058f112cb3e72c636454c788abc70050e6fc6ccd2286782",
+    "evaluate_core.py": "2857786cf74b8de4f8b660a91384be4848eb3cd506f63e320eae85a42f1eed2e"
+  },
+  "group_gap_seconds": 60,
+  "minimum_trigger_sources": 2,
+  "split": "external test",
+  "labels": {
+    "Benign_test.pcap": "benign",
+    "TCP_IP-DoS-UDP_test.pcap": "single-source UDP DoS",
+    "TCP_IP-DDoS-UDP1_test.pcap": "multi-source UDP DDoS"
+  },
+  "exposure": "Union of complete, untruncated UTC seconds with any observed frame, independent of alerts. Exclude empty seconds from the reviewed denominator. Interpret using the publisher's benign file label.",
+  "attack_onset": null
+}
