@@ -1,0 +1,25 @@
+{
+  "schema": "hiot.smb.raw.v2",
+  "capture_sha256": "11eba99af5ebab710004225d4f67e717800da020ec4b6502cce0a694230cde63",
+  "capture_frames": 184428,
+  "capture_bytes": 242588923,
+  "author_model_transform_verified": false,
+  "streams": [
+    {
+      "stream": "6",
+      "observed_seconds": "48.228599000",
+      "safe_prefix_seconds": 19,
+      "excluded_reasons": [
+        "sequence_gap_overlap_or_reordering",
+        "unresolved_final_exchange"
+      ],
+      "excluded_complete_windows": 1,
+      "admitted_windows": 0,
+      "first_issue": {
+        "reason": "sequence_gap_overlap_or_reordering",
+        "frame": 13485,
+        "affected_from_second": 19
+      }
+    }
+  ]
+}

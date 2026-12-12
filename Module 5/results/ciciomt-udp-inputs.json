@@ -1,0 +1,11 @@
+{
+  "dataset": "CICIoMT2024",
+  "partition": "Wi-Fi/MQTT attacks dataset, test PCAPs",
+  "source": "https://www.unb.ca/cic/datasets/iomt-dataset-2024.html",
+  "inspection": "Wireshark capinfos, classic Ethernet PCAP, Unix epoch seconds",
+  "inputs": [
+    {"file":"Benign_test.pcap","label":"benign","frames":377536,"bytes":98059593,"sha256":"711da100d96633d18d3d94aec074026bde88a3773e27b291ec81960c0b4aa99a","first_epoch_ns":1694694254461693000,"last_epoch_ns":1694708460253298000,"span_seconds":14205.791605,"strict_time_order":false},
+    {"file":"TCP_IP-DoS-UDP_test.pcap","label":"single-source UDP DoS","frames":13749514,"bytes":1049509322,"sha256":"fc3067ac229c9a1f11a22efb528b4aaa6c1781fc6424cdd15f1d5dbbea6a5948","first_epoch_ns":1693577745895090000,"last_epoch_ns":1693583640309201000,"span_seconds":5894.414111,"strict_time_order":false},
+    {"file":"TCP_IP-DDoS-UDP1_test.pcap","label":"multi-source UDP DDoS","frames":20557509,"bytes":1576000024,"sha256":"f98573546ba6fa7d2004b6fad3530888f14f15f31136e4e155c79bb2a87fcf98","first_epoch_ns":1693937349443722000,"last_epoch_ns":1693937923616378000,"span_seconds":574.172656,"strict_time_order":false}
+  ]
+}

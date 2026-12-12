@@ -17,8 +17,6 @@ IoMT Guard is an FYP for passive monitoring and security analysis of an authoriz
 
 The full-project pipeline adds risk decisions and safety-aware containment: selectively block an offending path, quarantine a noncritical source when justified, and require review before fully isolating a safety-critical device. These response stages remain integration work. Earlier lab gateway controls establish feasibility, not completion of the final detector-to-containment pipeline.
 
-**Repository branches:** this README is published on main. The evaluated Modules 1–4 implementation is on [module-4](https://github.com/ibrahim-khan12/HIOT--Guard/tree/module-4). Module 5 implementation remains local development; publishing this overview does not merge its source.
-
 ## System architecture
 
 ![IoMT Guard architecture and technology stack](docs/assets/iomt-guard-architecture.svg)
@@ -35,7 +33,7 @@ Solid arrows show implemented or local development data paths. Dashed arrows sho
 | **4 — Device classification** | Infer supported emulator categories and explain uncertainty. | Lab study complete; physical-device generalization unverified. |
 | **5 — Attack and behavior detection** | Produce explainable events and grouped alerts using sequential, policy, statistical and SMB analysis. | Local development: core replay, alert UI, live-capture tools and SMB pilot; full acceptance pending. |
 
-These numbers follow the repository's implementation map. The approved proposal uses a different module map and includes vulnerability/advisory objectives. Reconcile scope and numbering with the supervisor using the [requirements-to-evidence matrix](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/EVALUATION_TRACEABILITY.md).
+These numbers follow the repository's implementation map. The approved proposal uses a different module map and includes vulnerability/advisory objectives. Reconcile scope and numbering with the supervisor using the [requirements-to-evidence matrix](EVALUATION_TRACEABILITY.md).
 
 ### Module 1 — Hospital traffic testbed
 
@@ -62,7 +60,7 @@ Same-subnet traffic may bypass the routed gateway. Emulated roles do not establi
 **Stack:** Python, Zeek 8.0.10, sensor TShark 4.4.19, Docker, Paramiko/SSH, SQLite WAL and HTML/JavaScript. Exact pins are in [toolchain.json](module2/toolchain.json); local experiments record their own tool versions.<br>
 **Output:** canonical flows, protocol evidence, manifests, integrity findings and health records.<br>
 **Console:** http://127.0.0.1:8878/<br>
-**Documentation:** [guide and API](MODULE2.md), [evaluation](MODULE2_EVALUATION.md), [endurance follow-up](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/MODULE2_SUSTAINED_FOLLOWUP.md).
+**Documentation:** [guide and API](MODULE2.md), [evaluation](MODULE2_EVALUATION.md), [endurance follow-up](MODULE2_SUSTAINED_FOLLOWUP.md).
 
 Live analysis uses periodic PCAP snapshots. The fresh-state 15-minute run passed; historical large-state degradation and sustained downstream-assessment freshness remain open. Capture-drop counters were unavailable.
 
@@ -77,7 +75,7 @@ Live analysis uses periodic PCAP snapshots. The fresh-state 15-minute run passed
 **Stack:** Python service/API, SQLite, HTML, CSS and JavaScript; HTTP synchronization with Module 2.<br>
 **Output:** asset profiles, communication relationships, change history and inventory export.<br>
 **Console:** http://127.0.0.1:8879/<br>
-**Documentation:** [README](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%203/README.md), [architecture/API](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%203/docs/MODULE3.md), [evaluation](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%203/docs/MODULE3_EVALUATION.md).
+**Documentation:** [README](<Module 3/README.md>), [architecture/API](<Module 3/docs/MODULE3.md>), [evaluation](<Module 3/docs/MODULE3_EVALUATION.md>).
 
 An IP-based registry match is configured context, not authenticated identity. Passive discovery cannot establish the presence of a silent endpoint.
 
@@ -91,7 +89,7 @@ An IP-based registry match is configured context, not authenticated identity. Pa
 
 **Stack:** Python, scikit-learn 1.7.2, joblib 1.6.0, Zeek/TShark evidence; Python and HAPI/DCMTK experiment stacks.<br>
 **Output:** category or unknown, workflow, supporting evidence, method/version and assessment state.<br>
-**Documentation:** [README](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%204/README.md), [final results](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%204/docs/FINAL_EVALUATION_RESULTS.md), [evaluation protocol](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%204/docs/FINAL_EVALUATION_PROTOCOL.md).
+**Documentation:** [README](<Module 4/README.md>), [final results](<Module 4/docs/FINAL_EVALUATION_RESULTS.md>), [evaluation protocol](<Module 4/docs/FINAL_EVALUATION_PROTOCOL.md>).
 
 The 90-session study reported **0.700 ten-category macro F1** in both familiar and transfer cohorts at 120 seconds. The selected ML fallback added zero correct decisions at that primary window. These are emulator-study results. The conservative live workflow assessment is a separate view.
 
@@ -119,9 +117,9 @@ The local implementation has six core replay detectors plus a separate SMB resea
 **Stack:** Python, TShark, Module 2 PCAP utilities, SQLite and HTML/JavaScript; scikit-learn decision trees for SMB; Samba/smbclient and GNS3 for the pilot. BigML is used only for an optional published-model compatibility check.<br>
 **Output:** events, grouped alerts, packet provenance and separate SMB feature/evaluation artifacts.<br>
 **Development dashboard:** http://127.0.0.1:8765/ when explicitly started.<br>
-**Documentation:** README (local Module 5 document), contracts and replay (local Module 5 document), implementation blueprint (local Module 5 document), SMB pilot (local Module 5 document).
+**Documentation:** [README](<Module 5/README.md>), [contracts and replay](<Module 5/REPLAY.md>), [implementation blueprint](<Module 5/IMPLEMENTATION_PLAN.md>), [SMB pilot](<Module 5/pilot/README.md>).
 
-Module 5 source and the local documents named above have not been committed to GitHub. They will be linked after review and publication. Thresholds are development examples. Independent held-out evaluation, benign-hour false-alert measurements, continuous live integration and validated SMB discrimination remain open. Alert severity is not the final safety-aware risk decision.
+Module 5 source, compact evaluation scorecards and the integrated console are published on the module-5 branch. Three external UDP recordings and scoped lab studies are documented under Module 5; profiles, misses and sample limits remain attached to their results. Fresh live acceptance and reliable encrypted-SMB discrimination remain open. Alert severity is separate from a future risk decision. See [integrated console prerequisites](panel_console/README.md) for the separate controller checkout and local-only evidence requirements.
 
 ## Full-project response roadmap
 
@@ -145,10 +143,8 @@ The planned response adapter applies scoped gateway policy, verifies both blocke
 
 ## Run locally
 
-Use the [lab guide](MODULE1_LAB_GUIDE.md) to prepare GNS3 and build **iomt-hospital:2**. Importing a topology does not supply its Docker image. For the Modules 1–4 setup below, use the module-4 branch in a separate checkout first:
+Use the [lab guide](MODULE1_LAB_GUIDE.md) to prepare GNS3 and build **iomt-hospital:2**. Importing a topology does not supply its Docker image. From the repository root:
 
-    git clone --branch module-4 https://github.com/ibrahim-khan12/HIOT--Guard.git iomt-guard
-    cd iomt-guard
     python -m venv .venv
     .\.venv\Scripts\python.exe -m pip install -r requirements-module2.txt -r "Module 4/requirements-module4.txt"
 
@@ -158,18 +154,18 @@ Use the [lab guide](MODULE1_LAB_GUIDE.md) to prepare GNS3 and build **iomt-hospi
 | Module 2 | <code>run-module2.cmd</code> | Pinned sensor setup; Module 1 captures for live operation. |
 | Module 3 | <code>Module 3/run-module3.cmd</code> | Module 2 service or explicit offline inventory import. |
 | Module 4 | Integrated assessment in Module 3; <code>python -m module4 --help</code> | Recorded evidence and trusted local artifacts for experiments. |
-| Module 5 | Commands in REPLAY.md (local Module 5 document) | Local Module 5 files, PCAP/TShark and explicit configuration. |
+| Module 5 | Commands in [REPLAY.md](<Module 5/REPLAY.md>) | Local Module 5 files, PCAP/TShark and explicit configuration. |
 
 Use the VM's actual private address. Set up/authenticate the sensor through the Module 2 guide. A fresh checkout contains source, not populated inventory, saved captures or trained models.
 
 ## Evaluation and evidence
 
-- [Requirements, tests, results and limitations](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/EVALUATION_TRACEABILITY.md)
-- [Connected GNS3 Modules 1–4 demo](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/EVALUATION_DEMO.md)
-- [30 November 2026 rehearsal](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/EVALUATION_REHEARSAL_20261130.md)
-- [Module 2 sustained-health follow-up](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/MODULE2_SUSTAINED_FOLLOWUP.md)
-- [Module 4 final results](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%204/docs/FINAL_EVALUATION_RESULTS.md)
-- Module 5 replay and scoring contract (local Module 5 document)
+- [Requirements, tests, results and limitations](EVALUATION_TRACEABILITY.md)
+- [Connected GNS3 Modules 1–4 demo](EVALUATION_DEMO.md)
+- [30 November 2026 rehearsal](EVALUATION_REHEARSAL_20261130.md)
+- [Module 2 sustained-health follow-up](MODULE2_SUSTAINED_FOLLOWUP.md)
+- [Module 4 final results](<Module 4/docs/FINAL_EVALUATION_RESULTS.md>)
+- [Module 5 replay and scoring contract](<Module 5/REPLAY.md>)
 
 The Modules 1–4 revision **9d70772** passed [hosted Python and browser checks](https://github.com/ibrahim-khan12/HIOT--Guard/actions/runs/46481615950). This is not Module 5 acceptance.
 

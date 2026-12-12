@@ -5,10 +5,10 @@ For the current full-project overview and module status, see [README.md](README.
 
 The guide documents the Module 1 GNS3 traffic testbed. The current FYP
 milestone also has Module 2 passive monitoring, Module 3 asset discovery and
-Module 4 lab device classification. Read [evaluation traceability](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/EVALUATION_TRACEABILITY.md)
+Module 4 lab device classification. Read [evaluation traceability](EVALUATION_TRACEABILITY.md)
 for the proposal's functional requirements and open scope decisions, the
-[connected demo guide](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/EVALUATION_DEMO.md) for a fresh-traffic presentation, and
-the [30 November rehearsal](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/EVALUATION_REHEARSAL_20261130.md) for measured results.
+[connected demo guide](EVALUATION_DEMO.md) for a fresh-traffic presentation, and
+the [30 November rehearsal](EVALUATION_REHEARSAL_20261130.md) for measured results.
 The old lab detection/iptables controls below are feasibility work; the current
 Module 5 detector and final response pipeline are not established by them.
 
@@ -182,7 +182,7 @@ persistent, evidence-backed inventory at `http://127.0.0.1:8879/`.
 Run `"Module 3\run-module3.cmd"` when Module 2 is already available, or use an explicit offline
 import followed by `python -m module3 serve --offline`. This does not start GNS3.
 The implementation, UI, tests, evaluation tools and documentation are organized in
-the [Module 3 folder](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%203/README.md). The root `module3` package is only a
+the [Module 3 folder](<Module 3/README.md>). The root `module3` package is only a
 compatibility entry point for the existing command.
-See the [architecture and commands](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%203/docs/MODULE3.md) and
-[measured evaluation](https://github.com/ibrahim-khan12/HIOT--Guard/blob/module-4/Module%203/docs/MODULE3_EVALUATION.md).
+See the [architecture and commands](<Module 3/docs/MODULE3.md>) and
+[measured evaluation](<Module 3/docs/MODULE3_EVALUATION.md>).

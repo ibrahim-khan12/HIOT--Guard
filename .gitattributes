@@ -1,0 +1,4 @@
+# Preserve exact source bytes referenced by the external evaluation freeze.
+"Module 5/dashboard.py" -text
+"Module 5/replay.py" -text
+"Module 5/evaluate_core.py" -text

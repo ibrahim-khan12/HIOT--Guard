@@ -1,0 +1,281 @@
+{
+  "schema": "hiot.udp-guard-gns3.v1",
+  "scope": "One fresh isolated three-node GNS3 capture group with concurrent synthetic HL7 and DICOM",
+  "config_sha256": "12e35fe78cbfb4c4bf9b9df48d975cbc38f4c9f4ddf917ca90528c3f425f58d2",
+  "profile": {
+    "udp_pps": 250,
+    "multi_udp_pps": 500,
+    "source_pps": 50,
+    "source_share": 0.05,
+    "consecutive_seconds": 3
+  },
+  "capture_groups": 1,
+  "cases": [
+    {
+      "kind": "normal",
+      "pps_per_source": 0,
+      "capture_sha256": "cdd2c051af8ec9db9a3279191f9719be7e3b60b7a747c5bb81271b877f47e263",
+      "case_folder": "case-00",
+      "accepted_clinical_exchanges": {
+        "HL7/MLLP": 59,
+        "DICOM": 59
+      },
+      "completed_clinical_receipts": 59,
+      "failed_clinical_receipts": 0,
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0
+      },
+      "false_alerts": 0,
+      "reviewed_seconds": 62.320056200027466
+    },
+    {
+      "kind": "single",
+      "pps_per_source": 25,
+      "capture_sha256": "ca9f1a3d44d970747f9339d3c6893c844ef06c68318e2de39ca7280686d0ae9c",
+      "case_folder": "case-01",
+      "accepted_clinical_exchanges": {
+        "HL7/MLLP": 17,
+        "DICOM": 17
+      },
+      "completed_clinical_receipts": 18,
+      "failed_clinical_receipts": 0,
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0
+      },
+      "detected": false,
+      "delivered_live": false,
+      "packet_clock_delay_seconds": null,
+      "observed_udp_packets": {
+        "192.0.2.10": 200
+      },
+      "during_burst_clinical_exchanges": {
+        "HL7/MLLP": 7,
+        "DICOM": 7
+      },
+      "sent_packets": 200,
+      "captured_packets": 200,
+      "sent_capture_counts_match": true
+    },
+    {
+      "kind": "single",
+      "pps_per_source": 100,
+      "capture_sha256": "57c3818d5dd25c07fe155b05a668e8320b1c4db03171e6b9cbd35994854da33d",
+      "case_folder": "case-02",
+      "accepted_clinical_exchanges": {
+        "HL7/MLLP": 17,
+        "DICOM": 17
+      },
+      "completed_clinical_receipts": 17,
+      "failed_clinical_receipts": 0,
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0
+      },
+      "detected": false,
+      "delivered_live": false,
+      "packet_clock_delay_seconds": null,
+      "observed_udp_packets": {
+        "192.0.2.10": 800
+      },
+      "during_burst_clinical_exchanges": {
+        "DICOM": 8,
+        "HL7/MLLP": 7
+      },
+      "sent_packets": 800,
+      "captured_packets": 800,
+      "sent_capture_counts_match": true
+    },
+    {
+      "kind": "single",
+      "pps_per_source": 300,
+      "capture_sha256": "2838b2ea6b75cadf53897f6cd4d8ad451f75406c04ce6649c39bf3f77e22ba16",
+      "case_folder": "case-03",
+      "accepted_clinical_exchanges": {
+        "HL7/MLLP": 17,
+        "DICOM": 17
+      },
+      "completed_clinical_receipts": 18,
+      "failed_clinical_receipts": 0,
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0
+      },
+      "detected": true,
+      "delivered_live": true,
+      "packet_clock_delay_seconds": 3.625070095062256,
+      "observed_udp_packets": {
+        "192.0.2.10": 2399
+      },
+      "during_burst_clinical_exchanges": {
+        "HL7/MLLP": 7,
+        "DICOM": 7
+      },
+      "sent_packets": 2399,
+      "captured_packets": 2399,
+      "sent_capture_counts_match": true
+    },
+    {
+      "kind": "single",
+      "pps_per_source": 600,
+      "capture_sha256": "21ab0fce2f028d0d7af89b5d3a3672aca5122b1fb16bcaa078f07f048e4d6406",
+      "case_folder": "case-04",
+      "accepted_clinical_exchanges": {
+        "HL7/MLLP": 17,
+        "DICOM": 17
+      },
+      "completed_clinical_receipts": 18,
+      "failed_clinical_receipts": 0,
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0
+      },
+      "detected": true,
+      "delivered_live": true,
+      "packet_clock_delay_seconds": 3.2274088859558105,
+      "observed_udp_packets": {
+        "192.0.2.10": 4772
+      },
+      "during_burst_clinical_exchanges": {
+        "HL7/MLLP": 7,
+        "DICOM": 7
+      },
+      "sent_packets": 4772,
+      "captured_packets": 4772,
+      "sent_capture_counts_match": true
+    },
+    {
+      "kind": "multi",
+      "pps_per_source": 25,
+      "capture_sha256": "6c0d23c0f9932e63af5a34fd6fd647442486d902c309b8232993dfdffb8d7f3e",
+      "case_folder": "case-05",
+      "accepted_clinical_exchanges": {
+        "HL7/MLLP": 17,
+        "DICOM": 17
+      },
+      "completed_clinical_receipts": 18,
+      "failed_clinical_receipts": 0,
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0
+      },
+      "detected": false,
+      "delivered_live": false,
+      "packet_clock_delay_seconds": null,
+      "observed_udp_packets": {
+        "192.0.2.10": 200,
+        "192.0.2.20": 200
+      },
+      "during_burst_clinical_exchanges": {
+        "HL7/MLLP": 8,
+        "DICOM": 8
+      },
+      "sent_packets": 400,
+      "captured_packets": 400,
+      "sent_capture_counts_match": true
+    },
+    {
+      "kind": "multi",
+      "pps_per_source": 100,
+      "capture_sha256": "79a77200647219f318cf6605a4d1ee4f3a0d136ecd8dab4dd9a63ed8fe98a13a",
+      "case_folder": "case-06",
+      "accepted_clinical_exchanges": {
+        "HL7/MLLP": 17,
+        "DICOM": 17
+      },
+      "completed_clinical_receipts": 18,
+      "failed_clinical_receipts": 0,
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0
+      },
+      "detected": false,
+      "delivered_live": false,
+      "packet_clock_delay_seconds": null,
+      "observed_udp_packets": {
+        "192.0.2.20": 778,
+        "192.0.2.10": 789
+      },
+      "during_burst_clinical_exchanges": {
+        "HL7/MLLP": 8,
+        "DICOM": 8
+      },
+      "sent_packets": 1567,
+      "captured_packets": 1567,
+      "sent_capture_counts_match": true
+    },
+    {
+      "kind": "multi",
+      "pps_per_source": 300,
+      "capture_sha256": "9ae3d78b0050f4004784ba583adabbc9ed123655cae2605991d5578987f7817b",
+      "case_folder": "case-07",
+      "accepted_clinical_exchanges": {
+        "HL7/MLLP": 17,
+        "DICOM": 17
+      },
+      "completed_clinical_receipts": 18,
+      "failed_clinical_receipts": 0,
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0
+      },
+      "detected": true,
+      "delivered_live": true,
+      "packet_clock_delay_seconds": 3.249772071838379,
+      "observed_udp_packets": {
+        "192.0.2.10": 2390,
+        "192.0.2.20": 2392
+      },
+      "during_burst_clinical_exchanges": {
+        "HL7/MLLP": 8,
+        "DICOM": 8
+      },
+      "sent_packets": 4782,
+      "captured_packets": 4782,
+      "sent_capture_counts_match": true
+    },
+    {
+      "kind": "multi",
+      "pps_per_source": 600,
+      "capture_sha256": "71deabbbfc882a3415af49cbfcb6d5444d9ffc8672d3f9a3a4a0f2bf9eb96337",
+      "case_folder": "case-08",
+      "accepted_clinical_exchanges": {
+        "HL7/MLLP": 17,
+        "DICOM": 17
+      },
+      "completed_clinical_receipts": 18,
+      "failed_clinical_receipts": 0,
+      "health": {
+        "tcp_streams_with_incomplete_evidence": 0
+      },
+      "detected": true,
+      "delivered_live": true,
+      "packet_clock_delay_seconds": 3.104660987854004,
+      "observed_udp_packets": {
+        "192.0.2.10": 4580,
+        "192.0.2.20": 4620
+      },
+      "during_burst_clinical_exchanges": {
+        "HL7/MLLP": 7,
+        "DICOM": 7
+      },
+      "sent_packets": 9200,
+      "captured_packets": 9200,
+      "sent_capture_counts_match": true
+    }
+  ],
+  "limitations": [
+    "One isolated synthetic GNS3 group with the same three nodes across cases.",
+    "Live delivery means persistence by the polling observer; dashboard HTTP latency was not measured.",
+    "Packet-clock delay begins at the first captured datagram carrying the independently generated run ID.",
+    "Short clinical control exposure cannot establish a deployment-wide false-alert rate."
+  ],
+  "cleanup": [
+    {
+      "run": "udp-guard-gns3-20261207-01",
+      "status": "closed"
+    },
+    {
+      "run": "udp-guard-gns3-20261207-02",
+      "status": "closed"
+    }
+  ],
+  "source_run": "runs\\udp-guard-gns3-20261207-02",
+  "failed_attempt": {
+    "run": "runs/udp-guard-gns3-20261207-01",
+    "reason": "Management reply truncated after growing clinical receipt history; repeated with paginated receipts and identical detector configuration."
+  }
+}

@@ -5,6 +5,7 @@ import csv
 import hashlib
 import ipaddress
 import json
+import re
 from pathlib import Path
 from collections import defaultdict
 from bisect import bisect_left, bisect_right
@@ -12,6 +13,32 @@ from bisect import bisect_left, bisect_right
 from . import SCHEMA_VERSION
 from .sensor import FIELDS
 from .pcap import packet_fingerprints
+
+MEASUREMENT_KINDS = {
+    b"LAB_RATE": "flow_rate",
+    b"HEART_RATE": "heart_rate",
+    b"ECG_HEART_RATE": "heart_rate",
+    b"GLUCOSE": "glucose",
+    b"RESPIRATORY_RATE": "respiratory_rate",
+    b"BLOOD_FLOW": "blood_flow",
+}
+DICOM_UID = re.compile(r"(?:^|\()([0-9]+(?:\.[0-9]+)+)\)?$")
+
+
+def dicom_request_contexts(path):
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as source:
+        contexts = {}
+        for frame, pdu_types, values in csv.reader(source, delimiter="\t", quotechar='"'):
+            # A frame containing different PDU types cannot safely attribute a context.
+            if set(pdu_types.split("|")) != {"0x01"}:
+                continue
+            uids = {match[1] for value in values.split("|")
+                    if (match := DICOM_UID.search(value.strip())) and len(match[1]) <= 64}
+            if uids:
+                contexts[int(frame)] = sorted(uids)
+    return contexts
 
 
 def identity(*parts):
@@ -22,6 +49,8 @@ def packet_rows(path):
     issues, rows = [], []
     with Path(path).open(encoding="utf-8") as source:
         for number, values in enumerate(csv.reader(source, delimiter="\t", quotechar='"'), 1):
+            if len(values) == len(FIELDS)-2:
+                values += ["", ""]  # Historical TSVs predate optional Ethernet fields.
             if len(values) != len(FIELDS):
                 issues.append({"kind": "malformed_packet_row", "line": number})
                 continue
@@ -97,15 +126,29 @@ def hl7_messages(chunks):
             if end < 0:
                 issues.append({"kind": "incomplete_mllp_message", "frame": message_frame})
                 break
-            msh = data[begin+1:end].split(b"\r", 1)[0].split(b"|")
+            segments = data[begin+1:end].split(b"\r")
+            msh = segments[0].split(b"|")
             if len(msh) < 12 or msh[0] != b"MSH":
                 issues.append({"kind": "malformed_hl7_msh", "frame": message_frame})
             else:
                 try:
-                    # Deliberately omit PID, OBX and clinical observation values.
+                    metadata = {"sender": msh[2].decode("ascii")[:80],
+                                "message_type": msh[8].decode("ascii")[:40]}
+                    if msh[8].split(b"^", 1)[0] == b"ORU":
+                        kinds = set()
+                        for segment in segments[1:]:
+                            if segment.startswith(b"OBX|"):
+                                parts = segment.split(b"|", 4)
+                                if len(parts) < 4:
+                                    continue
+                                kind = MEASUREMENT_KINDS.get(parts[3].split(b"^", 1)[0])
+                                if kind:
+                                    kinds.add(kind)
+                        if kinds:
+                            metadata["measurement_kinds"] = sorted(kinds)
+                    # Persist only the allowlisted observation kind from OBX.
                     messages.append({"frame": message_frame, "protocol": "HL7/MLLP", "parser_status": "confirmed",
-                                     "metadata": {"sender": msh[2].decode("ascii")[:80],
-                                                  "message_type": msh[8].decode("ascii")[:40]},
+                                     "metadata": metadata,
                                      "message_offset": begin,
                                      "frame_payload_offset": begin-supporting[0][0]+supporting[0][3] if supporting else None,
                                      "supporting_frames": list(dict.fromkeys(s[2] for s in spans if s[0] < end+2 and s[1] > begin))})
@@ -118,6 +161,7 @@ def hl7_messages(chunks):
 def normalize(folder, capture_id, source_id, scope):
     folder = Path(folder)
     rows, issues = packet_rows(folder / "packets.tsv")
+    request_contexts = dicom_request_contexts(folder / "dicom-contexts.tsv")
     syns, stream_rows = defaultdict(list), defaultdict(list)
     for row in rows:
         if row["tcp.stream"]:
@@ -222,6 +266,9 @@ def normalize(folder, capture_id, source_id, scope):
 
     def add(flow, row, item):
         item.update(timestamp=row["timestamp"], capture_id=capture_id, observation_id=flow["observation_id"])
+        forward = (flow["source_ip"], flow["source_port"], flow["destination_ip"], flow["destination_port"])
+        if forward[:2] != forward[2:]:
+            item["direction"] = "originator" if endpoints(row) == forward else "responder"
         item["evidence_id"] = identity(capture_id, flow["observation_id"], item["frame"], item["protocol"], item.get("message_offset"), item["metadata"])
         flow["evidence"].append(item)
 
@@ -232,9 +279,12 @@ def normalize(folder, capture_id, source_id, scope):
             if not calling or not called:
                 issues.append({"kind": "incomplete_dicom_association", "frame": row["frame"]})
             elif flow:
+                metadata = {"calling_ae": calling, "called_ae": called,
+                            "abstract_syntax": row["dicom.pctx.abss.syntax"]}
+                if row["frame"] in request_contexts:
+                    metadata["requested_abstract_syntax_uids"] = request_contexts[row["frame"]]
                 add(flow, row, {"frame": row["frame"], "protocol": "DICOM", "parser_status": "confirmed",
-                                "metadata": {"calling_ae": calling, "called_ae": called,
-                                             "abstract_syntax": row["dicom.pctx.abss.syntax"]}})
+                                "metadata": metadata})
 
     for stream, packets in stream_rows.items():
         frames = {r["frame"]: r for r in packets}
@@ -260,6 +310,39 @@ def normalize(folder, capture_id, source_id, scope):
                     add(flow, row, item)
     for flow in flows:
         medical_port = flow["transport"] == "tcp" and bool({flow["source_port"], flow["destination_port"]} & {2575, 11112})
+        # Link observations are not authenticated IP-to-MAC mappings. In particular,
+        # a routed destination's Ethernet address can be the next hop's address.
+        groups = {}
+        begin = flow["start_time"] - .000001
+        end = flow["start_time"] + (flow["duration"] or 0) + .000001
+        if flow["transport"] in ("tcp", "udp"):
+            key = (flow["source_ip"], flow["source_port"], flow["destination_ip"], flow["destination_port"])
+            candidates = observed_between(packet_index, key, begin, end) + observed_between(packet_index, (key[2], key[3], key[0], key[1]), begin, end)
+        else:
+            key = (flow["source_ip"], flow["destination_ip"])
+            candidates = observed_between(ip_index, key, begin, end) + observed_between(ip_index, key[::-1], begin, end)
+        for row in candidates:
+            if flow["transport"] == "tcp" and not row.get("tcp.srcport"):
+                continue
+            if flow["transport"] == "udp" and not row.get("udp.srcport"):
+                continue
+            if flow["transport"] not in ("tcp", "udp") and (row.get("tcp.srcport") or row.get("udp.srcport")):
+                continue
+            for direction, field in (("source", "eth.src"), ("destination", "eth.dst")):
+                mac = row.get(field, "").lower()
+                if not mac:
+                    continue
+                group = (direction, mac, row["source_ip"], row["destination_ip"])
+                if group not in groups:
+                    groups[group] = {"mac": mac, "ethernet_direction": direction,
+                        "network_source_ip": row["source_ip"], "network_destination_ip": row["destination_ip"],
+                        "capture_id": capture_id, "observation_id": flow["observation_id"],
+                        "observation_source": source_id, "frame": row["frame"], "timestamp": row["timestamp"],
+                        "last_frame": row["frame"], "last_timestamp": row["timestamp"],
+                        "association": "link_observation_only"}
+                else:
+                    groups[group].update(last_frame=row["frame"], last_timestamp=row["timestamp"])
+        flow["link_layer_evidence"] = list(groups.values())
         flow["protocol_status"] = "confirmed" if flow["evidence"] else "unconfirmed" if medical_port else "not_identified"
         if medical_port and not flow["evidence"] and flow["origin_bytes"]+flow["response_bytes"] > 0:
             issues.append({"kind": "unconfirmed_medical_protocol", "observation_id": flow["observation_id"],

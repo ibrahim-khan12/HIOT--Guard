@@ -1,0 +1,519 @@
+{
+  "dataset": "CICIoMT2024",
+  "split": "Wi-Fi/MQTT attacks dataset, test PCAPs",
+  "recordings": [
+    {
+      "capture": {
+        "file": "Benign_test.pcap",
+        "sha256": "711da100d96633d18d3d94aec074026bde88a3773e27b291ec81960c0b4aa99a",
+        "bytes": 98059593,
+        "frames": 377536,
+        "first_epoch_ns": 1694694254461693000,
+        "last_epoch_ns": 1694708460253298000,
+        "span_seconds": 14205.791605,
+        "backward_steps": 15,
+        "truncated_frames": 0,
+        "duplicate_frames": 3
+      },
+      "label": "benign",
+      "exposure": [
+        {
+          "vlan": "",
+          "lo": 1694694254461693000,
+          "hi": 1694708460253298000,
+          "occupied_seconds": 14207,
+          "truncated_seconds": 0,
+          "partial_occupied_seconds": 2,
+          "usable_seconds": 14205,
+          "complete_empty_seconds": 0
+        }
+      ],
+      "usable_seconds": 14205,
+      "grouped": {
+        "udp": 16,
+        "multi_udp": 18
+      },
+      "opening_target_sources": [],
+      "decision_counts": [
+        {
+          "kind": "multi_udp",
+          "bins": 11676,
+          "crossings": 29
+        },
+        {
+          "kind": "udp",
+          "bins": 14257,
+          "crossings": 717
+        }
+      ],
+      "delay_seconds": null,
+      "occupied_udp_flow_bins": 14261,
+      "retained_udp_packets": 58869,
+      "alert_target_counts": [
+        {
+          "rule": "Abnormal UDP burst",
+          "target": "192.168.137.210",
+          "groups": 15
+        },
+        {
+          "rule": "Abnormal UDP burst",
+          "target": "192.168.137.234",
+          "groups": 1
+        },
+        {
+          "rule": "Multi-source UDP burst",
+          "target": "192.168.137.210",
+          "groups": 11
+        },
+        {
+          "rule": "Multi-source UDP burst",
+          "target": "192.168.137.234",
+          "groups": 7
+        }
+      ],
+      "excluded_udp_vlan_seconds": 2,
+      "usable_half_open_epoch_intervals": [
+        [
+          1694694255,
+          1694708460
+        ]
+      ],
+      "reviewed_capture_hours": 3.9458333333333333,
+      "grouped_false_alerts_per_reviewed_hour": {
+        "udp": 4.054910242872228,
+        "multi_udp": 4.561774023231257
+      },
+      "combined_false_alerts_per_reviewed_hour": 8.616684266103485,
+      "expected_behavior_detected": false,
+      "observed_udp_sources": 71,
+      "observed_udp_targets": 17
+    },
+    {
+      "capture": {
+        "file": "TCP_IP-DoS-UDP_test.pcap",
+        "sha256": "fc3067ac229c9a1f11a22efb528b4aaa6c1781fc6424cdd15f1d5dbbea6a5948",
+        "bytes": 1049509322,
+        "frames": 13749514,
+        "first_epoch_ns": 1693577745895090000,
+        "last_epoch_ns": 1693583640309201000,
+        "span_seconds": 5894.414111,
+        "backward_steps": 329,
+        "truncated_frames": 0,
+        "duplicate_frames": 9
+      },
+      "label": "single-source UDP DoS",
+      "exposure": [
+        {
+          "vlan": "",
+          "lo": 1693577745895090000,
+          "hi": 1693583640309201000,
+          "occupied_seconds": 679,
+          "truncated_seconds": 0,
+          "partial_occupied_seconds": 2,
+          "usable_seconds": 677,
+          "complete_empty_seconds": 5217
+        }
+      ],
+      "usable_seconds": 677,
+      "grouped": {
+        "udp": 2,
+        "multi_udp": 1
+      },
+      "opening_target_sources": [
+        {
+          "src": "192.168.137.48",
+          "dst": "192.168.137.250",
+          "n": 2321
+        }
+      ],
+      "decision_counts": [
+        {
+          "kind": "multi_udp",
+          "bins": 2138,
+          "crossings": 117
+        },
+        {
+          "kind": "udp",
+          "bins": 2641,
+          "crossings": 620
+        }
+      ],
+      "delay_seconds": null,
+      "occupied_udp_flow_bins": 2642,
+      "retained_udp_packets": 13728450,
+      "alert_target_counts": [
+        {
+          "rule": "Abnormal UDP burst",
+          "target": "192.168.137.250",
+          "groups": 1
+        },
+        {
+          "rule": "Abnormal UDP burst",
+          "target": "192.168.137.82",
+          "groups": 1
+        },
+        {
+          "rule": "Multi-source UDP burst",
+          "target": "192.168.137.82",
+          "groups": 1
+        }
+      ],
+      "excluded_udp_vlan_seconds": 1,
+      "usable_half_open_epoch_intervals": [
+        [
+          1693577746,
+          1693577763
+        ],
+        [
+          1693582980,
+          1693583640
+        ]
+      ],
+      "expected_behavior_detected": true,
+      "first_crossings_at_reviewed_target": {
+        "udp": {
+          "epoch": 1693577747,
+          "vlan": "",
+          "target": "192.168.137.250",
+          "score": 22182,
+          "trigger_second_source_counts": {
+            "192.168.137.48": 22194
+          }
+        }
+      },
+      "first_multi_source_overlap": {
+        "epoch": 1693583061,
+        "target": "192.168.137.82",
+        "vlan": "",
+        "sources": [
+          {
+            "address": "192.168.137.1",
+            "datagrams": 1,
+            "original_frame": 1862886
+          },
+          {
+            "address": "192.168.137.48",
+            "datagrams": 22502,
+            "original_frame": 1858592
+          }
+        ],
+        "sample_packets": [
+          {
+            "frame.number": "1858592",
+            "frame.time_epoch": "1693583060.000621000",
+            "ip.src": "192.168.137.48",
+            "ip.dst": "192.168.137.82",
+            "udp.srcport": "33065",
+            "udp.dstport": "29613",
+            "frame.protocols": "eth:ethertype:ip:udp:data"
+          },
+          {
+            "frame.number": "1862886",
+            "frame.time_epoch": "1693583060.184460000",
+            "ip.src": "192.168.137.1",
+            "ip.dst": "192.168.137.82",
+            "udp.srcport": "53",
+            "udp.dstport": "60065",
+            "frame.protocols": "eth:ethertype:ip:udp:dns"
+          }
+        ]
+      },
+      "observed_udp_sources": 26,
+      "observed_udp_targets": 24
+    },
+    {
+      "capture": {
+        "file": "TCP_IP-DDoS-UDP1_test.pcap",
+        "sha256": "f98573546ba6fa7d2004b6fad3530888f14f15f31136e4e155c79bb2a87fcf98",
+        "bytes": 1576000024,
+        "frames": 20557509,
+        "first_epoch_ns": 1693937349443722000,
+        "last_epoch_ns": 1693937923616378000,
+        "span_seconds": 574.172656,
+        "backward_steps": 2982,
+        "truncated_frames": 0,
+        "duplicate_frames": 0
+      },
+      "label": "multi-source UDP DDoS",
+      "exposure": [
+        {
+          "vlan": "",
+          "lo": 1693937349443722000,
+          "hi": 1693937923616378000,
+          "occupied_seconds": 456,
+          "truncated_seconds": 0,
+          "partial_occupied_seconds": 2,
+          "usable_seconds": 454,
+          "complete_empty_seconds": 119
+        }
+      ],
+      "usable_seconds": 454,
+      "grouped": {
+        "udp": 10,
+        "multi_udp": 19
+      },
+      "opening_target_sources": [
+        {
+          "src": "192.168.137.156",
+          "dst": "192.168.137.250",
+          "n": 11194
+        },
+        {
+          "src": "192.168.137.212",
+          "dst": "192.168.137.250",
+          "n": 11156
+        },
+        {
+          "src": "192.168.137.37",
+          "dst": "192.168.137.250",
+          "n": 4215
+        },
+        {
+          "src": "192.168.137.48",
+          "dst": "192.168.137.250",
+          "n": 10504
+        }
+      ],
+      "decision_counts": [
+        {
+          "kind": "multi_udp",
+          "bins": 867,
+          "crossings": 373
+        },
+        {
+          "kind": "udp",
+          "bins": 1938,
+          "crossings": 1375
+        }
+      ],
+      "delay_seconds": null,
+      "occupied_udp_flow_bins": 1944,
+      "retained_udp_packets": 20530622,
+      "alert_target_counts": [
+        {
+          "rule": "Abnormal UDP burst",
+          "target": "192.168.137.105",
+          "groups": 5
+        },
+        {
+          "rule": "Abnormal UDP burst",
+          "target": "192.168.137.250",
+          "groups": 4
+        },
+        {
+          "rule": "Abnormal UDP burst",
+          "target": "192.168.137.216",
+          "groups": 1
+        },
+        {
+          "rule": "Multi-source UDP burst",
+          "target": "192.168.137.105",
+          "groups": 15
+        },
+        {
+          "rule": "Multi-source UDP burst",
+          "target": "192.168.137.250",
+          "groups": 4
+        }
+      ],
+      "excluded_udp_vlan_seconds": 2,
+      "usable_half_open_epoch_intervals": [
+        [
+          1693937350,
+          1693937581
+        ],
+        [
+          1693937700,
+          1693937923
+        ]
+      ],
+      "expected_behavior_detected": true,
+      "first_crossings_at_reviewed_target": {
+        "udp": {
+          "epoch": 1693937351,
+          "vlan": "",
+          "target": "192.168.137.250",
+          "score": 19496,
+          "trigger_second_source_counts": {
+            "192.168.137.156": 19508
+          }
+        },
+        "multi_udp": {
+          "epoch": 1693937351,
+          "vlan": "",
+          "target": "192.168.137.250",
+          "score": 63958,
+          "trigger_second_source_counts": {
+            "192.168.137.156": 19508,
+            "192.168.137.212": 21140,
+            "192.168.137.37": 5793,
+            "192.168.137.48": 17540,
+            "8.8.8.8": 1
+          }
+        }
+      },
+      "observed_udp_sources": 21,
+      "observed_udp_targets": 12
+    }
+  ],
+  "config_sha256": "671bd678fd14ad372d9a32d91410303ddd1335ea4c5fa6d51156805f45d66069",
+  "method": "core-replay-3",
+  "unit": "original recording",
+  "equivalence": [
+    {
+      "file": "prefix-Benign_test.pcap",
+      "original_frames": 30000,
+      "capture_sha256": "b667dd9e2933bc001587b14a8d84a8e169070436035d2ee02bb1d8f9d3f23566",
+      "timestamp_reversals": 0,
+      "duplicate_frames": 0,
+      "identical_bins": 4,
+      "identical_events": 0,
+      "identical_grouped": {
+        "udp": 0,
+        "multi_udp": 0
+      },
+      "standalone_chunk_frames": 20000,
+      "opening_target_sources": []
+    },
+    {
+      "file": "prefix-TCP_IP-DoS-UDP_test.pcap",
+      "original_frames": 90000,
+      "capture_sha256": "2b94e46fc5917b36b7824b5e27bcc881da2a12a7bbc9cdfa30944c61602ad5fe",
+      "timestamp_reversals": 0,
+      "duplicate_frames": 0,
+      "identical_bins": 31,
+      "identical_events": 4,
+      "identical_grouped": {
+        "udp": 1,
+        "multi_udp": 0
+      },
+      "standalone_chunk_frames": 20000,
+      "opening_target_sources": [
+        {
+          "src": "192.168.137.48",
+          "dst": "192.168.137.250",
+          "n": 2321
+        }
+      ]
+    },
+    {
+      "file": "prefix-TCP_IP-DDoS-UDP1_test.pcap",
+      "original_frames": 200000,
+      "capture_sha256": "1d7063818137d6d9f8896365bd2fdb2658208955dbd239f5306c39f1bad90558",
+      "timestamp_reversals": 36,
+      "duplicate_frames": 0,
+      "identical_bins": 13,
+      "identical_events": 10,
+      "identical_grouped": {
+        "udp": 4,
+        "multi_udp": 2
+      },
+      "standalone_chunk_frames": 20000,
+      "opening_target_sources": [
+        {
+          "src": "192.168.137.156",
+          "dst": "192.168.137.250",
+          "n": 11194
+        },
+        {
+          "src": "192.168.137.212",
+          "dst": "192.168.137.250",
+          "n": 11156
+        },
+        {
+          "src": "192.168.137.37",
+          "dst": "192.168.137.250",
+          "n": 4215
+        },
+        {
+          "src": "192.168.137.48",
+          "dst": "192.168.137.250",
+          "n": 10504
+        }
+      ]
+    },
+    {
+      "file": "vlan-boundary.pcap",
+      "original_frames": 811,
+      "capture_sha256": "0cfb75fba6bb7051c55e2019d628d30f95e29aeca7c6a490a5190aa8d435379c",
+      "timestamp_reversals": 4,
+      "duplicate_frames": 2,
+      "identical_bins": 45,
+      "identical_events": 21,
+      "identical_grouped": {
+        "udp": 8,
+        "multi_udp": 4
+      },
+      "standalone_chunk_frames": 100,
+      "opening_target_sources": []
+    }
+  ],
+  "benign_review": {
+    "file": "Benign_test.pcap",
+    "sha256": "711da100d96633d18d3d94aec074026bde88a3773e27b291ec81960c0b4aa99a",
+    "frames": 377536,
+    "reviewed_seconds": 14205,
+    "reviewed_half_open_epoch_intervals": [
+      [
+        1694694255,
+        1694708460
+      ]
+    ],
+    "protocol_frames": {
+      "eth": 377536,
+      "ethertype": 377529,
+      "ip": 369315,
+      "tcp": 311773,
+      "mqtt": 131736,
+      "udp": 58876,
+      "data": 45733,
+      "quic": 7613,
+      "arp": 6693,
+      "tls": 6092,
+      "ipv6": 1461,
+      "ssdp": 1446,
+      "dns": 1208,
+      "xml": 976,
+      "dhcp": 925,
+      "dhcpv6": 700,
+      "mdns": 389,
+      "stun": 333,
+      "http": 158,
+      "x509sat": 80
+    },
+    "udp_destination_ports": {
+      "48939": 37012,
+      "6667": 5678,
+      "40730": 5669,
+      "29810": 2820,
+      "1900": 1446,
+      "3702": 976,
+      "67": 922,
+      "547": 700,
+      "5353": 389,
+      "40736": 217,
+      "59429": 165,
+      "53034": 129,
+      "58465": 108,
+      "52155": 85,
+      "49805": 84
+    },
+    "capture_drops": "unknown"
+  },
+  "tshark": "TShark (Wireshark) 4.6.3 (v4.6.3-0-g648f69f3e168).",
+  "full_benign_reference_check": {
+    "file": "Benign_test.pcap",
+    "original_frames": 377536,
+    "capture_sha256": "711da100d96633d18d3d94aec074026bde88a3773e27b291ec81960c0b4aa99a",
+    "timestamp_reversals": 15,
+    "duplicate_frames": 3,
+    "identical_bins": 25933,
+    "identical_events": 746,
+    "identical_grouped": {
+      "udp": 16,
+      "multi_udp": 18
+    },
+    "standalone_chunk_frames": 250000,
+    "opening_target_sources": []
+  }
+}

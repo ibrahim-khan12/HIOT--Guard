@@ -1,0 +1,933 @@
+{
+  "review": "One sample packet per triggering source at each grouped opening; the benign label comes from the publisher.",
+  "openings": [
+    {
+      "alert": 1,
+      "rule": "Abnormal UDP burst",
+      "sources": "142.251.32.106",
+      "target": "192.168.137.210",
+      "first": 1694699856.0,
+      "frames": [
+        148066
+      ]
+    },
+    {
+      "alert": 2,
+      "rule": "Multi-source UDP burst",
+      "sources": "142.251.40.234, 142.251.41.10, 192.168.137.1",
+      "target": "192.168.137.210",
+      "first": 1694699858.0,
+      "frames": [
+        148245,
+        148221,
+        148232
+      ]
+    },
+    {
+      "alert": 3,
+      "rule": "Abnormal UDP burst",
+      "sources": "142.250.80.74",
+      "target": "192.168.137.210",
+      "first": 1694699859.0,
+      "frames": [
+        148291
+      ]
+    },
+    {
+      "alert": 4,
+      "rule": "Multi-source UDP burst",
+      "sources": "142.251.32.110, 192.168.137.1",
+      "target": "192.168.137.210",
+      "first": 1694699869.0,
+      "frames": [
+        148937,
+        148935
+      ]
+    },
+    {
+      "alert": 5,
+      "rule": "Abnormal UDP burst",
+      "sources": "142.251.32.110",
+      "target": "192.168.137.210",
+      "first": 1694699869.0,
+      "frames": [
+        148937
+      ]
+    },
+    {
+      "alert": 6,
+      "rule": "Multi-source UDP burst",
+      "sources": "142.250.80.106, 142.251.32.118, 192.168.137.1",
+      "target": "192.168.137.210",
+      "first": 1694699871.0,
+      "frames": [
+        149101,
+        149156,
+        149098
+      ]
+    },
+    {
+      "alert": 7,
+      "rule": "Abnormal UDP burst",
+      "sources": "142.250.80.106",
+      "target": "192.168.137.210",
+      "first": 1694699871.0,
+      "frames": [
+        149101
+      ]
+    },
+    {
+      "alert": 8,
+      "rule": "Abnormal UDP burst",
+      "sources": "142.251.41.42",
+      "target": "192.168.137.210",
+      "first": 1694703743.0,
+      "frames": [
+        229697
+      ]
+    },
+    {
+      "alert": 9,
+      "rule": "Multi-source UDP burst",
+      "sources": "142.251.41.42, 192.168.137.1",
+      "target": "192.168.137.210",
+      "first": 1694703744.0,
+      "frames": [
+        229792,
+        229805
+      ]
+    },
+    {
+      "alert": 10,
+      "rule": "Abnormal UDP burst",
+      "sources": "142.251.41.42",
+      "target": "192.168.137.210",
+      "first": 1694704076.0,
+      "frames": [
+        237425
+      ]
+    },
+    {
+      "alert": 11,
+      "rule": "Abnormal UDP burst",
+      "sources": "142.251.41.36",
+      "target": "192.168.137.210",
+      "first": 1694704271.0,
+      "frames": [
+        242261
+      ]
+    },
+    {
+      "alert": 12,
+      "rule": "Abnormal UDP burst",
+      "sources": "142.251.41.74",
+      "target": "192.168.137.210",
+      "first": 1694705070.0,
+      "frames": [
+        259167
+      ]
+    },
+    {
+      "alert": 13,
+      "rule": "Multi-source UDP burst",
+      "sources": "142.251.32.74, 142.251.41.74",
+      "target": "192.168.137.210",
+      "first": 1694705074.0,
+      "frames": [
+        259375,
+        259384
+      ]
+    },
+    {
+      "alert": 14,
+      "rule": "Abnormal UDP burst",
+      "sources": "142.251.32.74",
+      "target": "192.168.137.210",
+      "first": 1694705075.0,
+      "frames": [
+        259500
+      ]
+    },
+    {
+      "alert": 15,
+      "rule": "Abnormal UDP burst",
+      "sources": "142.251.41.78",
+      "target": "192.168.137.210",
+      "first": 1694706048.0,
+      "frames": [
+        281126
+      ]
+    },
+    {
+      "alert": 16,
+      "rule": "Abnormal UDP burst",
+      "sources": "74.125.0.10",
+      "target": "192.168.137.210",
+      "first": 1694706055.0,
+      "frames": [
+        281363
+      ]
+    },
+    {
+      "alert": 17,
+      "rule": "Multi-source UDP burst",
+      "sources": "172.217.165.10, 74.125.0.10",
+      "target": "192.168.137.210",
+      "first": 1694706063.0,
+      "frames": [
+        287309,
+        286919
+      ]
+    },
+    {
+      "alert": 18,
+      "rule": "Abnormal UDP burst",
+      "sources": "74.125.0.40",
+      "target": "192.168.137.210",
+      "first": 1694706064.0,
+      "frames": [
+        287342
+      ]
+    },
+    {
+      "alert": 19,
+      "rule": "Multi-source UDP burst",
+      "sources": "172.217.165.10, 173.194.31.72, 192.168.137.1, 74.125.0.40",
+      "target": "192.168.137.210",
+      "first": 1694706065.0,
+      "frames": [
+        287414,
+        287436,
+        287418,
+        287413
+      ]
+    },
+    {
+      "alert": 20,
+      "rule": "Abnormal UDP burst",
+      "sources": "142.251.41.78",
+      "target": "192.168.137.210",
+      "first": 1694706109.0,
+      "frames": [
+        288852
+      ]
+    },
+    {
+      "alert": 21,
+      "rule": "Multi-source UDP burst",
+      "sources": "142.251.41.78, 192.168.137.1",
+      "target": "192.168.137.210",
+      "first": 1694706110.0,
+      "frames": [
+        288928,
+        288932
+      ]
+    },
+    {
+      "alert": 22,
+      "rule": "Multi-source UDP burst",
+      "sources": "142.251.41.74, 142.251.41.78, 192.168.137.1",
+      "target": "192.168.137.210",
+      "first": 1694706112.0,
+      "frames": [
+        289028,
+        289086,
+        289087
+      ]
+    },
+    {
+      "alert": 23,
+      "rule": "Abnormal UDP burst",
+      "sources": "142.251.41.74",
+      "target": "192.168.137.210",
+      "first": 1694706112.0,
+      "frames": [
+        289028
+      ]
+    },
+    {
+      "alert": 24,
+      "rule": "Multi-source UDP burst",
+      "sources": "142.251.40.174, 142.251.41.36, 172.217.165.10, 192.168.137.1, 74.125.0.8",
+      "target": "192.168.137.210",
+      "first": 1694706704.0,
+      "frames": [
+        301839,
+        301825,
+        301829,
+        301828,
+        301884
+      ]
+    },
+    {
+      "alert": 25,
+      "rule": "Multi-source UDP burst",
+      "sources": "142.250.72.110, 74.125.0.42",
+      "target": "192.168.137.210",
+      "first": 1694706706.0,
+      "frames": [
+        302090,
+        302068
+      ]
+    },
+    {
+      "alert": 26,
+      "rule": "Abnormal UDP burst",
+      "sources": "74.125.0.42",
+      "target": "192.168.137.210",
+      "first": 1694706706.0,
+      "frames": [
+        302068
+      ]
+    },
+    {
+      "alert": 27,
+      "rule": "Abnormal UDP burst",
+      "sources": "192.168.137.170",
+      "target": "192.168.137.234",
+      "first": 1694707572.0,
+      "frames": [
+        321319
+      ]
+    },
+    {
+      "alert": 28,
+      "rule": "Multi-source UDP burst",
+      "sources": "192.168.137.1, 192.168.137.170",
+      "target": "192.168.137.234",
+      "first": 1694707607.0,
+      "frames": [
+        323948,
+        323897
+      ]
+    },
+    {
+      "alert": 29,
+      "rule": "Multi-source UDP burst",
+      "sources": "192.168.137.170, 54.172.60.178",
+      "target": "192.168.137.234",
+      "first": 1694707691.0,
+      "frames": [
+        330275,
+        330281
+      ]
+    },
+    {
+      "alert": 30,
+      "rule": "Multi-source UDP burst",
+      "sources": "192.168.137.1, 192.168.137.170",
+      "target": "192.168.137.234",
+      "first": 1694707788.0,
+      "frames": [
+        337916,
+        337910
+      ]
+    },
+    {
+      "alert": 31,
+      "rule": "Multi-source UDP burst",
+      "sources": "192.168.137.170, 54.172.60.178",
+      "target": "192.168.137.234",
+      "first": 1694707811.0,
+      "frames": [
+        339696,
+        339708
+      ]
+    },
+    {
+      "alert": 32,
+      "rule": "Multi-source UDP burst",
+      "sources": "192.168.137.170, 54.172.60.178",
+      "target": "192.168.137.234",
+      "first": 1694708051.0,
+      "frames": [
+        357640,
+        357660
+      ]
+    },
+    {
+      "alert": 33,
+      "rule": "Multi-source UDP burst",
+      "sources": "192.168.137.1, 192.168.137.170",
+      "target": "192.168.137.234",
+      "first": 1694708149.0,
+      "frames": [
+        364880,
+        364873
+      ]
+    },
+    {
+      "alert": 34,
+      "rule": "Multi-source UDP burst",
+      "sources": "192.168.137.170, 54.172.60.178",
+      "target": "192.168.137.234",
+      "first": 1694708171.0,
+      "frames": [
+        366585,
+        366593
+      ]
+    }
+  ],
+  "packets": [
+    {
+      "frame.number": "148066",
+      "ip.src": "142.251.32.106",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "43043",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "148221",
+      "ip.src": "142.251.41.10",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "35914",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "148232",
+      "ip.src": "192.168.137.1",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "53",
+      "udp.dstport": "22118",
+      "frame.protocols": "eth:ethertype:ip:udp:dns"
+    },
+    {
+      "frame.number": "148245",
+      "ip.src": "142.251.40.234",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "33443",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "148291",
+      "ip.src": "142.250.80.74",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "55327",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "148935",
+      "ip.src": "192.168.137.1",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "53",
+      "udp.dstport": "61977",
+      "frame.protocols": "eth:ethertype:ip:udp:dns"
+    },
+    {
+      "frame.number": "148937",
+      "ip.src": "142.251.32.110",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "60028",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "149098",
+      "ip.src": "192.168.137.1",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "53",
+      "udp.dstport": "60717",
+      "frame.protocols": "eth:ethertype:ip:udp:dns"
+    },
+    {
+      "frame.number": "149101",
+      "ip.src": "142.250.80.106",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "52340",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "149156",
+      "ip.src": "142.251.32.118",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "45313",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "229697",
+      "ip.src": "142.251.41.42",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "49857",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "229792",
+      "ip.src": "142.251.41.42",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "41840",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "229805",
+      "ip.src": "192.168.137.1",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "53",
+      "udp.dstport": "52371",
+      "frame.protocols": "eth:ethertype:ip:udp:dns"
+    },
+    {
+      "frame.number": "237425",
+      "ip.src": "142.251.41.42",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "47554",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "242261",
+      "ip.src": "142.251.41.36",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "50322",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "259167",
+      "ip.src": "142.251.41.74",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "54319",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "259375",
+      "ip.src": "142.251.32.74",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "34892",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "259384",
+      "ip.src": "142.251.41.74",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "53034",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "259500",
+      "ip.src": "142.251.32.74",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "59659",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "281126",
+      "ip.src": "142.251.41.78",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "52155",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "281363",
+      "ip.src": "74.125.0.10",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "40730",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "286919",
+      "ip.src": "74.125.0.10",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "40730",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "287309",
+      "ip.src": "172.217.165.10",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "40458",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "287342",
+      "ip.src": "74.125.0.40",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "51640",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "287413",
+      "ip.src": "74.125.0.40",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "51640",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "287414",
+      "ip.src": "172.217.165.10",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "40458",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "287418",
+      "ip.src": "192.168.137.1",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "53",
+      "udp.dstport": "9760",
+      "frame.protocols": "eth:ethertype:ip:udp:dns"
+    },
+    {
+      "frame.number": "287436",
+      "ip.src": "173.194.31.72",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "33799",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "288852",
+      "ip.src": "142.251.41.78",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "59429",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "288928",
+      "ip.src": "142.251.41.78",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "59429",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "288932",
+      "ip.src": "192.168.137.1",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "53",
+      "udp.dstport": "46945",
+      "frame.protocols": "eth:ethertype:ip:udp:dns"
+    },
+    {
+      "frame.number": "289028",
+      "ip.src": "142.251.41.74",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "49805",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "289086",
+      "ip.src": "142.251.41.78",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "59429",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "289087",
+      "ip.src": "192.168.137.1",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "53",
+      "udp.dstport": "42078",
+      "frame.protocols": "eth:ethertype:ip:udp:dns"
+    },
+    {
+      "frame.number": "301825",
+      "ip.src": "142.251.41.36",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "49081",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "301828",
+      "ip.src": "192.168.137.1",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "53",
+      "udp.dstport": "12196",
+      "frame.protocols": "eth:ethertype:ip:udp:dns"
+    },
+    {
+      "frame.number": "301829",
+      "ip.src": "172.217.165.10",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "58602",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "301839",
+      "ip.src": "142.251.40.174",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "48364",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "301884",
+      "ip.src": "74.125.0.8",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "33353",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "302068",
+      "ip.src": "74.125.0.42",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "40736",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "302090",
+      "ip.src": "142.250.72.110",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.210",
+      "ipv6.dst": "",
+      "udp.srcport": "443",
+      "udp.dstport": "51862",
+      "frame.protocols": "eth:ethertype:ip:udp:quic"
+    },
+    {
+      "frame.number": "321319",
+      "ip.src": "192.168.137.170",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "51933",
+      "udp.dstport": "48939",
+      "frame.protocols": "eth:ethertype:ip:udp:dtls"
+    },
+    {
+      "frame.number": "323897",
+      "ip.src": "192.168.137.170",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "51933",
+      "udp.dstport": "48939",
+      "frame.protocols": "eth:ethertype:ip:udp:data"
+    },
+    {
+      "frame.number": "323948",
+      "ip.src": "192.168.137.1",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "53",
+      "udp.dstport": "52551",
+      "frame.protocols": "eth:ethertype:ip:udp:dns"
+    },
+    {
+      "frame.number": "330275",
+      "ip.src": "192.168.137.170",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "51933",
+      "udp.dstport": "48939",
+      "frame.protocols": "eth:ethertype:ip:udp:data"
+    },
+    {
+      "frame.number": "330281",
+      "ip.src": "54.172.60.178",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "3478",
+      "udp.dstport": "50509",
+      "frame.protocols": "eth:ethertype:ip:udp:stun"
+    },
+    {
+      "frame.number": "337910",
+      "ip.src": "192.168.137.170",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "51933",
+      "udp.dstport": "48939",
+      "frame.protocols": "eth:ethertype:ip:udp:data"
+    },
+    {
+      "frame.number": "337916",
+      "ip.src": "192.168.137.1",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "53",
+      "udp.dstport": "59763",
+      "frame.protocols": "eth:ethertype:ip:udp:dns"
+    },
+    {
+      "frame.number": "339696",
+      "ip.src": "192.168.137.170",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "51933",
+      "udp.dstport": "48939",
+      "frame.protocols": "eth:ethertype:ip:udp:data"
+    },
+    {
+      "frame.number": "339708",
+      "ip.src": "54.172.60.178",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "3478",
+      "udp.dstport": "50509",
+      "frame.protocols": "eth:ethertype:ip:udp:stun"
+    },
+    {
+      "frame.number": "357640",
+      "ip.src": "192.168.137.170",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "51933",
+      "udp.dstport": "48939",
+      "frame.protocols": "eth:ethertype:ip:udp:data"
+    },
+    {
+      "frame.number": "357660",
+      "ip.src": "54.172.60.178",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "3478",
+      "udp.dstport": "50509",
+      "frame.protocols": "eth:ethertype:ip:udp:stun"
+    },
+    {
+      "frame.number": "364873",
+      "ip.src": "192.168.137.170",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "51933",
+      "udp.dstport": "48939",
+      "frame.protocols": "eth:ethertype:ip:udp:data"
+    },
+    {
+      "frame.number": "364880",
+      "ip.src": "192.168.137.1",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "53",
+      "udp.dstport": "59308",
+      "frame.protocols": "eth:ethertype:ip:udp:dns"
+    },
+    {
+      "frame.number": "366585",
+      "ip.src": "192.168.137.170",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "51933",
+      "udp.dstport": "48939",
+      "frame.protocols": "eth:ethertype:ip:udp:data"
+    },
+    {
+      "frame.number": "366593",
+      "ip.src": "54.172.60.178",
+      "ipv6.src": "",
+      "ip.dst": "192.168.137.234",
+      "ipv6.dst": "",
+      "udp.srcport": "3478",
+      "udp.dstport": "50509",
+      "frame.protocols": "eth:ethertype:ip:udp:stun"
+    }
+  ]
+}

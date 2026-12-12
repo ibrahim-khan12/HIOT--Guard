@@ -8,6 +8,8 @@ import socketserver
 import subprocess
 import threading
 import time
+import hashlib
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pydicom.dataset import Dataset, FileMetaDataset
 from pydicom.uid import ExplicitVRLittleEndian, generate_uid
@@ -168,6 +170,7 @@ class Agent:
             self.firewall = subprocess.check_output(["iptables", "-nvL", "IOMT_LAB"], text=True)
         with self.lock:
             return {"role": self.role, "ip": self.ip, "running": self.running, "policy": dict(self.policy),
+                    "agent_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                     "counters": dict(self.counters), "receipts": list(self.receipts),
                     "results": list(self.results), "firewall": self.firewall,
                     "command": dict(self.command) if self.command else None}
@@ -330,7 +333,7 @@ class Agent:
                 control_id = f"LAB{time.time_ns()}"
                 with self.connect("ehr", 2575) as sock:
                     message = (f"MSH|^~\\&|{sender}|SYNTHETIC|LAB_EHR|LAB|{time.strftime('%Y%m%d%H%M%S')}||ORU^R01|{control_id}|P|2.5\r"
-                               f"PID|1||LAB_ONLY\rOBR|1|||SYNTHETIC_{observation}\rOBX|1|NM|{observation}||{value}|{units}\r")
+                               f"PID|1||LAB_ONLY\rOBR|1|||SYNTHETIC_{observation}\rOBX|1|NM|{observation}^Measurement^99HIOT||{value}|{units}\r")
                     sock.sendall(b"\x0b" + message.encode("ascii") + b"\x1c\r")
                     response = sock.recv(4096)
                     accepted = f"MSA|AA|{control_id}".encode() in response

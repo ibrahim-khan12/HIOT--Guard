@@ -1,0 +1,260 @@
+{
+  "method": "udp-guard-1",
+  "config_sha256": "12e35fe78cbfb4c4bf9b9df48d975cbc38f4c9f4ddf917ca90528c3f425f58d2",
+  "selection": "125% of development maximum observed source/target PPS, with engineering floors 250/500 PPS; three consecutive seconds; source minimum 50 PPS and 5% share.",
+  "development": [
+    {
+      "id": "c0058",
+      "group": "b0:c5:54:1c:71:85",
+      "member": "captures_IoT-Sentinel/D-LinkDayCam/Setup-C-7-STA.pcap",
+      "sha256": "c36074f2734553e8eb156eac928286151c816c387f484e436c67cbb6bfc558b9",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0058.pcap",
+      "peak_source_pps": 8,
+      "peak_target_pps": 8
+    },
+    {
+      "id": "c0343",
+      "group": "84:18:26:7b:5f:6b",
+      "member": "captures_IoT-Sentinel/Lightify/Setup-C-11-STA.pcap",
+      "sha256": "63b320a99573207dd723874382e14a86f179618d6fe4f04bbc41674d45ba4401",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0343.pcap",
+      "peak_source_pps": 7,
+      "peak_target_pps": 7
+    },
+    {
+      "id": "c0463",
+      "group": "94:10:3e:42:80:69",
+      "member": "captures_IoT-Sentinel/WeMoInsightSwitch2/Setup-C-3-STA.pcap",
+      "sha256": "39bf34f2fdf62895e2d46f3208e4feee79071bf3d50c18a89faf5a4b225a062d",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0463.pcap",
+      "peak_source_pps": 30,
+      "peak_target_pps": 30
+    },
+    {
+      "id": "c0388",
+      "group": "5c:cf:7f:07:ae:fb",
+      "member": "captures_IoT-Sentinel/SmarterCoffee/Setup-A-2-STA.pcap",
+      "sha256": "17565b578c9029293523d56b342fb09eda85700c03ed2630e77db41c0b4723b6",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0388.pcap",
+      "peak_source_pps": 2,
+      "peak_target_pps": 2
+    },
+    {
+      "id": "c0263",
+      "group": "ac:cf:23:62:3c:6e",
+      "member": "captures_IoT-Sentinel/EdnetGateway/Setup-C-1-STA.pcap",
+      "sha256": "469d6d484a349274aeb45804c18edf6a416fa213fd634e70062bc4f0f7c3303d",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0263.pcap",
+      "peak_source_pps": 3,
+      "peak_target_pps": 3
+    },
+    {
+      "id": "c0247",
+      "group": "3c:49:37:03:17:db",
+      "member": "captures_IoT-Sentinel/EdnetCam1/Setup-C-5-STA.pcap",
+      "sha256": "d50836bd81947a5c4ae65d4e1c0f51b52d79c59491c6fb766877855b90f7e76e",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0247.pcap",
+      "peak_source_pps": 3,
+      "peak_target_pps": 3
+    },
+    {
+      "id": "c0480",
+      "group": "94:10:3e:cd:37:65",
+      "member": "captures_IoT-Sentinel/WeMoLink/Setup-A-9-STA.pcap",
+      "sha256": "4c0b1ea60572d4ec913b93afb496c0f17d405fea9164523985855fb81adc5ec4",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0480.pcap",
+      "peak_source_pps": 13,
+      "peak_target_pps": 13
+    },
+    {
+      "id": "c0153",
+      "group": "90:8d:78:a9:3d:6f",
+      "member": "captures_IoT-Sentinel/D-LinkSwitch/Setup-C-2-STA.pcap",
+      "sha256": "2902e7cff33ee322c845705f95e1ffd0f87e64464d5f74ecf1c1201cf0e9ed08",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0153.pcap",
+      "peak_source_pps": 5,
+      "peak_target_pps": 5
+    },
+    {
+      "id": "c0111",
+      "group": "90:8d:78:a8:e1:43",
+      "member": "captures_IoT-Sentinel/D-LinkSensor/Setup-C-1-STA.pcap",
+      "sha256": "d2ef8dffdbf56994403b84afeac5485e6d504cc81d764d9e22e2d940eb784921",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0111.pcap",
+      "peak_source_pps": 9,
+      "peak_target_pps": 9
+    },
+    {
+      "id": "c0523",
+      "group": "00:24:e4:24:80:2a",
+      "member": "captures_IoT-Sentinel/Withings/Setup-C-2-STA.pcap",
+      "sha256": "7e087448432ada3e1cf2a61eec9f6bc6219ebdf87a3bdb964a6347777b733782",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0523.pcap",
+      "peak_source_pps": 2,
+      "peak_target_pps": 2
+    },
+    {
+      "id": "c0292",
+      "group": "00:1a:22:05:c4:2e",
+      "member": "captures_IoT-Sentinel/HomeMaticPlug/Setup-C-2-STA.pcap",
+      "sha256": "c27622828527ae0f5b2e687e69ac7eb2a3e62ed2075bcbc4f78f4a45d2153634",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0292.pcap",
+      "peak_source_pps": 0,
+      "peak_target_pps": 0
+    },
+    {
+      "id": "c0193",
+      "group": "74:da:38:80:79:fc",
+      "member": "captures_IoT-Sentinel/EdimaxCam2/Setup-A-1-STA.pcap",
+      "sha256": "32a262af3d9ad19b61c2c2897b2222dcca9e89251a0be382cf0972a5735e4b30",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0193.pcap",
+      "peak_source_pps": 6,
+      "peak_target_pps": 6
+    },
+    {
+      "id": "c0161",
+      "group": "6c:72:20:c5:17:5a",
+      "member": "captures_IoT-Sentinel/D-LinkWaterSensor/Setup-A-1-STA.pcap",
+      "sha256": "9c4c307fd8689d33077c81ad0bc3adc2f51ab3a7cfece31abdea422de4fa562a",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0161.pcap",
+      "peak_source_pps": 6,
+      "peak_target_pps": 6
+    },
+    {
+      "id": "c0031",
+      "group": "b0:c5:54:25:5b:0e",
+      "member": "captures_IoT-Sentinel/D-LinkCam/Setup-C-1-STA.pcap",
+      "sha256": "d52bd404042d421e708d9b364bb8d5babca54e00ae42d03ee26b06d52e77634d",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0031.pcap",
+      "peak_source_pps": 23,
+      "peak_target_pps": 23
+    },
+    {
+      "id": "c0211",
+      "group": "74:da:38:4a:76:49",
+      "member": "captures_IoT-Sentinel/EdimaxPlug1101W/Setup-C-14-STA.pcap",
+      "sha256": "1f33f7bfcb27d906e01fa060779ce056f325674630832735281abb5c56147305",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0211.pcap",
+      "peak_source_pps": 5,
+      "peak_target_pps": 5
+    },
+    {
+      "id": "c0001",
+      "group": "20:f8:5e:ca:91:52",
+      "member": "captures_IoT-Sentinel/Aria/Setup-A-1-STA.pcap",
+      "sha256": "49f00965126b3341007bd82eee5c54e62ef81ee0c30405aa0932ed941f2c5a97",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0001.pcap",
+      "peak_source_pps": 2,
+      "peak_target_pps": 2
+    },
+    {
+      "id": "c0187",
+      "group": "74:da:38:80:7a:08",
+      "member": "captures_IoT-Sentinel/EdimaxCam1/Setup-A-7-STA.pcap",
+      "sha256": "4a8e58f742ef19ccfd40d6822a58528e7f0afa5d5221b68e33c2d6b91d3c3a8f",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0187.pcap",
+      "peak_source_pps": 6,
+      "peak_target_pps": 6
+    },
+    {
+      "id": "c0121",
+      "group": "90:8d:78:dd:0d:60",
+      "member": "captures_IoT-Sentinel/D-LinkSiren/Setup-A-1-STA.pcap",
+      "sha256": "237ed666d1696f94d7d379b5d9113b156d0d59a6f7ca359fd4578fca2cbc940f",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0121.pcap",
+      "peak_source_pps": 5,
+      "peak_target_pps": 5
+    },
+    {
+      "id": "c0507",
+      "group": "94:10:3e:34:0c:b5",
+      "member": "captures_IoT-Sentinel/WeMoSwitch2/Setup-C-2-STA.pcap",
+      "sha256": "c1dbead3c3a31614469556ed2af9fbcd74992094ed30187d18fbea1d4f9600d5",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0507.pcap",
+      "peak_source_pps": 20,
+      "peak_target_pps": 20
+    },
+    {
+      "id": "c0259",
+      "group": "3c:49:37:03:17:f0",
+      "member": "captures_IoT-Sentinel/EdnetCam2/Setup-C-7-STA.pcap",
+      "sha256": "d93c4d194be49b0a83798bb1cb0aee7d451f2c19cdfa8474a58fcbb4a4712d5b",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0259.pcap",
+      "peak_source_pps": 3,
+      "peak_target_pps": 3
+    },
+    {
+      "id": "c0407",
+      "group": "50:c7:bf:00:fc:a3",
+      "member": "captures_IoT-Sentinel/TP-LinkPlugHS100/Setup-C-10-STA.pcap",
+      "sha256": "1154b46cf599eef1cbaf7730043859973ed65b63bf131e706e4a912841cd97d5",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0407.pcap",
+      "peak_source_pps": 3,
+      "peak_target_pps": 3
+    }
+  ],
+  "heldout": [
+    {
+      "id": "c0302",
+      "group": "00:17:88:24:76:ff",
+      "member": "captures_IoT-Sentinel/HueBridge/Setup-A-2-STA.pcap",
+      "sha256": "3e90721da08c4c2628e2532b08c038c916764533be87a2574150956c862bb4ea",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0302.pcap"
+    },
+    {
+      "id": "c0223",
+      "group": "74:da:38:23:22:7b",
+      "member": "captures_IoT-Sentinel/EdimaxPlug2101W/Setup-A-3-STA.pcap",
+      "sha256": "bb95ed5cf829ed621735f6f00520e7e142c55ed4f5a0c38d9a02a5215809d29d",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0223.pcap"
+    },
+    {
+      "id": "c0448",
+      "group": "94:10:3e:41:c2:05",
+      "member": "captures_IoT-Sentinel/WeMoInsightSwitch/Setup-A-6-STA.pcap",
+      "sha256": "a358d5c70e353fbab7c82aa2fcfdb857e7187084bd63f283899f5c84e2b4e7bb",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0448.pcap"
+    },
+    {
+      "id": "c0428",
+      "group": "50:c7:bf:00:c7:03",
+      "member": "captures_IoT-Sentinel/TP-LinkPlugHS110/Setup-A-7-STA.pcap",
+      "sha256": "65b2a661dd7ebdae91ceae1469d636eea55302ec99743b38558d376c4f1945c8",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0428.pcap"
+    },
+    {
+      "id": "c0372",
+      "group": "00:1a:22:03:cb:be",
+      "member": "captures_IoT-Sentinel/MAXGateway/Setup-C-11-STA.pcap",
+      "sha256": "d846148f57a1013e394620700059cfbc6acb79ee8fc36474cc53dd1265a86b8e",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0372.pcap"
+    },
+    {
+      "id": "c0086",
+      "group": "1c:5f:2b:aa:fd:4e",
+      "member": "captures_IoT-Sentinel/D-LinkHomeHub/Setup-C-1-STA.pcap",
+      "sha256": "4548c1b07eefce68903c1a5256d84a7f6409e895738cc98788b8577970d3f985",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0086.pcap"
+    },
+    {
+      "id": "c0499",
+      "group": "94:10:3e:35:01:c1",
+      "member": "captures_IoT-Sentinel/WeMoSwitch/Setup-C-3-STA.pcap",
+      "sha256": "3617a26e226e23e2bd7570288441febf36a0d9774666643ec0491d94cac116d4",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0499.pcap"
+    },
+    {
+      "id": "c0543",
+      "group": "5c:cf:7f:06:d9:02",
+      "member": "captures_IoT-Sentinel/iKettle2/Setup-A-7-STA.pcap",
+      "sha256": "58840a0da5ad817b01f5d96cb5ae497276ff6042abbb0ed6e7b3a39e811a098a",
+      "pcap": "D:\\FYP\\iomt-live\\runs\\sentinel-full-20261117\\p\\c0543.pcap"
+    }
+  ],
+  "limitation": "Existing setup recordings previously evaluated with v3; group-separated from v4 calibration. Fresh independent attack recordings are still required.",
+  "source_sha256": {
+    "udp_guard.py": "d48b87440fc958ac8aaef5cb6bf235edd438116f98ef83061b4e533fc4c30699",
+    "guarded_replay.py": "b71becd75620bf23f5765c72d93cbf2c1f6611bf9e851eaa23ff3821b99365cb",
+    "udp_guard_study.py": "9ec68c87a7a1c1b358ee4e048e1a6005eb8def2c596281124d8cc401919a4566"
+  }
+}

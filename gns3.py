@@ -5,12 +5,13 @@ import ipaddress
 import json
 import os
 import socket
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from config import CAPTURE_ROLES, NORMAL_ROLES, ROLES
+from config import CAPTURE_ROLES, NORMAL_ROLES, ROLES, address
 from scenario_profile import IMAGE as SCENARIO_IMAGE, MANIFEST as SCENARIO_MANIFEST, PROFILE, ROLE_IPS
 
 IMAGE = "iomt-hospital:2"
@@ -30,8 +31,13 @@ class PCAPStream:
         self.connection, self.transport = connection, transport
         self.response = None
         self.closed = False
+        self.read_lock = threading.Lock()
 
     def read1(self, size):
+        with self.read_lock:
+            return self._read1(size)
+
+    def _read1(self, size):
         if self.closed:
             return b""
         if self.response is None:
@@ -51,9 +57,12 @@ class PCAPStream:
             self.transport.shutdown(socket.SHUT_RDWR)
         except OSError:
             pass
-        if self.response is not None:
-            self.response.close()
-        self.connection.close()
+        # HTTPResponse.close() must not clear its buffered file while read1()
+        # is unwinding after shutdown. The socket wake-up stays outside the lock.
+        with self.read_lock:
+            if self.response is not None:
+                self.response.close()
+            self.connection.close()
 
 
 def private_url(value):
@@ -109,8 +118,19 @@ class GNS3:
             self.headers["Authorization"] = "Basic " + base64.b64encode(credential.encode()).decode()
         self.manifest = None
 
-    def api(self, endpoint, data=None):
-        return request_json(self.url + "/v2" + endpoint, data, self.headers)
+    def api(self, endpoint, data=None, timeout=20):
+        return request_json(self.url + "/v2" + endpoint, data, self.headers, timeout=timeout)
+
+    def node_state_sample(self):
+        """Read only controller state for actors explicitly bound by this manifest."""
+        project = self.manifest["project_id"]
+        rows = self.api(f"/projects/{project}/nodes", timeout=3)
+        states = {r["node_id"]: r["status"] for r in rows
+                  if r.get("project_id") == project and r.get("status") in ("started", "stopped", "suspended")}
+        return {"project_id": project, "sampled_at": time.time(), "nodes": [
+            {"role": role, "node_id": node_id, "ip": address(role, "gns3") if role in ROLES else None,
+             "state": states.get(node_id, "unknown")}
+            for role, node_id in self.manifest["nodes"].items()]}
 
     def attach_imported(self, project_id):
         """Register an imported portable project only after validating its full lab wiring."""
@@ -160,7 +180,7 @@ class GNS3:
         self.save()
         return self.manifest
 
-    def build(self):
+    def build(self, name="HIoT Mini Hospital Expanded", docker_properties=None):
         version = self.api("/version")
         if not str(version.get("version", "")).startswith("2.2."):
             raise ValueError("This adapter targets GNS3 2.2.x. GNS3 3.x uses a different API.")
@@ -184,7 +204,7 @@ class GNS3:
             else:
                 raise ValueError("A lab already exists for a different server. Keep its manifest; use a separate project folder for another server.")
         if not saved:
-            label = "HIoT Controlled Scenarios v1" if self.profile else "HIoT Mini Hospital Expanded"
+            label = "HIoT Controlled Scenarios v1" if self.profile else name
             project = self.api("/projects", {"name": label + " " + time.strftime("%Y%m%d-%H%M%S"), "auto_close": False})
             self.manifest = {"server": self.url, "project_id": project["project_id"], "project_name": project["name"],
                              "nodes": {}, "links": {}, "switches": {}, "gateway_links": {}, "complete": False}
@@ -207,7 +227,7 @@ class GNS3:
                     "console_type": "http", "x": position[0], "y": position[1],
                     "properties": {"image": self.image, "adapters": 3 if role == "gateway" else 1,
                                    "start_command": "python /lab/agent.py", "environment": environment,
-                                   "console_http_port": 8080},
+                                   "console_http_port": 8080, **(docker_properties or {}).get(role, {})},
                 })
                 self.manifest["nodes"][role] = node["node_id"]
                 self.save()
@@ -254,14 +274,14 @@ class GNS3:
             {"node_id": first, "adapter_number": adapter, "port_number": 0},
             {"node_id": switch, "adapter_number": 0, "port_number": port}]})
 
-    def start(self):
+    def start(self, roles=None):
         if not self.manifest.get("complete"):
             raise ValueError("The saved topology is incomplete. Finish its image/setup in GNS3; do not present it as a working lab.")
         pid = self.manifest["project_id"]
         existing = {n["node_id"]: n for n in self.api(f"/projects/{pid}/nodes")}
         if self.profile:
             self.validate_isolation(existing)
-        for role in ("gateway", "pacs", "ehr", *NORMAL_ROLES, "unregistered", *(ROLE_IPS if self.profile else ())):
+        for role in (roles or ("gateway", "pacs", "ehr", *NORMAL_ROLES, "unregistered", *(ROLE_IPS if self.profile else ()))):
             node_id = self.manifest['nodes'][role]
             if existing.get(node_id, {}).get("status") != "started":
                 self.api(f"/projects/{pid}/nodes/{node_id}/start", {})

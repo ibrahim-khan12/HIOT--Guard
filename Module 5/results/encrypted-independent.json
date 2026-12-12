@@ -1,0 +1,723 @@
+{
+  "allocation": {
+    "schema": "hiot.smb.independent-evaluation.v1",
+    "allocated_utc": "2026-12-02T16:39:28Z",
+    "recordings": [
+      {
+        "recording": "compact-01",
+        "seed": 710293,
+        "profile": "compact",
+        "split": "test"
+      },
+      {
+        "recording": "medium-01",
+        "seed": 529817,
+        "profile": "medium",
+        "split": "test"
+      },
+      {
+        "recording": "demanding-01",
+        "seed": 186743,
+        "profile": "demanding",
+        "split": "test"
+      },
+      {
+        "recording": "demanding-retry-01",
+        "seed": 607193,
+        "profile": "demanding",
+        "split": "test"
+      }
+    ],
+    "model_files": {
+      "baseline": {
+        "path": "D:\\FYP\\iomt-live\\Module 5\\results\\smb-training.json",
+        "sha256": "a4f29c8c4b58ead8c05b8618ed4495c94c47d0de5631419ec4dd2302eaeb5793"
+      },
+      "summary_tree": {
+        "path": "D:\\FYP\\iomt-live\\runs\\module5-smb-transfer\\summary-training.json",
+        "sha256": "1a907f7e988b55f30d51335f2546add6cc3624465f9ef0bebcbca8accac10baf"
+      }
+    },
+    "worker_sha256": "255a1340ca4d9518cb68e5650a00a6f1875d2d5c8964693aabccdf7996e664db",
+    "amendments": [
+      {
+        "allocated_utc": "2026-12-02T16:57:33Z",
+        "reason": "demanding-01 excluded by existing clock proof before model scoring",
+        "original_allocation_sha256": "091a522ca7c94ea869973812a723756ab8c526e464bf99893c3055cc8e74d6a2"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "recording": "compact-01",
+      "digest": "d878e8f98597a15fe1400c307a072168971764be6f2e56714dd20b154b73bf63",
+      "profile": "compact",
+      "seed": 710293,
+      "file_sizes_bytes": [
+        1024,
+        1024,
+        4096,
+        1024,
+        2048,
+        4096,
+        4096,
+        4096
+      ],
+      "pacing_seconds": 0.506858353881301,
+      "capture_bytes": 4028329,
+      "encrypted_transform_frames": 6498,
+      "clean_windows": 5,
+      "mixed_windows": 5,
+      "windows": [
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796229590.221742000",
+          "end": "1796229620.221742000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "bulk_copy",
+          "start": "1796229620.221742000",
+          "end": "1796229650.221742000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796229650.221742000",
+          "end": "1796229680.221742000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "document_access",
+          "start": "1796229680.221742000",
+          "end": "1796229710.221742000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796229710.221742000",
+          "end": "1796229740.221742000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "batch_rename",
+          "start": "1796229740.221742000",
+          "end": "1796229770.221742000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796229770.221742000",
+          "end": "1796229800.221742000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "mass_modify",
+          "start": "1796229800.221742000",
+          "end": "1796229830.221742000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796229830.221742000",
+          "end": "1796229860.221742000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "backup",
+          "start": "1796229860.221742000",
+          "end": "1796229890.221742000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        }
+      ],
+      "excluded_windows": 0,
+      "exclusion_reasons": [
+        []
+      ],
+      "clock_proofs": [
+        {
+          "equivalent": true,
+          "max_inversion_seconds": "0",
+          "reordered_positions": 0
+        }
+      ],
+      "methods": {
+        "baseline": {
+          "hits": 0,
+          "misses": 1,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reviewed_benign_seconds": 120,
+          "false_positive_windows_per_benign_hour": 0.0,
+          "by_scenario": {
+            "document_access": {
+              "windows": 1,
+              "positive": 0
+            },
+            "bulk_copy": {
+              "windows": 1,
+              "positive": 0
+            },
+            "backup": {
+              "windows": 1,
+              "positive": 0
+            },
+            "batch_rename": {
+              "windows": 1,
+              "positive": 0
+            },
+            "mass_modify": {
+              "windows": 1,
+              "positive": 0
+            }
+          },
+          "benign_alert_openings": 0,
+          "modification_alert_openings": 0,
+          "unscored_alert_openings": 0,
+          "false_alert_openings_per_benign_hour": 0.0,
+          "modification_episode": "missed",
+          "clean_modification_delay_seconds": null
+        },
+        "summary_tree": {
+          "hits": 0,
+          "misses": 1,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reviewed_benign_seconds": 120,
+          "false_positive_windows_per_benign_hour": 0.0,
+          "by_scenario": {
+            "document_access": {
+              "windows": 1,
+              "positive": 0
+            },
+            "bulk_copy": {
+              "windows": 1,
+              "positive": 0
+            },
+            "backup": {
+              "windows": 1,
+              "positive": 0
+            },
+            "batch_rename": {
+              "windows": 1,
+              "positive": 0
+            },
+            "mass_modify": {
+              "windows": 1,
+              "positive": 0
+            }
+          },
+          "benign_alert_openings": 0,
+          "modification_alert_openings": 0,
+          "unscored_alert_openings": 0,
+          "false_alert_openings_per_benign_hour": 0.0,
+          "modification_episode": "missed",
+          "clean_modification_delay_seconds": null
+        }
+      }
+    },
+    {
+      "recording": "medium-01",
+      "digest": "3491ee5d7d0a74aec82fc80345085126d8cf50525aad9c41029ad2d8c1250a43",
+      "profile": "medium",
+      "seed": 529817,
+      "file_sizes_bytes": [
+        4096,
+        4096,
+        4096,
+        16384,
+        4096,
+        8192,
+        8192,
+        8192
+      ],
+      "pacing_seconds": 0.17300891032256233,
+      "capture_bytes": 17412890,
+      "encrypted_transform_frames": 15203,
+      "clean_windows": 5,
+      "mixed_windows": 5,
+      "windows": [
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796229915.386170000",
+          "end": "1796229945.386170000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "mass_modify",
+          "start": "1796229945.386170000",
+          "end": "1796229975.386170000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796229975.386170000",
+          "end": "1796230005.386170000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "bulk_copy",
+          "start": "1796230005.386170000",
+          "end": "1796230035.386170000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796230035.386170000",
+          "end": "1796230065.386170000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "backup",
+          "start": "1796230065.386170000",
+          "end": "1796230095.386170000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796230095.386170000",
+          "end": "1796230125.386170000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "document_access",
+          "start": "1796230125.386170000",
+          "end": "1796230155.386170000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "mixed_or_transition",
+          "start": "1796230155.386170000",
+          "end": "1796230185.386170000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        },
+        {
+          "scenario": "batch_rename",
+          "start": "1796230185.386170000",
+          "end": "1796230215.386170000",
+          "stream": "0",
+          "baseline": false,
+          "summary_tree": false
+        }
+      ],
+      "excluded_windows": 0,
+      "exclusion_reasons": [
+        []
+      ],
+      "clock_proofs": [
+        {
+          "equivalent": true,
+          "max_inversion_seconds": "0.001466000",
+          "reordered_positions": 87
+        }
+      ],
+      "methods": {
+        "baseline": {
+          "hits": 0,
+          "misses": 1,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reviewed_benign_seconds": 120,
+          "false_positive_windows_per_benign_hour": 0.0,
+          "by_scenario": {
+            "document_access": {
+              "windows": 1,
+              "positive": 0
+            },
+            "bulk_copy": {
+              "windows": 1,
+              "positive": 0
+            },
+            "backup": {
+              "windows": 1,
+              "positive": 0
+            },
+            "batch_rename": {
+              "windows": 1,
+              "positive": 0
+            },
+            "mass_modify": {
+              "windows": 1,
+              "positive": 0
+            }
+          },
+          "benign_alert_openings": 0,
+          "modification_alert_openings": 0,
+          "unscored_alert_openings": 0,
+          "false_alert_openings_per_benign_hour": 0.0,
+          "modification_episode": "missed",
+          "clean_modification_delay_seconds": null
+        },
+        "summary_tree": {
+          "hits": 0,
+          "misses": 1,
+          "false_positives": 0,
+          "true_negatives": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reviewed_benign_seconds": 120,
+          "false_positive_windows_per_benign_hour": 0.0,
+          "by_scenario": {
+            "document_access": {
+              "windows": 1,
+              "positive": 0
+            },
+            "bulk_copy": {
+              "windows": 1,
+              "positive": 0
+            },
+            "backup": {
+              "windows": 1,
+              "positive": 0
+            },
+            "batch_rename": {
+              "windows": 1,
+              "positive": 0
+            },
+            "mass_modify": {
+              "windows": 1,
+              "positive": 0
+            }
+          },
+          "benign_alert_openings": 0,
+          "modification_alert_openings": 0,
+          "unscored_alert_openings": 0,
+          "false_alert_openings_per_benign_hour": 0.0,
+          "modification_episode": "missed",
+          "clean_modification_delay_seconds": null
+        }
+      }
+    },
+    {
+      "recording": "demanding-01",
+      "digest": "132b9671f6f85287f30607aa2ebafb3d098a818b6f9b49ae5c9fcd5c9066143e",
+      "profile": "demanding",
+      "seed": 186743,
+      "file_sizes_bytes": [
+        32768,
+        32768,
+        32768,
+        32768,
+        65536,
+        32768,
+        65536,
+        16384
+      ],
+      "pacing_seconds": 0.18397231615225018,
+      "capture_bytes": 80082025,
+      "encrypted_transform_frames": 16240,
+      "clean_windows": 0,
+      "mixed_windows": 0,
+      "windows": [],
+      "excluded_windows": 10,
+      "exclusion_reasons": [
+        [
+          "nonmonotonic_capture"
+        ]
+      ],
+      "clock_proofs": [
+        {
+          "equivalent": false,
+          "max_inversion_seconds": "0.014451000",
+          "reordered_positions": 3251
+        }
+      ],
+      "methods": {
+        "baseline": {
+          "hits": 0,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "reviewed_benign_seconds": 0,
+          "false_positive_windows_per_benign_hour": null,
+          "by_scenario": {
+            "document_access": {
+              "windows": 0,
+              "positive": 0
+            },
+            "bulk_copy": {
+              "windows": 0,
+              "positive": 0
+            },
+            "backup": {
+              "windows": 0,
+              "positive": 0
+            },
+            "batch_rename": {
+              "windows": 0,
+              "positive": 0
+            },
+            "mass_modify": {
+              "windows": 0,
+              "positive": 0
+            }
+          },
+          "benign_alert_openings": 0,
+          "modification_alert_openings": 0,
+          "unscored_alert_openings": 0,
+          "false_alert_openings_per_benign_hour": null,
+          "modification_episode": "excluded",
+          "clean_modification_delay_seconds": null
+        },
+        "summary_tree": {
+          "hits": 0,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "reviewed_benign_seconds": 0,
+          "false_positive_windows_per_benign_hour": null,
+          "by_scenario": {
+            "document_access": {
+              "windows": 0,
+              "positive": 0
+            },
+            "bulk_copy": {
+              "windows": 0,
+              "positive": 0
+            },
+            "backup": {
+              "windows": 0,
+              "positive": 0
+            },
+            "batch_rename": {
+              "windows": 0,
+              "positive": 0
+            },
+            "mass_modify": {
+              "windows": 0,
+              "positive": 0
+            }
+          },
+          "benign_alert_openings": 0,
+          "modification_alert_openings": 0,
+          "unscored_alert_openings": 0,
+          "false_alert_openings_per_benign_hour": null,
+          "modification_episode": "excluded",
+          "clean_modification_delay_seconds": null
+        }
+      }
+    },
+    {
+      "recording": "demanding-retry-01",
+      "digest": "6e7edf132c4f53f70656e0f9999aa1ce9818ead9c7eda11743ed01864b4c97b0",
+      "profile": "demanding",
+      "seed": 607193,
+      "file_sizes_bytes": [
+        65536,
+        16384,
+        16384,
+        65536,
+        65536,
+        65536,
+        65536,
+        16384
+      ],
+      "pacing_seconds": 0.13837557702070866,
+      "capture_bytes": 123776345,
+      "encrypted_transform_frames": 20606,
+      "clean_windows": 0,
+      "mixed_windows": 0,
+      "windows": [],
+      "excluded_windows": 10,
+      "exclusion_reasons": [
+        [
+          "nonmonotonic_capture"
+        ]
+      ],
+      "clock_proofs": [
+        {
+          "equivalent": false,
+          "max_inversion_seconds": "0.006011000",
+          "reordered_positions": 4237
+        }
+      ],
+      "methods": {
+        "baseline": {
+          "hits": 0,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "reviewed_benign_seconds": 0,
+          "false_positive_windows_per_benign_hour": null,
+          "by_scenario": {
+            "document_access": {
+              "windows": 0,
+              "positive": 0
+            },
+            "bulk_copy": {
+              "windows": 0,
+              "positive": 0
+            },
+            "backup": {
+              "windows": 0,
+              "positive": 0
+            },
+            "batch_rename": {
+              "windows": 0,
+              "positive": 0
+            },
+            "mass_modify": {
+              "windows": 0,
+              "positive": 0
+            }
+          },
+          "benign_alert_openings": 0,
+          "modification_alert_openings": 0,
+          "unscored_alert_openings": 0,
+          "false_alert_openings_per_benign_hour": null,
+          "modification_episode": "excluded",
+          "clean_modification_delay_seconds": null
+        },
+        "summary_tree": {
+          "hits": 0,
+          "misses": 0,
+          "false_positives": 0,
+          "true_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "reviewed_benign_seconds": 0,
+          "false_positive_windows_per_benign_hour": null,
+          "by_scenario": {
+            "document_access": {
+              "windows": 0,
+              "positive": 0
+            },
+            "bulk_copy": {
+              "windows": 0,
+              "positive": 0
+            },
+            "backup": {
+              "windows": 0,
+              "positive": 0
+            },
+            "batch_rename": {
+              "windows": 0,
+              "positive": 0
+            },
+            "mass_modify": {
+              "windows": 0,
+              "positive": 0
+            }
+          },
+          "benign_alert_openings": 0,
+          "modification_alert_openings": 0,
+          "unscored_alert_openings": 0,
+          "false_alert_openings_per_benign_hour": null,
+          "modification_episode": "excluded",
+          "clean_modification_delay_seconds": null
+        }
+      }
+    }
+  ],
+  "summary": {
+    "recordings": 4,
+    "scored_recordings": 2,
+    "clean_windows": 10,
+    "mixed_windows": 10,
+    "excluded_windows": 20,
+    "methods": {
+      "baseline": {
+        "hits": 0,
+        "misses": 2,
+        "false_positives": 0,
+        "true_negatives": 8,
+        "reviewed_benign_seconds": 240,
+        "benign_alert_openings": 0,
+        "modification_alert_openings": 0,
+        "unscored_alert_openings": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_windows_per_benign_hour": 0.0,
+        "false_alert_openings_per_benign_hour": 0.0,
+        "episodes": {
+          "detected": 0,
+          "missed": 2,
+          "excluded": 2
+        },
+        "clean_modification_delay_seconds": []
+      },
+      "summary_tree": {
+        "hits": 0,
+        "misses": 2,
+        "false_positives": 0,
+        "true_negatives": 8,
+        "reviewed_benign_seconds": 240,
+        "benign_alert_openings": 0,
+        "modification_alert_openings": 0,
+        "unscored_alert_openings": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_windows_per_benign_hour": 0.0,
+        "false_alert_openings_per_benign_hour": 0.0,
+        "episodes": {
+          "detected": 0,
+          "missed": 2,
+          "excluded": 2
+        },
+        "clean_modification_delay_seconds": []
+      }
+    },
+    "scope": "Independent sessions on one synthetic lab client/server. Clean complete 30-second windows only. Models frozen before collection.",
+    "opening_policy": "Dashboard grouping uses all positive windows. Openings in mixed windows are unscored. Window-positive rates and grouped-opening rates have different numerators."
+  }
+}
