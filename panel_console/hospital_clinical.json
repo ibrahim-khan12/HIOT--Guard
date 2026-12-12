@@ -1,0 +1,53 @@
+{
+  "recording": "module5-registry-recheck-20261205-01",
+  "exchanges": [
+    {
+      "sender": "10.77.20.20",
+      "receiver": "10.77.30.40",
+      "protocol": "HL7/MLLP",
+      "workflows": [
+        "flow_rate"
+      ],
+      "capture_sha256": "78d651600097462acb43a89711145bb5617b7f0f1c8ab99cea90eb4b3e8f4ecc",
+      "request": {
+        "frames": [
+          10
+        ],
+        "completed_at": 1796419500.710405
+      },
+      "reply": {
+        "frames": [
+          12
+        ],
+        "completed_at": 1796419500.714205
+      },
+      "scope": "live-23e22538957c4d2c8b49ffbba13bc309",
+      "asset_id": "d35dd34427a000859d559871b5ccce988288081c93352873d2a14ae1bb674c2a",
+      "verified_exchanges_in_capture": 44
+    },
+    {
+      "sender": "10.77.20.30",
+      "receiver": "10.77.30.30",
+      "protocol": "DICOM",
+      "workflows": [
+        "ct_storage"
+      ],
+      "capture_sha256": "d4da9fadffd664f7a0b2abef820dea71e7673a4069345ed3d9a07f7588017991",
+      "request": {
+        "frames": [
+          17
+        ],
+        "completed_at": 1796419500.898179
+      },
+      "reply": {
+        "frames": [
+          22
+        ],
+        "completed_at": 1796419500.948024
+      },
+      "scope": "live-23e22538957c4d2c8b49ffbba13bc309",
+      "asset_id": "952b84a393feec737f3ddc156604f961d24a02e8b8bde879cd0bc4d698205290",
+      "verified_exchanges_in_capture": 44
+    }
+  ]
+}

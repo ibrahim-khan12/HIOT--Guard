@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIoT-Guard · Evaluation console</title><link rel="stylesheet" href="/asset-theme.css"><link rel="stylesheet" href="/console.css"></head>
+<body>
+<aside class="sidebar"><div class="brand"><svg class="brand-mark" viewBox="0 0 32 38" fill="none" aria-hidden="true"><path d="M16 2 29 7v12c0 8-6 13-13 17C9 32 3 27 3 19V7L16 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 19h4l2-6 3 12 2-6h4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><div><div class="brand-name">HIoT-Guard</div><div class="brand-sub">EVALUATION CONSOLE</div></div></div>
+<div class="nav-label">HOSPITAL WORKSPACE</div><nav id="nav" class="navigation" aria-label="Console pages"></nav>
+<div class="sidebar-bottom"><div class="pipeline"><div class="eyebrow">System pipeline</div><p>Testbed → Monitoring → Inventory → Classification → Detection</p></div><div class="lab-note"><b>Research environment</b><br>HIoT-Guard · Hospital testbed</div></div></aside>
+<div class="workspace"><header class="console-bar"><div><strong>Workspace</strong><span aria-hidden="true"> / </span><span id="crumb">Overview</span></div><label>Selected run <select id="run"></select></label></header>
+<main><div class="page-heading"><div><div class="eyebrow" id="mode"></div><h1 id="heading">Hospital overview</h1><p id="sub" class="muted"></p></div><button class="btn" id="refresh">Refresh</button></div>
+<div id="content" aria-live="polite">Loading selected evidence…</div></main></div><script src="/presentation.js" defer></script><script src="/console.js" defer></script><script src="/enhancements.js" defer></script></body></html>
