@@ -5,6 +5,8 @@ or `unknown`. The categories are infusion pump, CT, MRI, ultrasound, portable X-
 bedside monitor, lab analyzer, ventilator, dialysis machine and ECG monitor.
 Attack detection belongs to Module 5.
 
+The corrected live category integration and repeatable GNS3 acceptance procedure are documented in [Live lab classification](docs/live-classification.md). The model-enabled path uses the frozen final-study policy with a 120-second window; the shorter workflow-only mode continues to report conservative categories.
+
 The [final evaluation](docs/FINAL_EVALUATION_RESULTS.md) contains the verified
 90-session results, model comparison, and live inventory demo.
 

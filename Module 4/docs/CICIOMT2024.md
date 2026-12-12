@@ -1,5 +1,7 @@
 # CICIoMT2024 compatibility and traffic experiment
 
+The [Benign_test external evaluation](CICIOMT2024-BENIGN.md) applies the frozen production classifier to the complete supplied test capture. It reports separate results for verified in-scope devices, verified out-of-scope devices and unresolved endpoints.
+
 The feature comparison evaluates the existing GNS3 splits. On 17 November,
 two user-supplied CICIoMT2024 Power captures completed a separate external
 rejection pilot. Neither capture was used for training or threshold selection.
