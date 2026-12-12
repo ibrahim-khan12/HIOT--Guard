@@ -1,5 +1,7 @@
 # Module 2 Implementation Review
 
+Historical review: the findings and counts below describe 15 October 2026. Subsequent implementation changes and new evidence are recorded in `MODULE2_HARDENING.md`; do not present this historical latency architecture as the latest implementation.
+
 Review date: 15 October 2026. Scope: the current `module-2` worktree, actual saved CT/pump captures, the running GNS3 hospital and the separate monitoring service. This supersedes the earlier 37-test count for the reviewed local code; it does not replace the original evaluation record.
 
 ## Verdict
